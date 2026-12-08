@@ -32,7 +32,7 @@ class Orchestrator:
         while True:
             if not recovering:
                 if budget == 0:
-                    logger.warning("trace=%s budget_exhausted path=%s", ctx.trace_id, ctx.path)
+                    logger.warning("исчерпан бюджет шагов", extra={"event": "budget_exhausted", "path": ctx.path})
                     ctx.fail("budget_exhausted")
                     node, recovering = self.graph.fallback, True
                 else:
@@ -48,7 +48,7 @@ class Orchestrator:
             except Exception:
                 if recovering:
                     raise
-                logger.exception("trace=%s node=%s failed", ctx.trace_id, node.name)
+                logger.exception("узел упал", extra={"event": "node_failed", "node": node.name})
                 ctx.fail("internal_error")
                 node, recovering = self.graph.fallback, True
                 continue

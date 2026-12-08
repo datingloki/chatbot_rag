@@ -14,6 +14,7 @@ from polybot.schemas import (
     StepRecord,
 )
 from polybot.settings import Settings
+from polybot.tracing import NullTracer
 
 if TYPE_CHECKING:
     from polybot.clients.domain import DomainService
@@ -30,6 +31,7 @@ class Services:
     llm: LLMClient
     retriever: Retriever
     handoff: HandoffTool | None = None        # None → в Bot подставляется MemoryHandoff
+    tracer: NullTracer = field(default_factory=NullTracer)   # Langfuse; по умолчанию ничего не шлёт
 
 
 @dataclass

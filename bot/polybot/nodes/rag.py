@@ -8,7 +8,7 @@ from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
 
-from polybot import deadline, texts
+from polybot import attempts, deadline, texts
 from polybot.retrieval.query import build_query
 from polybot.errors import ToolError
 from polybot.nodes.base import BaseNode
@@ -42,7 +42,10 @@ class Retrieve(BaseNode):
         ctx.note(query=query, top_k=top_k, index_version=getattr(ctx.services.retriever, "version", None),
                  excluded=list(ctx.exclude_doc_ids),
                  chunks=[{"id": c.chunk_id, "score": round(c.score, 4), "rank": c.meta.get("rank"),
-                          "source": c.meta.get("source")} for c in ctx.chunks])
+                          "source": c.meta.get("source"), "title": c.title, "url": c.url,
+                          # что вернул инструмент целиком: по трейсу видно, что попало в промпт,
+                          # и ход можно переиграть без поиска (реплей, 9)
+                          "text": c.text, "meta": c.meta} for c in ctx.chunks])
         return RetrieveDecision.OK
 
 
@@ -130,6 +133,23 @@ class GenerateDecision(StrEnum):
     DISABLED = "disabled"          # выключатель LLM__ENABLED=false (7.4): сразу к консультанту
 
 
+def _charge_failed_attempts(ctx: Context) -> float:
+    """Время, токены и стоимость упавших попыток LLM — в расход хода (ревью п. 2): иначе при
+    повторах `llm_latency_ms` и стоимость занижены ровно тогда, когда что-то идёт не так.
+    Возвращает стоимость упавших попыток, ₽."""
+    cfg, u = ctx.settings.llm, ctx.llm_usage
+    cost = 0.0
+    for a in attempts.current():
+        if a["tool"] != "llm" or a["ok"]:
+            continue
+        u.latency_ms += a["latency_ms"]
+        u.prompt_tokens += a["prompt_tokens"]
+        u.completion_tokens += a["completion_tokens"]
+        cost += (a["prompt_tokens"] * cfg.price_in_per_1k + a["completion_tokens"] * cfg.price_out_per_1k) / 1000
+    u.cost_rub = round(u.cost_rub + cost, 6)
+    return round(cost, 6)
+
+
 class Generate(BaseNode):
     name = "generate"
     decisions = GenerateDecision
@@ -142,22 +162,42 @@ class Generate(BaseNode):
         system_prompt, version = load_prompt(ctx.settings.prompt_file)
         ctx.prompt_version = version
         messages = build_messages(ctx, system_prompt)
-        try:
-            result = await deadline.bounded(
-                ctx.services.llm.complete(messages, json_schema=REPLY_SCHEMA), "llm")
-        except ToolError as exc:
-            ctx.fail(f"llm_{exc.kind}")
-            ctx.note(prompt_version=version, error=str(exc), deadline_left_s=deadline.left_for_trace())
-            return GenerateDecision.ERROR
+        cfg = ctx.settings.llm
+        # В Langfuse — generation: промпт целиком (уже замаскирован), ответ модели, токены,
+        # стоимость. В StepRecord промпт не пишем — он восстанавливается из шагов и версии промпта.
+        with ctx.services.tracer.generation(
+            "llm", input=messages, model=getattr(ctx.services.llm, "model_name", cfg.model_uri),
+            model_parameters={"temperature": cfg.temperature, "max_tokens": cfg.max_tokens,
+                              "reasoning_effort": cfg.reasoning_effort,
+                              "response_format": cfg.response_format},
+            metadata={"prompt_version": version, "n_fragments": len(ctx.evidence),
+                      "deadline_left_s": deadline.left_for_trace()},
+        ) as gen:
+            try:
+                result = await deadline.bounded(
+                    ctx.services.llm.complete(messages, json_schema=REPLY_SCHEMA), "llm")
+            except ToolError as exc:
+                ctx.fail(f"llm_{exc.kind}")
+                spent = _charge_failed_attempts(ctx)
+                ctx.note(prompt_version=version, error=str(exc), deadline_left_s=deadline.left_for_trace(),
+                         failed_attempts_cost_rub=spent)
+                gen.update(level="ERROR", status_message=f"llm_{exc.kind}: {exc}",
+                           cost_details={"total": spent})
+                return GenerateDecision.ERROR
+            failed_cost = _charge_failed_attempts(ctx)
+            cost = (result.prompt_tokens * cfg.price_in_per_1k
+                    + result.completion_tokens * cfg.price_out_per_1k) / 1000
+            gen.update(output=result.text, model=result.model,
+                       usage_details={"input": result.prompt_tokens, "output": result.completion_tokens},
+                       cost_details={"total": round(cost + failed_cost, 6)},
+                       metadata={"prompt_version": version, "latency_ms": result.latency_ms,
+                                 "cost_currency": "RUB"})
         ctx.llm_raw = result.text
         u = ctx.llm_usage
         u.model, u.calls = result.model, u.calls + 1
         u.prompt_tokens += result.prompt_tokens
         u.completion_tokens += result.completion_tokens
         u.latency_ms += result.latency_ms
-        cfg = ctx.settings.llm
-        cost = (result.prompt_tokens * cfg.price_in_per_1k
-                + result.completion_tokens * cfg.price_out_per_1k) / 1000
         u.cost_rub = round(u.cost_rub + cost, 6)
         ctx.note(prompt_version=version, model=result.model, prompt_tokens=result.prompt_tokens,
                  completion_tokens=result.completion_tokens, latency_ms=result.latency_ms,

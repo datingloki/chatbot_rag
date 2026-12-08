@@ -150,3 +150,4 @@ class Response:
     handoff_offer_id: str | None = None
     handoff_attempt_result: str | None = None
     problem_started_at: float | None = None
+    deadline_hit: bool = False         # дедлайн хода оборвал очередь или инструмент (SLI 3.5)

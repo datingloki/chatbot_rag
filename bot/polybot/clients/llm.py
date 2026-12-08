@@ -14,16 +14,18 @@
 """
 from __future__ import annotations
 
+import logging
 import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Protocol
 
-from polybot import deadline
+from polybot import attempts, deadline
 from polybot.errors import ToolError, ToolErrorKind
 from polybot.settings import LLMSettings
 
+logger = logging.getLogger(__name__)
 RETRYABLE = (ToolErrorKind.TIMEOUT, ToolErrorKind.UNAVAILABLE, ToolErrorKind.RATE_LIMITED)
 
 THINK_RE = re.compile(r"<think>.*?</think>", re.S)
@@ -109,13 +111,26 @@ class OpenAICompatibleLLM:
             if attempt and left < self.cfg.min_retry_s:
                 break                                   # на повтор не хватает времени хода
             if left <= 0:
+                deadline.mark_hit()
                 raise ToolError("llm", ToolErrorKind.TIMEOUT, "дедлайн хода истёк")
+            t0 = time.perf_counter()
             try:
-                return await self._attempt(params, timeout=min(self.cfg.timeout_s, left))
+                result = await self._attempt(params, timeout=min(self.cfg.timeout_s, left))
             except ToolError as exc:
+                # Упавшая попытка тоже стоит времени, а пустой ответ — ещё и токенов (bad_response)
+                attempts.record("llm", attempt + 1, False, (time.perf_counter() - t0) * 1000, kind=exc.kind,
+                                prompt_tokens=getattr(exc, "prompt_tokens", 0),
+                                completion_tokens=getattr(exc, "completion_tokens", 0))
+                logger.warning("попытка инструмента не удалась", extra={
+                    "event": "tool_attempt_failed", "tool": "llm", "kind": str(exc.kind),
+                    "attempt": attempt + 1, "detail": exc.detail})
                 if exc.kind not in RETRYABLE:
                     raise
                 last = exc
+            else:
+                attempts.record("llm", attempt + 1, True, result.latency_ms,
+                                prompt_tokens=result.prompt_tokens, completion_tokens=result.completion_tokens)
+                return result
         assert last is not None
         raise last
 
@@ -139,7 +154,11 @@ class OpenAICompatibleLLM:
             detail = "пустой ответ"
             if finish == "length":
                 detail += f": обрезан по max_tokens={self.cfg.max_tokens} (рассуждения? см. LLM__REASONING_EFFORT)"
-            raise ToolError("llm", ToolErrorKind.BAD_RESPONSE, detail)
+            err = ToolError("llm", ToolErrorKind.BAD_RESPONSE, detail)
+            usage = resp.usage                     # пустой ответ всё равно оплачен
+            err.prompt_tokens = usage.prompt_tokens if usage else 0
+            err.completion_tokens = usage.completion_tokens if usage else 0
+            raise err
         # Qwen и другие модели с режимом рассуждений могут вернуть <think>…</think>.
         text = THINK_RE.sub("", resp.choices[0].message.content).strip()
         usage = resp.usage

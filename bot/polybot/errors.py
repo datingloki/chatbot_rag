@@ -19,7 +19,10 @@ class ToolErrorKind(StrEnum):
 
 class ToolError(Exception):
     def __init__(self, tool: str, kind: ToolErrorKind, detail: str = ""):
+        from polybot.privacy import mask_pii
+
         self.tool = tool
         self.kind = kind
-        self.detail = detail
+        # Подробность идёт в лог и трейс: тексты ошибок провайдера могут цитировать запрос (C08)
+        self.detail = mask_pii(detail)[0][:300] if detail else detail
         super().__init__(f"{tool}: {kind}{': ' + detail if detail else ''}")

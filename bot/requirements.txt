@@ -10,3 +10,5 @@ fastembed==0.7.3
 onnxruntime==1.23.2
 aiogram==3.24.0
 pytest==9.0.1
+# трейсинг (КТ4)
+langfuse==3.15.0

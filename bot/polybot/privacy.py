@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from functools import lru_cache
 
 EMAIL = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
 SECRET = re.compile(r"\b(password|passwd|token|api[ _-]?key|secret|парол[ьяеи]?|токен|ключ api)\b"
@@ -46,11 +45,7 @@ INITIALS = re.compile(rf"\b{CAP}\s+[А-ЯЁ]\.\s?[А-ЯЁ]\.|\b[А-ЯЁ]\.\s?[А
 CAP_RUN = re.compile(rf"\b{CAP}(?:\s+{CAP})+\b")
 
 
-@lru_cache(maxsize=1)
-def _morph():
-    import pymorphy3
-
-    return pymorphy3.MorphAnalyzer()
+from polybot.morph import morph as _morph  # noqa: E402 — общий экземпляр на процесс
 
 
 def _name_tags(word: str) -> set[str]:
@@ -116,3 +111,9 @@ def mask_pii(text: str) -> tuple[str, Counter]:
 
     text = CAP_RUN.sub(fio, text)
     return text, counts
+
+
+def safe_error(exc: BaseException, limit: int = 300) -> str:
+    """Текст исключения для лога и трейса: замаскирован (C08) и обрезан. Тексты ошибок
+    провайдера и SDK могут цитировать запрос — с сообщением пользователя внутри."""
+    return mask_pii(str(exc))[0][:limit]

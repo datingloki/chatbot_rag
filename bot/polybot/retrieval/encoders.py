@@ -25,11 +25,7 @@ BM25_K1 = 1.2
 BM25_B = 0.75
 
 
-@lru_cache(maxsize=1)
-def _morph():
-    import pymorphy3
-
-    return pymorphy3.MorphAnalyzer()
+from polybot.morph import morph as _morph  # noqa: E402 — общий экземпляр на процесс
 
 
 @lru_cache(maxsize=200_000)

@@ -13,10 +13,11 @@
 from __future__ import annotations
 
 import asyncio
+import time
 import logging
 from collections.abc import Iterable
 
-from polybot import deadline
+from polybot import attempts, deadline
 from polybot.errors import ToolError, ToolErrorKind
 from polybot.retrieval.encoders import DenseEncoder, SparseBM25
 from polybot.retrieval.store import DENSE, SPARSE, TITLE, connect, read_manifest
@@ -58,10 +59,12 @@ class QdrantRetriever:
             if attempt and left < self.cfg.timeout_s:
                 break
             if left <= 0:
+                deadline.mark_hit()
                 raise ToolError("retrieve", ToolErrorKind.TIMEOUT, "дедлайн хода истёк")
+            t0 = time.perf_counter()
             try:
-                return await asyncio.wait_for(self._search(query, top_k, exclude),
-                                              timeout=min(self.cfg.timeout_s, left))
+                chunks = await asyncio.wait_for(self._search(query, top_k, exclude),
+                                                timeout=min(self.cfg.timeout_s, left))
             except TimeoutError as exc:
                 last = ToolError("retrieve", ToolErrorKind.TIMEOUT, f"попытка {attempt + 1}")
                 last.__cause__ = exc
@@ -70,7 +73,13 @@ class QdrantRetriever:
             except Exception as exc:  # noqa: BLE001 — сетевые ошибки клиента Qdrant
                 last = ToolError("retrieve", ToolErrorKind.UNAVAILABLE, f"{type(exc).__name__}: {exc}")
                 last.__cause__ = exc
-            logger.warning("retrieve: %s", last)
+            else:
+                attempts.record("retrieve", attempt + 1, True, (time.perf_counter() - t0) * 1000)
+                return chunks
+            attempts.record("retrieve", attempt + 1, False, (time.perf_counter() - t0) * 1000, kind=last.kind)
+            logger.warning("попытка инструмента не удалась", extra={
+                "event": "tool_attempt_failed", "tool": "retrieve", "kind": str(last.kind),
+                "attempt": attempt + 1, "detail": last.detail})
         assert last is not None
         raise last
 

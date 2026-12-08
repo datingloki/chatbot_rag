@@ -21,10 +21,12 @@ from polybot.graph_config import build_graph
 from polybot.pipeline.context import Context, Services
 from polybot.pipeline.graph import Graph
 from polybot.pipeline.orchestrator import Orchestrator
-from polybot.privacy import mask_pii
+from polybot.privacy import mask_pii, safe_error
 from polybot.errors import ToolError, ToolErrorKind
 from polybot.schemas import LLMUsage, ReplyKind, Response, SessionState, StepRecord, Turn
 from polybot.settings import Settings
+from polybot.logs import log_turn, trace_scope
+from polybot.tracing import build_tracer
 
 logger = logging.getLogger(__name__)
 
@@ -79,6 +81,7 @@ class Bot:
         self.graph = graph or build_graph()
         self.orchestrator = Orchestrator(self.graph, max_steps=settings.limits.max_steps)
         self.store = store or SessionStore()
+        self.channel = "local"              # telegram | harness — поле `channel` в логе хода
         if services.handoff is None:
             services.handoff = MemoryHandoff()
         # Два сообщения одного чата подряд не должны обрабатываться одновременно:
@@ -102,8 +105,29 @@ class Bot:
             llm=llm or OpenAICompatibleLLM(settings.llm),
             retriever=retriever or default_retriever(settings),
             handoff=handoff,
+            tracer=build_tracer(settings.tracing),
         )
         return cls(settings, services, store=store)
+
+    async def warm_up(self) -> None:
+        """Загрузка моделей и словарей до первого пользователя (ревью п. 9): иначе морфология,
+        классификатор и эмбеддинги грузятся внутри первого хода и раздувают его задержку,
+        а логи библиотек получают чужой trace_id. Прогрев — под своим trace_id `warmup`."""
+        t0 = time.perf_counter()
+        with trace_scope("warmup"):
+            mask_pii("Иванов Иван Петрович прогрев")
+            try:
+                self.services.domain.predict("прогрев")
+            except Exception:
+                logger.exception("прогрев классификатора домена не удался")
+            try:
+                from polybot.retrieval.query import build_query
+
+                await self.services.retriever.search(build_query(["прогрев"]), 1)
+            except Exception:
+                logger.exception("прогрев поиска не удался")
+            logger.info("прогрев завершён", extra={"event": "warmup",
+                                                    "ms": round((time.perf_counter() - t0) * 1000, 1)})
 
     def new_problem(self, session_id: str) -> None:
         """Сбрасывает состояние текущей проблемы."""
@@ -133,32 +157,81 @@ class Bot:
         if log is None:
             return False
         log(session_id, trace_id, rating)
+        # M09 в Langfuse: одна оценка на ход — повторное нажатие заменяет её (тот же score_id)
+        self.services.tracer.score(trace_id, "user_feedback", 1.0 if rating == "up" else 0.0)
         return True
 
     async def respond(self, session_id: str, message: str,
-                      exclude_doc_ids: tuple[str, ...] = ()) -> Response:
+                      exclude_doc_ids: tuple[str, ...] = (),
+                      trace_meta: dict | None = None) -> Response:
+        """`trace_meta` — что добавить в трейс Langfuse (харнесс: кейс, класс, прогон; `tags`)."""
         # C08: маскируем один раз на входе — дальше по графу, к LLM, в состояние сессии,
         # журнал и трассы идёт только замаскированный текст.
         message, masked = mask_pii(message)
-        # C09: общий дедлайн хода считается с получения сообщения, включая очередь чата.
-        with deadline.turn(self.settings.limits.turn_deadline_s):
-            return await self._respond_locked(session_id, message, exclude_doc_ids, masked)
+        trace_id = uuid.uuid4().hex
 
-    async def _respond_locked(self, session_id: str, message: str,
+        async def body() -> Response:
+            # C09: общий дедлайн хода считается с получения сообщения, включая очередь чата.
+            with deadline.turn(self.settings.limits.turn_deadline_s) as hit:
+                resp = await self._respond_locked(trace_id, session_id, message, exclude_doc_ids, masked)
+                resp.deadline_hit = hit.value
+            return resp
+
+        # Один ход = один трейс; корень открыт до очереди чата, чтобы ожидание тоже было видно.
+        return await self._traced(trace_id, session_id, "turn", message, body,
+                                  trace_input={"message": message, "pii_masked": dict(masked),
+                                               "excluded_docs": list(exclude_doc_ids)},
+                                  meta=trace_meta)
+
+    async def _traced(self, trace_id: str, session_id: str, name: str, user_text: str, body,
+                      trace_input: dict, meta: dict | None = None) -> Response:
+        """Обёртка любого хода: трейс, контекст trace_id для логов, итог хода в трейс, лог и журнал.
+
+        Исключение вне графа (сбой хранилища, ошибка оркестратора на пути fallback, ошибка в
+        действии с черновиком) не вылетает наружу: ход завершается fallback с причиной
+        `internal_error` и шагом `crash`. Так падение видно в трейсе (уровень ERROR), в событии
+        `turn` лога, в журнале и в SLI, а стек — в логе с тем же trace_id."""
+        tracer = self.services.tracer
+        t0, started = time.perf_counter(), time.time()
+        with trace_scope(trace_id), tracer.turn(trace_id, session_id, name, input=trace_input,
+                                                 meta=meta) as root:
+            try:
+                resp = await body()
+            except Exception as exc:
+                logger.exception("ход упал вне графа", extra={"event": "turn_crash", "turn": name})
+                ms = round((time.perf_counter() - t0) * 1000, 2)
+                step = StepRecord(node="crash", started_at=started, duration_ms=ms, decision="internal_error",
+                                  error=f"{type(exc).__name__}: {safe_error(exc)}")
+                resp = Response(trace_id=trace_id, session_id=session_id, kind=ReplyKind.FALLBACK,
+                                text=texts.FALLBACK_TOOL, sources=[], steps=[step], latency_ms=ms,
+                                llm=LLMUsage(), reason="internal_error", path=["crash"])
+            tracer.finish_turn(root, resp)
+            self._log(user_text, resp, name)
+        return resp
+
+    async def _respond_locked(self, trace_id: str, session_id: str, message: str,
                               exclude_doc_ids: tuple[str, ...], masked) -> Response:
         t0, started = time.perf_counter(), time.time()
         lock = self._locks[session_id]
-        try:
-            await deadline.bounded(lock.acquire(), "queue")
-        except ToolError:
+        # Ожидание очереди чата — живой span: на таймлайне видно, сколько ход простоял до графа.
+        # В шаги ответа очередь попадает, только если ожидание оборвал дедлайн.
+        step = StepRecord(node="queue", started_at=started)
+        tracer = self.services.tracer
+        with tracer.step(step) as obs:
+            try:
+                await deadline.bounded(lock.acquire(), "queue")
+                step.decision = "acquired"
+            except ToolError:
+                step.decision = "queue_timeout"
+                step.output = {"deadline_left_s": deadline.left_for_trace()}
+            step.duration_ms = round((time.perf_counter() - t0) * 1000, 2)
+            step.output["waited_ms"] = step.duration_ms
+            tracer.end_step(obs, step)
+        if step.decision == "queue_timeout":
             reason = "queue_timeout"
-            waited_ms = round((time.perf_counter() - t0) * 1000, 2)
-            step = StepRecord(
-                node="queue", started_at=started, duration_ms=waited_ms,
-                decision=reason, output={"deadline_left_s": deadline.left_for_trace()},
-            )
+            waited_ms = step.duration_ms
             resp = Response(
-                trace_id=uuid.uuid4().hex, session_id=session_id, kind=ReplyKind.FALLBACK,
+                trace_id=trace_id, session_id=session_id, kind=ReplyKind.FALLBACK,
                 text=texts.FALLBACK_QUEUE, sources=[], steps=[step], latency_ms=waited_ms,
                 llm=LLMUsage(), reason=reason, path=["queue"],
             )
@@ -168,35 +241,37 @@ class Bot:
                 problem_started_at = state.problem_started_at
                 offer = state.handoff
                 if offer is not None and offer.status in OPEN and CONSENT_RE.match(message):
-                    resp = await self._handoff(session_id, "handoff_confirm", message)
+                    resp = await self._handoff(trace_id, session_id, "handoff_confirm", message)
                 elif offer is not None and offer.status in OPEN and DECLINE_RE.match(message):
-                    resp = await self._handoff(session_id, "handoff_decline", message)
+                    resp = await self._handoff(trace_id, session_id, "handoff_decline", message)
                 else:
                     expired = offer.offer_id if offer is not None and offer.status in OPEN else None
-                    resp = await self._respond(session_id, message, exclude_doc_ids, dict(masked), expired)
+                    resp = await self._respond(trace_id, session_id, message, exclude_doc_ids,
+                                               dict(masked), expired)
             finally:
                 lock.release()
             resp.latency_ms = round((time.perf_counter() - t0) * 1000, 2)
             resp.problem_started_at = problem_started_at
-        self._log(message, resp)
         return resp
 
-    def _log(self, message: str, resp: Response) -> None:
+    def _log(self, message: str, resp: Response, name: str = "turn") -> None:
+        log_turn(resp, self.channel, name)
         log = getattr(self.store, "log_turn", None)
         if log is not None:
             try:
                 log(message, resp)
             except Exception:                      # журнал не должен ломать ответ
-                logger.exception("не удалось записать ход %s", resp.trace_id)
+                logger.exception("не удалось записать ход в журнал", extra={"event": "journal_failed"})
 
-    async def _respond(self, session_id: str, message: str, exclude_doc_ids: tuple[str, ...],
-                       pii_masked: dict[str, int], expired_offer: str | None = None) -> Response:
+    async def _respond(self, trace_id: str, session_id: str, message: str,
+                       exclude_doc_ids: tuple[str, ...], pii_masked: dict[str, int],
+                       expired_offer: str | None = None) -> Response:
         t0 = time.perf_counter()
         state = self.store.get(session_id)
         if expired_offer:
             state.handoff = None
         ctx = Context(
-            trace_id=uuid.uuid4().hex,
+            trace_id=trace_id,
             message=message,
             session=state,
             settings=self.settings,
@@ -246,19 +321,34 @@ class Bot:
         """Кнопка или сценарий: handoff_confirm (согласие, повтор), handoff_decline, handoff_cancel."""
         if action not in ACTION_LABELS:
             raise ValueError(f"неизвестное действие {action}")
-        async with self._locks[session_id]:
-            resp = await self._handoff(session_id, action, ACTION_LABELS[action], offer_id=offer_id)
-        self._log(ACTION_LABELS[action], resp)
+        trace_id = uuid.uuid4().hex
+
+        async def body() -> Response:
+            async with self._locks[session_id]:
+                return await self._handoff(trace_id, session_id, action, ACTION_LABELS[action],
+                                           offer_id=offer_id)
+
+        return await self._traced(trace_id, session_id, action, ACTION_LABELS[action], body,
+                                  trace_input={"message": ACTION_LABELS[action], "offer_id": offer_id})
+
+    async def _handoff(self, trace_id: str, session_id: str, action: str, user_text: str, *,
+                       offer_id: str | None = None) -> Response:
+        """Действие с черновиком — живой span на всё время вызова инструмента."""
+        tracer = self.services.tracer
+        placeholder = StepRecord(node=action, started_at=time.time())
+        with tracer.step(placeholder) as obs:
+            resp = await self._handoff_impl(trace_id, session_id, action, user_text, offer_id=offer_id)
+            tracer.end_step(obs, resp.steps[0] if resp.steps else placeholder)
         return resp
 
-    async def _handoff(self, session_id: str, action: str, user_text: str, *,
-                       offer_id: str | None = None) -> Response:
+    async def _handoff_impl(self, trace_id: str, session_id: str, action: str, user_text: str, *,
+                            offer_id: str | None = None) -> Response:
         t0, started = time.perf_counter(), time.time()
         state = self.store.get(session_id)
         offer, tool = state.handoff, self.services.handoff
         if offer_id is not None and (offer is None or offer_id != offer.offer_id):
             return Response(
-                trace_id=uuid.uuid4().hex, session_id=session_id, kind=ReplyKind.HANDOFF,
+                trace_id=trace_id, session_id=session_id, kind=ReplyKind.HANDOFF,
                 text=texts.HANDOFF_STALE, sources=[], steps=[], latency_ms=0.0, llm=LLMUsage(),
                 reason="handoff_stale", path=[action],
             )
@@ -325,7 +415,7 @@ class Bot:
         out.update(status_after=state.handoff and state.handoff.status, reason=reason)
         step = StepRecord(node=action, started_at=started, duration_ms=round((time.perf_counter() - t0) * 1000, 2),
                           decision=reason, input={"text": user_text}, output=out, error=error)
-        return Response(trace_id=uuid.uuid4().hex, session_id=session_id, kind=ReplyKind.HANDOFF, text=text,
+        return Response(trace_id=trace_id, session_id=session_id, kind=ReplyKind.HANDOFF, text=text,
                         sources=[], steps=[step], latency_ms=step.duration_ms, llm=LLMUsage(), reason=reason,
                         path=[action], actions=actions, handoff_offer_id=offer.offer_id if offer else None,
                         handoff_attempt_result=attempt_result)

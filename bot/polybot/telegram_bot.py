@@ -25,7 +25,9 @@ import re
 from polybot import texts
 from polybot.bot import Bot, SessionStore
 from polybot.schemas import Response
-from polybot.settings import Settings
+from polybot.logs import setup_logging
+from polybot.settings import BOT_DIR, Settings
+from polybot.tracing import check_pilot_config, hash_id
 
 logger = logging.getLogger("polybot.telegram")
 
@@ -235,7 +237,8 @@ def build_dispatcher(core: Bot, allowed: set[int]):
         _, rating, trace_id = q.data.split(":", 2)
         sid = session_id(q.message.chat.id)
         core.feedback(sid, trace_id, rating)
-        logger.info("%s feedback %s %s", sid, rating, trace_id)
+        logger.info("feedback", extra={"event": "feedback", "trace_id": trace_id,
+                                       "session": hash_id(sid), "rating": rating})
         await q.answer(FEEDBACK_THANKS)
         # Ряд оценки убираем, «Проблема решена» оставляем; повторная оценка заменила бы первую.
         try:
@@ -267,7 +270,6 @@ def build_dispatcher(core: Bot, allowed: set[int]):
             await q.message.edit_reply_markup(reply_markup=None)
         except Exception:
             pass
-        logger.info("%s %s %s %s", sid, action, resp.reason, resp.trace_id)
         await send(q.message, resp)
 
     @router.message(F.text)
@@ -280,11 +282,9 @@ def build_dispatcher(core: Bot, allowed: set[int]):
             async with ChatActionSender.typing(bot=m.bot, chat_id=m.chat.id):
                 resp = await core.respond(sid, m.text)
         except Exception:
-            logger.exception("ход упал вне графа: %s", sid)
+            logger.exception("ход упал вне графа", extra={"event": "turn_crash", "session": hash_id(sid)})
             await m.answer(texts.FALLBACK_TOOL)
             return
-        logger.info("%s %s %s %s мс %.3f ₽ %s", sid, resp.kind, resp.reason, resp.latency_ms,
-                    resp.llm.cost_rub, resp.trace_id)
         await send(m, resp)
 
     @router.message()
@@ -300,23 +300,29 @@ async def main() -> None:
     from aiogram import Bot as TgBot
     from aiogram.types import BotCommand
 
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    # JSON-строки с trace_id (9); ротация по суткам, 90 файлов (C08)
+    setup_logging(file=BOT_DIR / "data" / "polybot.log.jsonl", rotate=True)
     settings = Settings()
+    check_pilot_config(settings.tracing)
     token = settings.telegram.token.get_secret_value()
     if not token:
         raise SystemExit("нет TELEGRAM__TOKEN в bot/.env — создайте бота у @BotFather")
     store = build_store(settings)
     handoff = build_handoff(settings)
     core = Bot.from_settings(settings, store=store, handoff=handoff)
+    core.channel = "telegram"
+    await core.warm_up()
     tg = TgBot(token)
     await tg.set_my_commands([BotCommand(command="new", description="Новый вопрос"),
                               BotCommand(command="start", description="О боте")])
     allowed = settings.telegram.allowed
-    logger.info("бот запущен; доступ: %s", sorted(allowed) if allowed else "все")
+    logger.info("бот запущен", extra={"event": "start", "allowed_users": len(allowed) or "все",
+                                      "tracing": core.services.tracer.enabled})
     try:
         await build_dispatcher(core, allowed).start_polling(tg)
     finally:
         await tg.session.close()
+        core.services.tracer.flush()
         close = getattr(core.services.retriever, "close", None)
         if close:
             await close()

@@ -138,6 +138,24 @@ class HandoffSettings(BaseModel):
     timeout_s: float = 3.0
 
 
+class TracingSettings(BaseModel):
+    """Langfuse (design doc 9, ADR-005). Без ключей трейсинг выключен (NullTracer).
+    Локальный Langfuse: `docker compose --profile observability up -d` в папке bot/;
+    ключи проекта задаются там же (LANGFUSE_INIT_PROJECT_*), сюда — те же значения."""
+
+    enabled: bool = True
+    host: str = "http://localhost:3000"
+    public_key: str = ""
+    secret_key: SecretStr = SecretStr("")
+    # dev — бот на ноутбуке, pilot — бот у консультантов, harness — прогоны (ставит харнесс сам):
+    # в интерфейсе и дашборде фильтруются раздельно. С pilot бот не стартует на dev-ключах.
+    environment: str = "dev"
+    # версия кода в трейсе; пусто — git SHA (+ -dirty при незакоммиченных правках)
+    release: str = ""
+    sample_rate: float = 1.0
+    timeout_s: int = 5
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=BOT_DIR / ".env",
@@ -152,5 +170,6 @@ class Settings(BaseSettings):
     telegram: TelegramSettings = Field(default_factory=TelegramSettings)
     storage: StorageSettings = Field(default_factory=StorageSettings)
     handoff: HandoffSettings = Field(default_factory=HandoffSettings)
+    tracing: TracingSettings = Field(default_factory=TracingSettings)
     prompt_file: Path = BOT_DIR / "prompts" / "generate_v0.md"
     domain_classifier_dir: Path = REPO_DIR / "domain_classifier"

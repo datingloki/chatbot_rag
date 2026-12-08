@@ -189,3 +189,20 @@ def test_problem_marker_survives_restart(tmp_path):
     st.new_problem()
     store.save(st)
     assert store.get("s1").problem_started_at == st.problem_started_at > 0
+
+
+def test_deadline_hit_flag_set_only_when_deadline_cut_the_call():
+    import asyncio as _a
+
+    from polybot.clients.retriever import StaticRetriever
+
+    class Slow(StaticRetriever):
+        async def search(self, query, top_k, exclude_doc_ids=()):
+            await _a.sleep(1)
+            return []
+
+    bot = make_bot(retriever=Slow(), turn_deadline_s=0.2)
+    r = ask(bot, "Как заменить материал в заказе?")
+    assert r.reason == "retrieval_timeout" and r.deadline_hit
+    ok = ask(make_bot(llm=ScriptedLLM(reply("answer", "Ответ.", [CHUNK.chunk_id]))), "Как заменить материал?")
+    assert not ok.deadline_hit
