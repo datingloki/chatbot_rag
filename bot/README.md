@@ -181,6 +181,41 @@ handoff_cancel`); проверки `handoff_calls`, `handoff_records`, `handoff_
 `Bot.handoff_action`: ключ от дублей — id предложения, номер обращения — только после ответа
 инструмента.
 
+## Наблюдаемость (КТ4)
+
+Трейсы — self-hosted Langfuse ([ADR-005](../adr/005-langfuse-tracing.md)), логи — JSON-строки с
+`trace_id`, по ним же — дашборд SLI и реплей. Без ключей `TRACING__*` трейсинг выключен.
+
+```bash
+docker compose --profile observability up -d          # Langfuse → http://localhost:3000
+```
+
+- **Трейс:** один ход = один трейс (`trace_id` = `Response.trace_id`): очередь чата, узлы графа,
+  генерация с промптом и токенами, попытки инструментов (с упавшими), итог хода. Падение вне
+  графа — тоже ход: fallback `internal_error`, шаг `crash`, уровень ERROR. Окружения: `dev` (бот на
+  ноутбуке), `harness` (прогоны, ставится автоматически), `pilot`; `release` — git SHA (+`-dirty`).
+- **Логи:** бот — `data/polybot.log.jsonl` (ротация в полночь, 90 файлов); прогон — `logs.jsonl` в
+  его папке. Событие `turn` — итог хода без текста; `tool_attempt_failed` — упавшая попытка.
+- **Дашборд:** `python -m harness.dashboard --run <run_id>` | `--env pilot --days 7` | `--logs …`
+  → `dashboard.html` и `sli.json`. Квантили не показываются при малом n (P95 — от 60 ходов),
+  статус SLO — по 95% интервалу.
+- **Реплей:** `python -m harness.replay --run <папка прогона> [--trace id] [--set key=value]` или
+  `--langfuse <trace_id>` — ход по записанным ответам инструментов, без сети.
+
+**Срок хранения 90 дней (C08)** — `ops/retention.sh` раз в сутки: SQLite (`polybot.retention`),
+трейсы Langfuse (`polybot.langfuse_retention`), сырые события в MinIO (`mc rm --older-than 90d`:
+удаление трейса через API не трогает пачки OTel в `events/otel/…`). Cron на сервере пилота:
+
+```cron
+30 3 * * * POLYBOT_SERVICE=polybot /opt/chatbot_rag/bot/ops/retention.sh >> /var/log/polybot-retention.log 2>&1
+```
+
+**Перед пилотом:** `TRACING__ENVIRONMENT=pilot` и свои ключи `TRACING__PUBLIC_KEY/SECRET_KEY` — с
+dev-ключами бот не стартует; в окружении docker compose — свои `LANGFUSE_ENCRYPTION_KEY`
+(`openssl rand -hex 32`), `LANGFUSE_SALT`, `LANGFUSE_NEXTAUTH_SECRET`, пароли `LANGFUSE_PG_PASSWORD`,
+`LANGFUSE_CLICKHOUSE_PASSWORD`, `LANGFUSE_REDIS_PASSWORD`, `LANGFUSE_MINIO_PASSWORD`,
+`LANGFUSE_INIT_USER_PASSWORD`. Мониторинга с алертами пока нет — только дашборд по запросу.
+
 ## Граф
 
 Сгенерирован командой `python -m polybot.graph_config`.. Пунктиром дорисованы переходы, которых нет в графе, потому что их делает оркестратор: при исчерпании бюджета шагов или падении узла ход уходит в `fallback`, а ответ
