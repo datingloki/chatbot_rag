@@ -11,6 +11,7 @@
 - cases.jsonl  — по строке на кейс и повтор: ожидание, действие системы, текст, источники,
                  задержка, токены, стоимость;
 - traces.jsonl — шаги графа каждого хода (для RAG): по ним разбираются провалы;
+- logs.jsonl   — структурированные логи прогона (polybot.logs): событие `turn` на ход с trace_id;
 - summary.json — M01a (автоматическая часть M01) и метрики маршрута по определениям
                  `s0_baseline/evaluate.py` (M01r, M17, M04r, M05r, M06r, M02r), задержка P50/P95,
                  стоимость; при --repeat — разброс.
@@ -263,8 +264,16 @@ def main() -> None:
     concurrency = 1 if args.system == "s0" else args.concurrency
 
     run_id = f"run_{args.system}_{args.set}_{time.strftime('%Y%m%d_%H%M%S')}"
+    if isinstance(system, RagSystem):           # трейсы прогона в Langfuse — по тегу run_id
+        system.trace_meta = {"run_id": run_id, "set": args.set, "tags": [run_id, args.set]}
+        system.bot.channel = "harness"
     out = RESULTS / run_id
     out.mkdir(parents=True, exist_ok=True)
+    from polybot.logs import setup_logging
+
+    import logging
+
+    setup_logging(file=out / "logs.jsonl", stream_level=logging.WARNING)
     meta = {"run_id": run_id, "system": args.system, "set": args.set,
             "set_file": str(path.relative_to(REPO_DIR)),
             "set_sha256": hashlib.sha256(path.read_bytes()).hexdigest()[:16],
@@ -295,10 +304,17 @@ def main() -> None:
 
     t0 = time.time()
     try:
-        asyncio.run(run_cases(system, cases, args.repeat, concurrency, SourceChecker(), on_row))
+        async def go() -> None:
+            if isinstance(system, RagSystem):    # загрузка моделей вне замера задержки, в том же цикле
+                await system.bot.warm_up()
+            await run_cases(system, cases, args.repeat, concurrency, SourceChecker(), on_row)
+
+        asyncio.run(go())
     finally:
         cases_f.close()
         traces_f.close()
+        if isinstance(system, RagSystem):
+            system.bot.services.tracer.flush()
 
     per_repeat = [summarize([r for r in rows if r["repeat"] == rep]) for rep in range(args.repeat)]
     summary = {"all_repeats": summarize(rows), "per_repeat": per_repeat if args.repeat > 1 else None,

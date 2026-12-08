@@ -115,7 +115,11 @@ class RagSystem:
         from polybot.bot import Bot
 
         self.settings = settings or Settings()
+        # трейсы харнесса — в своём окружении Langfuse, не вперемешку с ботом (ревью п. 10)
+        self.settings.tracing.environment = "harness"
         self.bot = Bot.from_settings(self.settings, **bot_kwargs)
+        # Что харнесс добавляет в каждый трейс Langfuse: id прогона, набор (задаёт harness.run)
+        self.trace_meta: dict[str, Any] = {}
 
     def info(self) -> dict[str, Any]:
         from polybot.nodes.rag import load_prompt
@@ -139,14 +143,19 @@ class RagSystem:
                                                          "min_chunk_score"}),
             "limits": s.limits.model_dump(),
             "graph_sha256": hashlib.sha256(self.bot.graph.to_mermaid().encode()).hexdigest()[:12],
+            "tracing": ({"langfuse": s.tracing.host, "environment": s.tracing.environment}
+                        if svc.tracer.enabled else None),
         }
 
     async def reply(self, case: dict[str, Any]) -> SystemReply:
         sid = case["case_id"]
         self.bot.store.save(seed_session(case))
         own = origin_omnidesk(case)
-        resp = await self.bot.respond(sid, case["input"]["user_message"],
-                                      exclude_doc_ids=(f"omnidesk:{own}",) if own else ())
+        resp = await self.bot.respond(
+            sid, case["input"]["user_message"], exclude_doc_ids=(f"omnidesk:{own}",) if own else (),
+            trace_meta={"case_id": sid, "class": case.get("primary_class"),
+                        "expected_action": case.get("expected_action"), **self.trace_meta,
+                        "tags": ["harness", *self.trace_meta.get("tags", [])]})
         u = resp.llm
         return SystemReply(
             action=ACTION[resp.kind], text=resp.text, reason=resp.reason,
