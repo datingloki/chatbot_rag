@@ -379,10 +379,16 @@ class Validate(BaseNode):
             ctx.sources = list(seen.values())
             ctx.reply(ReplyKind.ANSWER, text, reason="grounded_answer")
         elif kind == "clarify":
+            asked = [t.text for t in ctx.session.problem_history if t.role == "assistant" and t.kind is ReplyKind.CLARIFY]
             if ctx.clarifications_left <= 0:
                 # Шестого уточнения нет: предлагаем консультанта (C04).
                 ctx.reply(ReplyKind.HANDOFF, f"{texts.HANDOFF_LIMIT} {texts.HANDOFF_TAIL}",
                           reason="clarify_limit")
+            elif asked and text == asked[-1]:
+                # Тот же вопрос дословно: пользователь уже ответил на него (часто «не знаю»), повтор не
+                # даст новых сведений — только ходы до лимита (диалоги 09.12.2026). Консультант.
+                ctx.reply(ReplyKind.HANDOFF, f"{texts.HANDOFF_LIMIT} {texts.HANDOFF_TAIL}",
+                          reason="clarify_repeated")
             else:
                 ctx.reply(ReplyKind.CLARIFY, text, reason="question_unclear")
                 ctx.set_pending = PendingClarification.QUESTION

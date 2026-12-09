@@ -134,12 +134,30 @@ def test_sixth_clarification_is_never_sent():
 
 def test_clarification_limit_is_shared_between_domain_and_no_answer():
     bot = make_bot(retriever=StaticRetriever([WEAK]))   # ниже порога → no_answer
-    for i in range(3):
-        assert ask(bot, f"??? {i}").kind is ReplyKind.CLARIFY
-    for i in range(2):
-        assert ask(bot, f"вопрос {i}").kind is ReplyKind.CLARIFY
-    r = ask(bot, "ещё вопрос")
+    for i in range(5):
+        assert ask(bot, f"??? {i}").kind is ReplyKind.CLARIFY      # 5 уточнений домена — лимит исчерпан
+    r = ask(bot, "вопрос")
     assert r.kind is ReplyKind.HANDOFF and r.reason == "no_evidence_clarify_limit"
+
+
+def test_no_evidence_clarification_is_not_repeated():
+    """Диалоги 09.12.2026: бот повторял «нет надёжного ответа, уточните…» после каждого «не знаю»
+    до лимита. Теперь второй ход без опоры по той же проблеме — сразу консультант."""
+    bot = make_bot(retriever=StaticRetriever([WEAK]))
+    first = ask(bot, "Как учесть замену материала?")
+    assert first.kind is ReplyKind.CLARIFY and first.reason == "no_evidence"
+    assert "что именно нужно сделать" in first.text
+    second = ask(bot, "Не знаю.")
+    assert second.kind is ReplyKind.HANDOFF and second.reason == "no_evidence_after_clarify"
+    assert second.text.startswith(texts.NO_ANSWER_AFTER_CLARIFY)
+
+
+def test_no_evidence_counter_is_per_problem():
+    bot = make_bot(retriever=StaticRetriever([WEAK]))
+    ask(bot, "Как учесть замену материала?")
+    bot.new_problem("s1")                                # /new или «Проблема решена»
+    r = ask(bot, "Как вести склад?")
+    assert r.kind is ReplyKind.CLARIFY and r.reason == "no_evidence"   # новая проблема — снова уточнение
 
 
 # ---------------------------------------------------------------- RAG и проверка ответа
@@ -307,3 +325,15 @@ def test_every_step_is_recorded():
     assert gen.output["prompt_version"].startswith("generate_v0@")
     final = r.steps[-1]
     assert "state_before" in final.output and "state_after" in final.output
+
+
+
+def test_model_clarification_is_not_repeated_verbatim():
+    q = "Какая именно функция или документ вызывает затруднение?"
+    bot = make_bot(llm=ScriptedLLM(reply("clarify", q), reply("clarify", q), reply("clarify", "Другой вопрос?")))
+    assert ask(bot, "Как заменить материал в заказе?").reason == "question_unclear"
+    r = ask(bot, "Не знаю.")
+    assert r.kind is ReplyKind.HANDOFF and r.reason == "clarify_repeated"
+    bot2 = make_bot(llm=ScriptedLLM(reply("clarify", q), reply("clarify", "Другой вопрос?")))
+    ask(bot2, "Как заменить материал в заказе?")
+    assert ask(bot2, "Не знаю.").reason == "question_unclear"          # новый вопрос — можно

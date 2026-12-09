@@ -32,13 +32,23 @@ class ClarifyDomain(BaseNode):
 
 
 class NoAnswer(BaseNode):
-    """Вопрос в домене, но надёжных фрагментов нет. Пустая выдача ≠ вне домена (2.2)."""
+    """Вопрос в домене, но надёжных фрагментов нет. Пустая выдача ≠ вне домена (2.2).
+
+    Первый раз — уточнение готовым текстом (без LLM). Если бот уже задал это уточнение по текущей
+    проблеме, а опоры по-прежнему нет, — не переспрашивает тем же шаблоном, а предлагает
+    консультанта: прогон диалогов 09.12.2026 показал, что повтор после «не знаю» не даёт ничего,
+    кроме лишних ходов до лимита C04."""
 
     name = "no_answer"
 
     async def run(self, ctx: Context) -> None:
-        ctx.note(clarifications_left=ctx.clarifications_left)
-        if ctx.clarifications_left > 0:
+        asked_before = any(t.role == "assistant" and t.text == texts.NO_ANSWER_CLARIFY
+                           for t in ctx.session.problem_history)
+        ctx.note(clarifications_left=ctx.clarifications_left, asked_before=asked_before)
+        if asked_before:
+            ctx.reply(ReplyKind.HANDOFF, f"{texts.NO_ANSWER_AFTER_CLARIFY} {texts.HANDOFF_TAIL}",
+                      reason="no_evidence_after_clarify")
+        elif ctx.clarifications_left > 0:
             ctx.reply(ReplyKind.CLARIFY, texts.NO_ANSWER_CLARIFY, reason="no_evidence")
             ctx.set_pending = PendingClarification.QUESTION
         else:

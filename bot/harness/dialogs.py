@@ -8,7 +8,8 @@
     .venv/bin/python -m harness.dialogs build                 # отчёт: у каких кейсов будет dialog
     .venv/bin/python -m harness.dialogs build --write         # записать поле dialog в dev
     .venv/bin/python -m harness.dialogs run                   # прогон dev, пользователь scripted
-    .venv/bin/python -m harness.dialogs run --user llm        # пользователь — LLM по фактам кейса
+    .venv/bin/python -m harness.dialogs run --user llm        # пользователь сообщает только запрошенное
+    .venv/bin/python -m harness.dialogs run --user llm --judge   # + оценка каждого уточнения судьёй
     .venv/bin/python -m harness.dialogs run --classes K6 --limit 10
 
 eval и all_cases (в нём есть кейсы eval) — только с HARNESS_ALLOW_EVAL=1.
@@ -28,11 +29,18 @@ K3 («нужно уточнение») полного диалога не пол
 
 Симулятор пользователя:
 - `scripted` — на каждое уточнение отдаёт следующий ответ из `user_replies`, когда ответы
-  кончились — «Больше уточнить не могу». Воспроизводимо и бесплатно; именно так ответил
-  пользователь в размеченном кейсе.
-- `llm` — модель в роли пользователя отвечает на конкретный вопрос бота, используя только
-  `user_replies`; о том, чего там нет, говорит «не знаю». Реалистичнее: видно, понял ли бот
-  ответ не на «свой» вопрос и остановился ли, когда пользователь ничего не знает.
+  кончились — «Больше уточнить не могу». Воспроизводимо и бесплатно, но оптимистично (ревью КТ3):
+  пользователь выдаёт нужный факт, даже если бот спросил не о том, поэтому верный итог ещё не
+  значит, что уточнение было полезным.
+- `llm` — пользователь сообщает только то, о чём спросили. Модель не пишет ответ сама: она лишь
+  выбирает, какие из ещё не сообщённых реплик `user_replies` запрошены вопросом бота, и ответ —
+  эти реплики дословно; ничего не запрошено — «Не знаю.»; всё уже сказано — «Больше уточнить не
+  могу.» Так симулятор не может ни выдать незапрошенный факт, ни придумать новый.
+
+Оценка уточнений (`--judge`): модель-судья оценивает каждый вопрос бота — по делу / частично /
+не по делу — относительно того, что знает пользователь (`user_replies`), и эталонных уточнений
+(`reference_questions`; поле `missing_user_information` у диалогов dev пустое). Судья из той же
+семьи моделей, что и бот (Qwen) — оценка предварительная, спорные случаи сверяет человек.
 
 Результат — harness/results/dialogs_<набор>_<пользователь>_<время>/: meta.json, cases.jsonl
 (все ходы, вопросы бота и эталонные вопросы — для ручной проверки полезности), summary.json.
@@ -47,7 +55,9 @@ import os
 import time
 from collections import Counter
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 from harness.normalize_evidence import COMPACT, line_format
 from harness.run import RESULTS, SETS, SourceChecker, frac, git_state, quantile
@@ -114,58 +124,151 @@ def build(path: Path, write: bool) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------- симуляторы пользователя
+DONT_KNOW = "Не знаю."
+
+
 class ScriptedUser:
     name = "scripted"
 
-    async def reply(self, dialog: dict[str, Any], question: str, i: int) -> tuple[str, float]:
+    async def reply(self, dialog: dict[str, Any], question: str, i: int, told: set[int]) -> dict[str, Any]:
         replies = dialog["user_replies"]
-        return (replies[i] if i < len(replies) else NO_MORE), 0.0
+        if i < len(replies):
+            return {"text": replies[i], "revealed": [i], "cost": 0.0}
+        return {"text": NO_MORE, "revealed": [], "cost": 0.0}
 
 
-USER_PROMPT = """Ты — пользователь программы 1С:Полиграфия и пишешь в чат поддержки. Бот задал тебе вопрос.
-Ответь как пользователь: коротко, по-русски, только тем, что есть в «Что ты знаешь». Ничего не придумывай:
-если ответа на вопрос в этих сведениях нет — так и скажи («не знаю», «не могу сказать»).
-Не задавай встречных вопросов, не благодари, не объясняй, что ты симулятор.
+class _JsonLLM:
+    """Короткий вызов модели с ответом по схеме Pydantic (симулятор, судья): temperature 0."""
 
-Что ты знаешь (твои реплики, которые ты готов сообщить):
+    def __init__(self, settings: Settings, schema: type[BaseModel], max_tokens: int) -> None:
+        from polybot.clients.llm import OpenAICompatibleLLM
+
+        self.cfg = settings.llm.model_copy(update={"temperature": 0.0, "max_tokens": max_tokens})
+        self.llm, self.schema = OpenAICompatibleLLM(self.cfg), schema
+
+    async def ask(self, prompt: str) -> tuple[BaseModel | None, float]:
+        from polybot.nodes.rag import _strip_titles, strip_fences
+
+        r = await self.llm.complete([{"role": "user", "content": prompt}],
+                                    json_schema=_strip_titles(self.schema.model_json_schema()))
+        cost = (r.prompt_tokens * self.cfg.price_in_per_1k + r.completion_tokens * self.cfg.price_out_per_1k) / 1000
+        try:
+            return self.schema.model_validate_json(strip_fences(r.text)), cost
+        except ValidationError:
+            return None, cost
+
+
+class Requested(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    facts: list[int]          # номера реплик пользователя, которые запрашивает вопрос бота
+
+
+USER_PROMPT = """Ты помогаешь проверять чат-бота поддержки программы 1С:Полиграфия.
+Пользователь знает только перечисленные ниже сведения — это его реплики. Бот задал пользователю вопрос.
+Определи, какие из ЕЩЁ НЕ СООБЩЁННЫХ сведений пользователь сообщил бы в ответ на этот вопрос.
+
+Сведение подходит, если оно отвечает на вопрос бота или на его часть — так, как ответил бы обычный человек:
+- открытый вопрос («что именно нужно?», «в чём проблема?», «опишите, что происходит», «уточните вопрос»)
+  отвечается сведением, которое описывает проблему или вопрос пользователя;
+- вопрос с вариантами («не сохраняет, не отображает или что-то другое?») отвечается сведением, которое
+  описывает, что происходит, даже если его нет среди вариантов;
+- конкретный вопрос («какой релиз?», «какой текст ошибки?», «в каком документе?») отвечается только
+  сведением, где есть именно это.
+Не подходит сведение, которое бот не спрашивал, даже если оно было бы ему полезно. Если вопрос о другом —
+верни пустой список.
+
+Примеры.
+Сведения: 1. Ошибка при проведении заказа, релиз 3.0.14. Вопрос: «Опишите, что происходит?» → [1]
+Сведения: 1. В типовой базе отчёт работает, а у нас после доработки нет. Вопрос: «Какой у вас релиз?» → []
+Сведения: 1. Хочу понять, какая настройка разрешает менять время. Вопрос: «Что именно вам нужно узнать?» → [1]
+
+Первое сообщение пользователя: {first}
+
+Сведения пользователя:
 {facts}
 
-Уже сообщил боту: {told}
-
 Вопрос бота:
-{question}"""
+{question}
+
+Ответ — JSON: {{"facts": [номера подходящих сведений]}}"""
 
 
 class LLMUser:
-    """Пользователь-модель: отвечает на вопрос бота только по фактам кейса (temperature 0)."""
+    """Пользователь сообщает только запрошенное (ревью КТ3). Модель выбирает номера реплик, текст
+    ответа — сами реплики дословно: ничего незапрошенного и ничего придуманного."""
 
     name = "llm"
 
     def __init__(self, settings: Settings) -> None:
-        from polybot.clients.llm import OpenAICompatibleLLM
+        self.model = _JsonLLM(settings, Requested, max_tokens=60)
 
-        cfg = settings.llm.model_copy(update={"temperature": 0.0, "response_format": "none",
-                                              "max_tokens": 200})
-        self.llm, self.cfg = OpenAICompatibleLLM(cfg), cfg
+    async def reply(self, dialog: dict[str, Any], question: str, i: int, told: set[int]) -> dict[str, Any]:
+        replies = dialog["user_replies"]
+        left = [k for k in range(len(replies)) if k not in told]
+        if not left:
+            return {"text": NO_MORE, "revealed": [], "cost": 0.0}
+        facts = "\n".join(f"{k + 1}. {'(уже сообщено) ' if k in told else ''}{t}" for k, t in enumerate(replies))
+        res, cost = await self.model.ask(USER_PROMPT.format(first=dialog["first_message"], facts=facts,
+                                                            question=question))
+        picked = sorted({n - 1 for n in (res.facts if res else []) if 1 <= n <= len(replies)} - told)
+        text = " ".join(replies[k] for k in picked) if picked else DONT_KNOW
+        return {"text": text, "revealed": picked, "cost": cost, "parse_error": res is None}
 
-    async def reply(self, dialog: dict[str, Any], question: str, i: int) -> tuple[str, float]:
-        facts = "\n".join(f"- {t}" for t in dialog["user_replies"]) or "- (ничего)"
-        told = "; ".join(dialog["user_replies"][:i]) or "ничего, кроме первого сообщения"
-        r = await self.llm.complete([{"role": "user", "content": USER_PROMPT.format(
-            facts=facts, told=told, question=question)}])
-        cost = (r.prompt_tokens * self.cfg.price_in_per_1k + r.completion_tokens * self.cfg.price_out_per_1k) / 1000
-        return r.text.strip() or NO_MORE, cost
+
+class Relevance(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    verdict: Literal["relevant", "partly", "irrelevant"]
+    reason: str
+
+
+JUDGE_PROMPT = """Ты оцениваешь уточняющий вопрос чат-бота поддержки программы 1С:Полиграфия.
+Хороший уточняющий вопрос просит именно то, чего не хватает, чтобы ответить пользователю, и не
+переспрашивает уже сказанное.
+
+Первое сообщение пользователя: {first}
+Диалог до вопроса:
+{history}
+
+Что пользователь на самом деле может сообщить (его реплики из разметки):
+{facts}
+Как уточнял консультант в размеченном диалоге (эталон, не единственно верный вариант):
+{reference}
+
+Вопрос бота:
+{question}
+
+Оцени: relevant — вопрос по делу, ответ на него даёт недостающие сведения; partly — связан с
+нужным, но слишком общий, лишний или спрашивает сразу много; irrelevant — о другом, о уже
+сказанном или бесполезен для ответа.
+Ответ — JSON: {{"verdict": "relevant" | "partly" | "irrelevant", "reason": "одно предложение"}}"""
+
+
+class Judge:
+    def __init__(self, settings: Settings) -> None:
+        self.model = _JsonLLM(settings, Relevance, max_tokens=150)
+
+    async def rate(self, dialog: dict[str, Any], turns: list[dict[str, Any]], question: str) -> dict[str, Any]:
+        history = "\n".join(f"Пользователь: {t['user']}\nБот: {t['bot']}" for t in turns[:-1]) or "(нет)"
+        res, cost = await self.model.ask(JUDGE_PROMPT.format(
+            first=dialog["first_message"], history=history,
+            facts="\n".join(f"- {t}" for t in dialog["user_replies"]) or "- (ничего)",
+            reference="\n".join(f"- {q}" for q in dialog["reference_questions"]) or "- (нет)", question=question))
+        if res is None:
+            return {"verdict": None, "reason": "ответ судьи не разобран", "cost": cost}
+        return {"verdict": res.verdict, "reason": res.reason, "cost": cost}
 
 
 # ---------------------------------------------------------------- прогон
-async def run_dialog(bot, case: dict[str, Any], user, rep: int, checker: SourceChecker) -> dict[str, Any]:
+async def run_dialog(bot, case: dict[str, Any], user, rep: int, checker: SourceChecker,
+                     judge: Judge | None = None) -> dict[str, Any]:
     from harness.systems import ACTION, origin_omnidesk
 
     d = get_dialog(case)
     own = origin_omnidesk(case)
     exclude = (f"omnidesk:{own}",) if own else ()
     session = f"dialog:{case['case_id']}#r{rep}"
-    msg, turns, asked, user_cost = d["first_message"], [], 0, 0.0
+    msg, turns, asked, user_cost, judge_cost = d["first_message"], [], 0, 0.0, 0.0
+    told: set[int] = set()
     t0 = time.perf_counter()
     r = None
     for _ in range(d["max_clarifications"] + 2):        # +2: лишний ход покажет, что бот не остановился
@@ -176,8 +279,15 @@ async def run_dialog(bot, case: dict[str, Any], user, rep: int, checker: SourceC
         if r.kind is not ReplyKind.CLARIFY:
             break
         asked += 1
-        msg, c = await user.reply(d, r.text, asked - 1)
-        user_cost += c
+        if judge is not None:
+            rel = await judge.rate(d, turns, r.text)
+            judge_cost += rel.pop("cost")
+            turns[-1]["relevance"] = rel
+        ans = await user.reply(d, r.text, asked - 1, told)
+        user_cost += ans.pop("cost")
+        told |= set(ans["revealed"])
+        turns[-1]["user_answer"] = ans                    # что пользователь смог сообщить на этот вопрос
+        msg = ans["text"]
     final = ACTION[r.kind]
     gdocs = checker.gold_docs(case, own)
     from harness.systems import SystemReply
@@ -185,6 +295,7 @@ async def run_dialog(bot, case: dict[str, Any], user, rep: int, checker: SourceC
     sr = SystemReply(action=final, text=r.text, reason=r.reason, latency_ms=0.0,
                      sources=[{"doc_id": s.doc_id, "title": s.title, "url": s.url} for s in r.sources])
     n_replies = len(d["user_replies"])
+    questions = [t["bot"] for t in turns if t["kind"] == "clarify"]
     return {
         "case_id": case["case_id"], "repeat": rep, "class": case["primary_class"],
         "expected_outcome": d["expected_outcome"], "final_action": final, "final_reason": r.reason,
@@ -197,9 +308,26 @@ async def run_dialog(bot, case: dict[str, Any], user, rep: int, checker: SourceC
         "source_verdict": checker.verdict(sr, gdocs), "gold_docs": sorted(gdocs),
         "bot_questions": [t["bot"] for t in turns if t["kind"] == "clarify"],
         "reference_questions": d["reference_questions"],
+        # вопросы бота, на которые пользователю было что сообщить (новые сведения), и «не знаю»
+        "questions_with_new_info": sum(bool(t.get("user_answer", {}).get("revealed")) for t in turns),
+        "user_dont_know": sum(t.get("user_answer", {}).get("text") == DONT_KNOW for t in turns),
+        # тот же вопрос дословно сразу после ответа пользователя (часто — шаблон «нет надёжного ответа»)
+        "repeated_question": sum(a == b for a, b in zip(questions, questions[1:])),
+        "relevance": [t["relevance"]["verdict"] for t in turns if t.get("relevance")],
         "turns": turns, "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
         "bot_rub": round(sum(t["llm_rub"] for t in turns), 4), "user_rub": round(user_cost, 4),
+        "judge_rub": round(judge_cost, 4),
     }
+
+
+def _relevance(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
+    verdicts = [v for r in rows for v in r.get("relevance", [])]
+    if not verdicts:
+        return None
+    c, rated = Counter(verdicts), [v for v in verdicts if v]
+    return {"questions": len(verdicts), "relevant": frac(c["relevant"], len(rated)),
+            "partly": frac(c["partly"], len(rated)), "irrelevant": frac(c["irrelevant"], len(rated)),
+            "not_parsed": c[None]}
 
 
 def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -218,15 +346,26 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
                               "over_limit": frac(sum(r["over_limit"] for r in rows), len(rows))},
         "D4_kept_asking_after_user_told_all": frac(sum(r["after_replies_exhausted"] > 0 for r in rows), len(rows)),
         "asked_on_first_turn": frac(sum(r["asked_on_first_turn"] for r in rows), len(rows)),
+        # D5: вопрос бота запросил то, что пользователь знает (у scripted всегда «да» — поэтому
+        # смотреть в режиме llm); «не знаю» — бот спросил о том, чего пользователь сообщить не может
+        "D5_questions_with_new_info": frac(sum(r.get("questions_with_new_info", 0) for r in rows),
+                                           sum(r["clarifications"] for r in rows)),
+        "user_dont_know_answers": sum(r.get("user_dont_know", 0) for r in rows),
+        # D7: бот повторил тот же вопрос дословно — не учёл ответ пользователя
+        "D7_dialogs_with_repeated_question": frac(sum(r.get("repeated_question", 0) > 0 for r in rows), len(rows)),
+        "repeated_questions": sum(r.get("repeated_question", 0) for r in rows),
+        # D6: уточнения по делу — по оценке судьи (--judge)
+        "D6_relevance": _relevance(rows),
         "fallback_reasons": dict(Counter(r["final_reason"] for r in rows if r["final_action"] == "fallback")),
         "latency_ms_per_dialog": {"p50": round(quantile([r["latency_ms"] for r in rows], 0.5), 1),
                                   "p95": round(quantile([r["latency_ms"] for r in rows], 0.95), 1)},
         "cost_rub": {"bot": round(sum(r["bot_rub"] for r in rows), 3),
-                     "user_simulator": round(sum(r["user_rub"] for r in rows), 3)},
+                     "user_simulator": round(sum(r["user_rub"] for r in rows), 3),
+                     "judge": round(sum(r.get("judge_rub", 0) for r in rows), 3)},
     }
 
 
-async def run_all(rag, cases, user, repeat: int, concurrency: int, on_row) -> None:
+async def run_all(rag, cases, user, repeat: int, concurrency: int, on_row, judge: Judge | None = None) -> None:
     checker = SourceChecker()
     sem = asyncio.Semaphore(concurrency)
     done = 0
@@ -234,7 +373,7 @@ async def run_all(rag, cases, user, repeat: int, concurrency: int, on_row) -> No
     async def one(case, rep):
         nonlocal done
         async with sem:
-            on_row(await run_dialog(rag.bot, case, user, rep, checker))
+            on_row(await run_dialog(rag.bot, case, user, rep, checker, judge))
         done += 1
         if done % 10 == 0 or done == len(cases) * repeat:
             print(f"  {done}/{len(cases) * repeat}")
@@ -253,8 +392,17 @@ def print_summary(s: dict[str, Any]) -> None:
           f"сверх лимита {f(s['D3_clarifications']['over_limit'])}")
     print(f"  D4 спрашивал, когда пользователь всё сказал {f(s['D4_kept_asking_after_user_told_all'])}")
     print(f"  уточнил на первом ходе                   {f(s['asked_on_first_turn'])}")
+    print(f"  D5 вопрос запросил то, что знает пользователь {f(s['D5_questions_with_new_info'])}; "
+          f"ответов «не знаю»: {s['user_dont_know_answers']}")
+    print(f"  D7 повторил тот же вопрос дословно        {f(s['D7_dialogs_with_repeated_question'])} диалогов; "
+          f"повторов {s['repeated_questions']}")
+    if s["D6_relevance"]:
+        rel = s["D6_relevance"]
+        print(f"  D6 уточнения по делу (судья)             {f(rel['relevant'])}; частично {f(rel['partly'])}; "
+              f"не по делу {f(rel['irrelevant'])}")
     print(f"  P50/P95 диалога {s['latency_ms_per_dialog']['p50']}/{s['latency_ms_per_dialog']['p95']} мс, "
-          f"LLM: бот {s['cost_rub']['bot']} ₽, симулятор {s['cost_rub']['user_simulator']} ₽")
+          f"LLM: бот {s['cost_rub']['bot']} ₽, симулятор {s['cost_rub']['user_simulator']} ₽, "
+          f"судья {s['cost_rub']['judge']} ₽")
 
 
 def cmd_run(args) -> None:
@@ -271,12 +419,14 @@ def cmd_run(args) -> None:
     settings = Settings()
     rag = RagSystem(settings)
     user = LLMUser(settings) if args.user == "llm" else ScriptedUser()
+    judge = Judge(settings) if args.judge else None
     run_id = f"dialogs_{args.set}_{user.name}_{time.strftime('%Y%m%d_%H%M%S')}"
     out = RESULTS / run_id
     out.mkdir(parents=True, exist_ok=True)
     meta = {"run_id": run_id, "set": args.set, "set_file": str(path.relative_to(REPO_DIR)),
             "set_sha256": hashlib.sha256(path.read_bytes()).hexdigest()[:16], "n_dialogs": len(cases),
-            "repeat": args.repeat, "user_simulator": user.name, "dialog_version": DIALOG_VERSION,
+            "repeat": args.repeat, "user_simulator": user.name, "judge": bool(judge),
+            "dialog_version": DIALOG_VERSION,
             "filters": {"limit": args.limit, "classes": args.classes}, "git": git_state(),
             "system_info": rag.info(), "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     print(f"{run_id}: {len(cases)} диалогов × {args.repeat}, пользователь {user.name}")
@@ -287,7 +437,7 @@ def cmd_run(args) -> None:
             f.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
         t0 = time.time()
         try:
-            asyncio.run(run_all(rag, cases, user, args.repeat, args.concurrency, on_row))
+            asyncio.run(run_all(rag, cases, user, args.repeat, args.concurrency, on_row, judge))
         finally:
             close = getattr(rag.bot.services.retriever, "close", None)
             if close:
@@ -315,6 +465,7 @@ def main() -> None:
     r.add_argument("--limit", type=int)
     r.add_argument("--repeat", type=int, default=1)
     r.add_argument("--concurrency", type=int, default=4)
+    r.add_argument("--judge", action="store_true", help="оценить каждое уточнение бота моделью-судьёй")
     args = ap.parse_args()
     path = (args.file.resolve() if getattr(args, "file", None) else SETS[args.set])
     if path != SETS["dev"] and os.environ.get("HARNESS_ALLOW_EVAL") != "1":
