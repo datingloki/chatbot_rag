@@ -125,3 +125,12 @@ def test_split_long_message_keeps_lines_whole():
 def test_dispatcher_builds():
     dp = build_dispatcher(make_bot(), allowed={1})
     assert dp.sub_routers and session_id(5) == "tg:5"
+
+
+def test_start_screen_says_dialogs_are_stored():
+    """Прозрачность (design doc 2.3, 10.3): первый экран говорит, что диалоги сохраняются,
+    сколько, зачем и что вопрос уходит провайдеру модели."""
+    from polybot.telegram_bot import START
+
+    assert "сохраняются до 90 дней" in START and "проверять и улучшать" in START
+    assert "Yandex AI Studio" in START and "/new" in START

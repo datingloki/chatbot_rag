@@ -68,6 +68,7 @@ class Turn:
     sample_rate: float = 1.0
     deadline_hit: bool = False
     errors: list[str] = field(default_factory=list)
+    state: dict[str, Any] = field(default_factory=dict)          # state_summary (polybot/logs.py)
 
 
 def _split_path(path: list[str]) -> tuple[list[str], dict[str, str]]:
@@ -92,7 +93,8 @@ def _turn(trace_id: str, ts: float, name: str, m: dict[str, Any]) -> Turn:
                 steps=int(m.get("steps") or len(nodes)), step_ms=_step_ms(m.get("step_ms")),
                 tool_attempts=m.get("tool_attempts") or {},
                 sample_rate=float(m.get("sample_rate") or 1.0),
-                deadline_hit=bool(m.get("deadline_hit")), errors=m.get("errors") or [])
+                deadline_hit=bool(m.get("deadline_hit")), errors=m.get("errors") or [],
+                state=m.get("state") or {})
 
 
 def _step_ms(v: Any) -> list[tuple[str, float]]:
@@ -324,6 +326,42 @@ def compute(turns: list[Turn], feedback: list[float] | None) -> dict[str, Any]:
                        "fallback": sum(t.kind == "fallback" for t in v)}
                    for d, v in sorted(by_day.items())},
         "latency_hist": latency_hist(lat),
+        "state": state_metrics(graph),
+    }
+
+
+CLARIFY_STOP = ("clarify_limit", "no_evidence_clarify_limit", "clarify_repeated", "no_evidence_after_clarify")
+
+
+def state_metrics(graph: list[Turn]) -> dict[str, Any]:
+    """Метрики состояния и контекста (design doc 6, 9.3). Тема не memory-heavy: «вытеснение» —
+    это отрезанное бюджетом промпта, «нерелевантный фрагмент» — слабый фрагмент (косинус ниже
+    порога опоры) в промпте и фрагменты, которые ответ не процитировал. Ходы до 09.12.2026 полей
+    `state` не содержат — они не входят в знаменатели (`with_state`)."""
+    st = [t for t in graph if t.state]
+    # проблема закончилась ответом или консультантом: сколько уточнений на неё ушло
+    closed = [t for t in st if t.kind in ("answer", "handoff") and t.state.get("clar_before") is not None]
+    used = [int(t.state["clar_before"]) for t in closed]
+    prompt = [t for t in st if "fragments" in t.state]
+    answers = [t for t in prompt if t.kind == "answer" and t.state.get("cited")]
+    frag_total = sum(t.state["fragments"] for t in answers)
+    return {
+        "with_state": {"n": len(st), "N": len(graph)},
+        "clarifications_per_problem": {
+            "problems": len(closed), "mean": round(sum(used) / len(used), 2) if used else None,
+            "p95": q_min([float(x) for x in used], .95), "max": max(used, default=None),
+            "hist": dict(sorted(Counter(used).items()))},
+        "clarify_stops": dict(Counter(t.reason for t in graph if t.reason in CLARIFY_STOP)),
+        "prompt_cut": {"fragments": share(sum(t.state.get("dropped_fragments", 0) > 0 for t in prompt), len(prompt)),
+                       "history": share(sum(t.state.get("dropped_history", 0) > 0 for t in prompt), len(prompt))},
+        "fragments_in_prompt": {"mean": round(sum(t.state["fragments"] for t in prompt) / len(prompt), 2)
+                                if prompt else None,
+                                "hist": dict(sorted(Counter(t.state["fragments"] for t in prompt).items()))},
+        "weak_fragment_in_prompt": share(sum(t.state.get("weak_fragments", 0) > 0 for t in prompt), len(prompt)),
+        "uncited_fragments": share(frag_total - sum(t.state.get("cited_in_prompt", 0) for t in answers),
+                                   frag_total),
+        "answer_not_top1": share(sum((t.state.get("best_cited_rank") or 1) > 1 for t in answers), len(answers)),
+        "chain_max": max((int(t.state.get("chain") or 0) for t in st), default=None),
     }
 
 
@@ -463,7 +501,7 @@ CSS = """
 body{margin:0;background:var(--surface-1)}
 .viz-root{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text-primary);
 background:var(--surface-1);max-width:1080px;margin:0 auto;padding:24px}
-h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:0 0 8px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:0 0 8px}h2.block{font-size:18px;margin:28px 0 4px}
 .muted{color:var(--text-secondary);font-size:13px;margin:0 0 8px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:20px 0}
 .tile{background:var(--surface-2);border-radius:10px;padding:12px 14px}
@@ -541,6 +579,7 @@ def render(s: dict[str, Any], title: str, source: str) -> str:
         tile("M09 👍 среди оценённых", fmt_share(s["feedback"]["up"]),
              f"оценено {s['feedback']['rated_answers']['n']} из {s['feedback']['rated_answers']['N']} ответов"),
     ]
+    state_tiles, state_charts = state_block(s["state"])
     kinds = [(k, v, f"{k}: {v} ходов") for k, v in s["kinds"].items()]
     reasons = [(k, v, f"{k}: {v} ходов") for k, v in list(s["reasons"].items())[:14]]
     steps = [(f"{k} шагов", v, f"{k} шагов: {v} ходов") for k, v in s["steps"]["hist"].items()]
@@ -570,10 +609,50 @@ def render(s: dict[str, Any], title: str, source: str) -> str:
 <section><h2>По дням</h2><table><tr><th>день</th><th>ходов</th><th>P95</th><th>стоимость</th>
 <th>fallback</th></tr>{days}</table></section>
 </div>
+<h2 class="block">Состояние и контекст</h2>
+<p class="muted">Design doc 6, 9.3. Тема не memory-heavy: «вытеснение» — отрезанное бюджетом промпта, «нерелевантный фрагмент» — слабый фрагмент (косинус ниже порога опоры) в промпте и непроцитированные фрагменты.</p>
+<div class="tiles">{state_tiles}</div>
+<div class="grid2">{state_charts}</div>
 </div><div id="tip" role="tooltip"></div>"""
     return (f"<!DOCTYPE html><html lang='ru'><head><meta charset='utf-8'><meta name='viewport' "
             f"content='width=device-width,initial-scale=1'><title>{html.escape(title)}</title>"
             f"<style>{CSS}</style></head><body>{body}<script>{JS}</script></body></html>")
+
+
+def state_block(st: dict[str, Any]) -> tuple[str, str]:
+    """Плитки и графики метрик состояния (design doc 6)."""
+    ws, cl = st["with_state"], st["clarifications_per_problem"]
+    if not ws["n"]:
+        msg = f"<p class='muted'>В этих ходах нет полей состояния (трейсы до 09.12.2026): 0 из {ws['N']}.</p>"
+        return "", msg
+    stops = ", ".join(f"{k} {v}" for k, v in st["clarify_stops"].items()) or "нет"
+    cut = st["prompt_cut"]
+    tiles = [
+        tile("Уточнений на проблему", "—" if cl["mean"] is None else f"{cl['mean']}",
+             f"среднее по {cl['problems']} проблемам (ответ или консультант) · P95 {cl['p95'] if cl['p95'] is not None else '—'}"
+             f" · максимум {cl['max'] if cl['max'] is not None else '—'} · лимит 5"),
+        tile("Остановки уточнений", str(sum(st["clarify_stops"].values())), stops),
+        tile("Промпт обрезан: фрагменты", fmt_share(cut["fragments"]),
+             f"{cut['fragments']['n']} из {cut['fragments']['N']} ходов с генерацией · бюджет 6 000 токенов"),
+        tile("Промпт обрезан: история", fmt_share(cut["history"]),
+             f"{cut['history']['n']} из {cut['history']['N']} ходов с генерацией"),
+        tile("Фрагментов в промпте", "—" if st["fragments_in_prompt"]["mean"] is None
+             else f"{st['fragments_in_prompt']['mean']}", "среднее на ход с генерацией, не больше 5"),
+        tile("Слабый фрагмент в промпте", fmt_share(st["weak_fragment_in_prompt"]),
+             f"{st['weak_fragment_in_prompt']['n']} из {st['weak_fragment_in_prompt']['N']} ходов: "
+             "косинус ниже порога опоры"),
+        tile("Непроцитированные фрагменты", fmt_share(st["uncited_fragments"]),
+             f"{st['uncited_fragments']['n']} из {st['uncited_fragments']['N']} фрагментов в промптах ответов"),
+        tile("Ответ не по лучшему фрагменту", fmt_share(st["answer_not_top1"]),
+             f"{st['answer_not_top1']['n']} из {st['answer_not_top1']['N']} ответов: первый по рангу не процитирован"),
+        tile("Ходов с полями состояния", f"{ws['n']} из {ws['N']}",
+             f"максимальная цепочка уточнений: {st['chain_max']}"),
+    ]
+    clar = [(f"{k} уточн.", v, f"{k} уточнений: {v} проблем") for k, v in cl["hist"].items()]
+    frags = [(f"{k} фрагм.", v, f"{k} фрагментов: {v} ходов") for k, v in st["fragments_in_prompt"]["hist"].items()]
+    charts = (bars_h(clar, "", "Уточнений до итога проблемы") +
+              bars_h(frags, "", "Фрагментов в промпте"))
+    return "".join(tiles), charts
 
 
 def main() -> None:

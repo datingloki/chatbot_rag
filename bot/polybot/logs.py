@@ -115,7 +115,41 @@ def turn_summary(resp: Response) -> dict[str, Any]:
         "tool_attempts": tool_attempts(resp),
         # SLI «обрыв по дедлайну» (3.5): флаг ставит deadline.bounded()/клиент LLM при обрыве
         "deadline_hit": resp.deadline_hit,
+        # метрики состояния и контекста (design doc 6, 9.3): только числа и id, без текстов
+        "state": state_summary(resp),
     }
+
+
+def state_summary(resp: Response) -> dict[str, Any]:
+    """Состояние и контекст хода по выходам узлов — для метрик состояния на дашборде:
+    счётчик уточнений до и после (`final`), что бюджет промпта отрезал (`generate`), сколько
+    фрагментов ушло в промпт и сколько из них слабые — ниже порога опоры `min_score`
+    (`evidence_gate`, `retrieve`), какие процитированы и на каком месте по рангу (`validate`).
+    Поля есть, только если узел был на пути хода."""
+    out: dict[str, Any] = {}
+    by_node = {s.node: (s.output or {}) for s in resp.steps}
+    if (fin := by_node.get("final")) and "state_after" in fin:
+        out["clar_before"] = (fin.get("state_before") or {}).get("clarifications")
+        out["clar_after"] = fin["state_after"].get("clarifications")
+        out["chain"] = fin["state_after"].get("chain")
+    gate, gen = by_node.get("evidence_gate"), by_node.get("generate")
+    if gate is not None and gen is not None and "kept" in gate:
+        dropped = gen.get("dropped_fragments") or []
+        in_prompt = [c for c in gate["kept"] if c not in dropped]
+        scores = {c["id"]: c["score"] for c in (by_node.get("retrieve") or {}).get("chunks", [])}
+        min_score = gate.get("min_score")
+        out["fragments"] = len(in_prompt)
+        out["weak_fragments"] = sum(1 for c in in_prompt
+                                    if min_score is not None and scores.get(c, 1.0) < min_score)
+        out["dropped_fragments"] = len(dropped)
+        out["dropped_history"] = int(gen.get("dropped_history") or 0)
+        cited = (by_node.get("validate") or {}).get("cited")
+        if cited is not None:
+            out["cited"] = len(cited)
+            out["cited_in_prompt"] = sum(1 for c in cited if c in in_prompt)
+            ranks = [in_prompt.index(c) + 1 for c in cited if c in in_prompt]
+            out["best_cited_rank"] = min(ranks) if ranks else None
+    return out
 
 
 def tool_attempts(resp: Response) -> dict[str, dict[str, int]]:

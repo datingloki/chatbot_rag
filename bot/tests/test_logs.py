@@ -57,3 +57,17 @@ def test_records_inside_turn_get_trace_id():
     log.warning("снаружи")
     log.removeHandler(h)
     assert [x["trace_id"] for x in lines] == ["abc", None]
+
+
+def test_state_summary_counts_prompt_fragments_and_citations():
+    """Метрики состояния (design doc 6, 9.3) — из выходов узлов: фрагменты в промпте,
+    процитированный и его ранг, счётчик уточнений; без текстов."""
+    from polybot.logs import turn_summary
+
+    bot = make_bot(llm=ScriptedLLM(reply("answer", "Ответ.", [CHUNK.chunk_id])))
+    r = ask(bot, "Как заменить материал после расчёта заказа?")
+    st = turn_summary(r)["state"]
+    assert st["fragments"] >= 1 and st["cited"] == 1 and st["cited_in_prompt"] == 1
+    assert st["best_cited_rank"] >= 1 and st["dropped_fragments"] == 0
+    assert st["clar_before"] == 0 and st["clar_after"] == 0
+    assert "Ответ" not in json.dumps(st, ensure_ascii=False)

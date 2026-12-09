@@ -43,3 +43,22 @@ def test_feedback_counts_last_rating_per_turn(tmp_path):
     assert s["nodes_ms"]["retrieve"]["n"] == 2                       # повторный проход узла не потерян
     assert s["tool_attempts"]["retrieve"]["calls_retried"] == 1
     assert s["tool_attempts"]["retrieve"]["attempt_ok"]["share"] == 0.5
+
+
+def test_state_metrics_from_turn_state():
+    """Метрики состояния: уточнения на проблему, обрезка промпта, слабые и непроцитированные
+    фрагменты; ходы без поля state не входят в знаменатель."""
+    st = {"clar_before": 2, "clar_after": 2, "chain": 3, "fragments": 4, "weak_fragments": 1,
+          "dropped_fragments": 1, "dropped_history": 0, "cited": 1, "cited_in_prompt": 1, "best_cited_rank": 2}
+    turns = [turn(0, 1000, state=st),
+             turn(1, 1000, state={**st, "weak_fragments": 0, "dropped_fragments": 0, "best_cited_rank": 1}),
+             turn(2, 1000, kind="clarify", reason="clarify_limit", state={"clar_before": 5, "clar_after": 5}),
+             turn(3, 1000)]                                                  # старый трейс без state
+    s = compute(turns, {})["state"]
+    assert s["with_state"] == {"n": 3, "N": 4}
+    assert s["clarifications_per_problem"]["problems"] == 2 and s["clarifications_per_problem"]["mean"] == 2
+    assert s["clarify_stops"] == {"clarify_limit": 1}
+    assert s["prompt_cut"]["fragments"]["n"] == 1 and s["prompt_cut"]["fragments"]["N"] == 2
+    assert s["weak_fragment_in_prompt"]["n"] == 1
+    assert s["uncited_fragments"]["n"] == 6 and s["uncited_fragments"]["N"] == 8
+    assert s["answer_not_top1"]["n"] == 1
