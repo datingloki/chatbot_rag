@@ -135,6 +135,8 @@ class RagSystem:
                     "response_format": llm.response_format,
                     "price_rub_per_1k": [llm.price_in_per_1k, llm.price_out_per_1k]},
             "prompt_version": prompt_version,
+            # та же версия в Langfuse Prompt Management: связь прогона с версией промпта
+            "langfuse_prompt": self._langfuse_prompt(prompt_version),
             "classifier_version": getattr(svc.domain, "version", None),
             "index_version": getattr(svc.retriever, "version", None),
             "retrieval": s.retrieval.model_dump(mode="json",
@@ -146,6 +148,13 @@ class RagSystem:
             "tracing": ({"langfuse": s.tracing.host, "environment": s.tracing.environment}
                         if svc.tracer.enabled else None),
         }
+
+    def _langfuse_prompt(self, version: str) -> dict[str, Any] | None:
+        from polybot.nodes.rag import load_prompt, prompt_name
+
+        text, _ = load_prompt(self.settings.prompt_file)
+        ref = self.bot.services.tracer.prompt(prompt_name(self.settings.prompt_file), text, version)
+        return {"name": ref.name, "version": ref.version} if ref is not None else None
 
     async def reply(self, case: dict[str, Any]) -> SystemReply:
         sid = case["case_id"]
@@ -163,7 +172,8 @@ class RagSystem:
             latency_ms=resp.latency_ms,
             llm={"model": u.model, "calls": u.calls, "prompt_tokens": u.prompt_tokens,
                  "completion_tokens": u.completion_tokens, "latency_ms": round(u.latency_ms, 1),
-                 "cost_rub": u.cost_rub},
+                 "cost_rub": u.cost_rub, "cost_unknown_calls": u.cost_unknown_calls,
+                 "cost_rub_max": u.cost_rub_max},
             path=resp.path, trace_id=resp.trace_id,
             steps=[{"node": st.node, "decision": st.decision, "duration_ms": st.duration_ms,
                     "output": st.output, "error": st.error} for st in resp.steps],

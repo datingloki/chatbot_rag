@@ -10,7 +10,8 @@ from harness.dashboard import MIN_N, Turn, compute, from_logs, verdict_share
 def turn(i: int, latency: float, kind: str = "answer", reason: str = "grounded_answer", **kw) -> Turn:
     return Turn(trace_id=f"t{i}", ts=1796700000 + i, name="turn", kind=kind, reason=reason,
                 path=["input_check", "domain", "retrieve", "evidence_gate", "generate", "validate", "final"],
-                decisions={"domain": "in"}, latency_ms=latency, cost=0.3, llm_calls=1, prompt_tokens=1000,
+                decisions={"domain": "in"}, latency_ms=latency, cost=0.3, cost_max=0.3, cost_unknown_calls=0,
+                llm_calls=1, prompt_tokens=1000,
                 completion_tokens=100, steps=7, **kw)
 
 

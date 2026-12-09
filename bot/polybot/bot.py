@@ -116,6 +116,10 @@ class Bot:
         t0 = time.perf_counter()
         with trace_scope("warmup"):
             mask_pii("Иванов Иван Петрович прогрев")
+            from polybot.nodes.rag import load_prompt, prompt_name
+
+            text, version = load_prompt(self.settings.prompt_file)     # версия промпта → Langfuse
+            self.services.tracer.prompt(prompt_name(self.settings.prompt_file), text, version)
             try:
                 self.services.domain.predict("прогрев")
             except Exception:

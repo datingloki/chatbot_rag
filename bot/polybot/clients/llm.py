@@ -27,6 +27,8 @@ from polybot.settings import LLMSettings
 
 logger = logging.getLogger(__name__)
 RETRYABLE = (ToolErrorKind.TIMEOUT, ToolErrorKind.UNAVAILABLE, ToolErrorKind.RATE_LIMITED)
+# Провайдер отклонил запрос до генерации: токены не списаны, стоимость попытки — 0 (известно)
+NOT_PROCESSED = (ToolErrorKind.AUTH, ToolErrorKind.RATE_LIMITED, ToolErrorKind.BAD_REQUEST)
 
 THINK_RE = re.compile(r"<think>.*?</think>", re.S)
 
@@ -118,9 +120,12 @@ class OpenAICompatibleLLM:
                 result = await self._attempt(params, timeout=min(self.cfg.timeout_s, left))
             except ToolError as exc:
                 # Упавшая попытка тоже стоит времени, а пустой ответ — ещё и токенов (bad_response)
+                # Токены известны, если провайдер их вернул (пустой ответ) или запрос точно не
+                # обрабатывался (4xx: ключ, лимит, неверный запрос). Тайм-аут и 5xx — неизвестны.
+                known = hasattr(exc, "prompt_tokens") or exc.kind in NOT_PROCESSED
                 attempts.record("llm", attempt + 1, False, (time.perf_counter() - t0) * 1000, kind=exc.kind,
                                 prompt_tokens=getattr(exc, "prompt_tokens", 0),
-                                completion_tokens=getattr(exc, "completion_tokens", 0))
+                                completion_tokens=getattr(exc, "completion_tokens", 0), tokens_known=known)
                 logger.warning("попытка инструмента не удалась", extra={
                     "event": "tool_attempt_failed", "tool": "llm", "kind": str(exc.kind),
                     "attempt": attempt + 1, "detail": exc.detail})

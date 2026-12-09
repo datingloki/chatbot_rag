@@ -189,7 +189,11 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
                 "prompt_tokens": sum(r["llm"].get("prompt_tokens", 0) for r in rows),
                 "completion_tokens": sum(r["llm"].get("completion_tokens", 0) for r in rows),
                 "cost_rub": round(cost, 3),
-                "cost_rub_per_case": round(cost / len(rows), 4) if rows else 0.0},
+                "cost_rub_per_case": round(cost / len(rows), 4) if rows else 0.0,
+                # вызовы без данных о токенах (тайм-аут, 5xx) — не бесплатные: оценка сверху отдельно
+                "cost_unknown_calls": sum(r["llm"].get("cost_unknown_calls", 0) for r in rows),
+                "cost_rub_max": round(sum(r["llm"].get("cost_rub_max", r["llm"].get("cost_rub", 0))
+                                          for r in rows), 3)},
     }
 
 
@@ -332,8 +336,11 @@ def _f(m: dict[str, Any]) -> str:
 
 
 def print_summary(s: dict[str, Any], meta: dict[str, Any], sp: dict[str, Any] | None) -> None:
+    unknown = s["llm"].get("cost_unknown_calls", 0)
     print(f"\n{meta['system']} на {meta['set']}: {s['n_cases']} ходов за {meta['duration_s']} с, "
-          f"стоимость LLM {s['llm']['cost_rub']} ₽")
+          f"стоимость LLM {s['llm']['cost_rub']} ₽"
+          + (f" + до {s['llm']['cost_rub_max'] - s['llm']['cost_rub']:.2f} ₽ по {unknown} вызовам "
+             f"без данных о токенах" if unknown else ""))
     print(f"  M01a маршрут и источник           {_f(s['M01a_route_and_source'])}"
           f"  + {s['M01a_needs_review']} на ручную проверку")
     print(f"  M01r маршрут верен                {_f(s['M01r_route_ok_all'])}")

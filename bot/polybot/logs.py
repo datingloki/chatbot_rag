@@ -108,6 +108,8 @@ def turn_summary(resp: Response) -> dict[str, Any]:
         "llm_calls": u.calls, "prompt_tokens": u.prompt_tokens,
         "completion_tokens": u.completion_tokens, "llm_latency_ms": round(u.latency_ms, 1),
         "cost_rub": u.cost_rub,
+        "cost_unknown_calls": u.cost_unknown_calls,          # вызовы LLM без данных о токенах
+        "cost_rub_max": u.cost_rub_max,                      # оценка сверху с учётом таких вызовов
         "errors": [s.node for s in resp.steps if s.error],
         # попытки инструментов (п. 2 ревью): {"retrieve": {"attempts": 2, "failed": 1}, ...}
         "tool_attempts": tool_attempts(resp),

@@ -57,6 +57,8 @@ class Turn:
     decisions: dict[str, str]                   # узел → решение
     latency_ms: float
     cost: float
+    cost_max: float
+    cost_unknown_calls: int
     llm_calls: int
     prompt_tokens: int
     completion_tokens: int
@@ -82,7 +84,9 @@ def _turn(trace_id: str, ts: float, name: str, m: dict[str, Any]) -> Turn:
     nodes, dec = _split_path(m.get("path") or [])
     return Turn(trace_id=trace_id, ts=ts, name=name, kind=str(m.get("kind")), reason=m.get("reason"),
                 path=nodes, decisions=dec, latency_ms=float(m.get("latency_ms") or 0),
-                cost=float(m.get("cost_rub", m.get("cost")) or 0), llm_calls=int(m.get("llm_calls") or 0),
+                cost=float(m.get("cost_rub", m.get("cost")) or 0),
+                cost_max=float(m.get("cost_rub_max", m.get("cost_rub", m.get("cost"))) or 0),
+                cost_unknown_calls=int(m.get("cost_unknown_calls") or 0), llm_calls=int(m.get("llm_calls") or 0),
                 prompt_tokens=int(m.get("prompt_tokens") or 0),
                 completion_tokens=int(m.get("completion_tokens") or 0),
                 steps=int(m.get("steps") or len(nodes)), step_ms=_step_ms(m.get("step_ms")),
@@ -300,6 +304,9 @@ def compute(turns: list[Turn], feedback: list[float] | None) -> dict[str, Any]:
         "refuse": share(sum(t.kind == "refuse" for t in graph), n),
         "fallback": share(sum(t.kind == "fallback" for t in graph), n),
         "cost_rub": {"total": round(sum(t.cost for t in turns), 3),
+                     # вызовы LLM без данных о токенах: стоимость неизвестна, оценка сверху — total_max
+                     "unknown_calls": sum(t.cost_unknown_calls for t in turns),
+                     "total_max": round(sum(t.cost_max for t in turns), 3),
                      "per_turn": round(sum(t.cost for t in graph) / n, 4) if n else None,
                      "per_llm_turn": round(sum(t.cost for t in llm) / len(llm), 4) if llm else None,
                      "p95_per_turn": q([t.cost for t in graph], .95)},
@@ -526,7 +533,9 @@ def render(s: dict[str, Any], title: str, source: str) -> str:
         tile("Отказы / fallback", f"{fmt_share(s['refuse'])} / {fmt_share(s['fallback'])}",
              f"внутренних ошибок: {s['internal_error']['n']}"),
         tile("Стоимость на ход", f"{s['cost_rub']['per_turn']:.3f} ₽" if s["cost_rub"]["per_turn"] is not None else "—",
-             f"с вызовом LLM {s['cost_rub']['per_llm_turn'] or 0:.3f} ₽ · всего {s['cost_rub']['total']:.2f} ₽"),
+             f"с вызовом LLM {s['cost_rub']['per_llm_turn'] or 0:.3f} ₽ · всего {s['cost_rub']['total']:.2f} ₽"
+             + (f" · ещё {s['cost_rub']['unknown_calls']} вызовов без данных о токенах, "
+                f"всего не больше {s['cost_rub']['total_max']:.2f} ₽" if s["cost_rub"]["unknown_calls"] else "")),
         tile("Шагов на ход", f"{s['steps']['mean']}" if s["steps"]["mean"] else "—",
              f"P95 {s['steps']['p95']} · максимум {s['steps']['max']}"),
         tile("M09 👍 среди оценённых", fmt_share(s["feedback"]["up"]),

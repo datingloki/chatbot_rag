@@ -226,3 +226,39 @@ def test_repeated_feedback_reuses_score_id():
         bot.feedback("s1", r.trace_id, rating)
     assert {sc["score_id"] for sc in fake.scores} == {f"{r.trace_id}-user_feedback"}   # Langfuse обновит одну
     assert fake.scores[-1]["value"] == 1.0
+
+
+# ---------------------------------------------------------------- версии промпта (ревью КТ3)
+class FakePrompt:
+    def __init__(self, name, prompt, version):
+        self.name, self.prompt, self.version = name, prompt, version
+
+
+class FakeLangfuseWithPrompts(FakeLangfuse):
+    def __init__(self):
+        super().__init__()
+        self.versions: list[FakePrompt] = []
+
+    def get_prompt(self, name, **kw):
+        if not self.versions:
+            raise LookupError("нет промпта")
+        return self.versions[-1]
+
+    def create_prompt(self, *, name, prompt, **kw):
+        self.versions.append(FakePrompt(name, prompt, len(self.versions) + 1))
+        return self.versions[-1]
+
+
+def test_prompt_version_synced_once_and_linked_to_generation():
+    fake = FakeLangfuseWithPrompts()
+    llm = ScriptedLLM(reply("answer", "Ответ.", [CHUNK.chunk_id]), reply("answer", "Ответ.", [CHUNK.chunk_id]))
+    bot, _ = traced_bot(llm, fake=fake)
+    ask(bot, "Как заменить материал в заказе?")
+    ask(bot, "Как заменить материал в заказе?", session="s2")
+    assert len(fake.versions) == 1 and fake.versions[0].name == "generate"   # создан один раз
+    gen = next(o for o in walk(fake.roots[0]) if o.name == "llm")
+    assert gen.fields["prompt"] is fake.versions[0]
+
+    tracer = bot.services.tracer
+    assert tracer.prompt("generate", fake.versions[0].prompt, "generate_v0@other") is fake.versions[0]   # тот же текст
+    assert tracer.prompt("generate", "новый текст", "generate_v1@abc").version == 2                 # новый — версия 2

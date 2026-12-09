@@ -49,3 +49,17 @@ def test_empty_answer_tokens_are_charged():
     r = ask(make_bot(llm=llm_with(err)), "Как заменить материал в заказе?")
     assert r.kind is ReplyKind.FALLBACK and r.reason == "llm_bad_response"
     assert r.llm.prompt_tokens == 2000 and r.llm.cost_rub == round((2000 * 0.2 + 700 * 0.3) / 1000, 6)
+
+
+def test_timeout_cost_is_unknown_not_zero():
+    t = ToolError("llm", ToolErrorKind.TIMEOUT, "12 с")
+    r = ask(make_bot(llm=llm_with(t, t)), "Как заменить материал в заказе?")
+    assert r.reason == "llm_timeout"
+    assert r.llm.cost_rub == 0 and r.llm.cost_unknown_calls == 2       # известная часть 0, но не «бесплатно»
+    assert r.llm.cost_rub_max > 2 * 700 * 0.3 / 1000                    # оценка сверху: промпт + max_tokens
+    assert turn_summary(r)["cost_unknown_calls"] == 2
+
+
+def test_rejected_request_cost_is_known_zero():
+    r = ask(make_bot(llm=llm_with(ToolError("llm", ToolErrorKind.AUTH, "401"))), "Как заменить материал?")
+    assert r.llm.cost_unknown_calls == 0 and r.llm.cost_rub_max == 0  # 401: провайдер не обрабатывал

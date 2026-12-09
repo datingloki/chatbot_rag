@@ -34,9 +34,11 @@ def current() -> list[dict[str, Any]]:
 
 
 def record(tool: str, attempt: int, ok: bool, latency_ms: float, kind: str | None = None,
-           prompt_tokens: int = 0, completion_tokens: int = 0) -> None:
+           prompt_tokens: int = 0, completion_tokens: int = 0, tokens_known: bool = True) -> None:
+    """`tokens_known=False` — провайдер не вернул число токенов, а запрос мог быть обработан
+    (тайм-аут, обрыв соединения, 5xx): стоимость такой попытки неизвестна, а не нулевая."""
     items = _current.get()
     if items is not None:
         items.append({"tool": tool, "attempt": attempt, "ok": ok, "kind": kind,
                       "latency_ms": round(latency_ms, 1), "prompt_tokens": prompt_tokens,
-                      "completion_tokens": completion_tokens})
+                      "completion_tokens": completion_tokens, "tokens_known": tokens_known})

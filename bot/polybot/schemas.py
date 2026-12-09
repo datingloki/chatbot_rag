@@ -127,7 +127,11 @@ class LLMUsage:
     completion_tokens: int = 0
     calls: int = 0
     latency_ms: float = 0.0
-    cost_rub: float = 0.0
+    cost_rub: float = 0.0              # известная часть: по токенам из ответов API
+    # Попытки без данных о токенах (тайм-аут, 5xx): их стоимость не 0, а неизвестна.
+    # cost_rub_max — оценка сверху: известное + такие попытки по оценке промпта и max_tokens.
+    cost_unknown_calls: int = 0
+    cost_rub_max: float = 0.0
 
 
 @dataclass

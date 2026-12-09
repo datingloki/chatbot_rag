@@ -76,8 +76,12 @@ class NullTracer:
 
     @contextmanager
     def generation(self, name: str, *, input: Any, model: str, model_parameters: dict[str, Any],
-                   metadata: dict[str, Any]) -> Iterator[Observation]:
+                   metadata: dict[str, Any], prompt: Any = None) -> Iterator[Observation]:
         yield Observation()
+
+    def prompt(self, name: str, text: str, version: str) -> Any:
+        """Версия промпта в Langfuse Prompt Management (у NullTracer — нет)."""
+        return None
 
     def score(self, trace_id: str, name: str, value: float, comment: str | None = None) -> None: ...
 
@@ -114,6 +118,7 @@ class LangfuseTracer(NullTracer):
             )
         self._client = client
         self.cfg = cfg
+        self._prompts: dict[str, Any] = {}                 # версия файла → промпт в Langfuse
 
     # -------------------------------------------------------------- общий каркас
     @contextmanager
@@ -206,10 +211,40 @@ class LangfuseTracer(NullTracer):
 
     @contextmanager
     def generation(self, name: str, *, input: Any, model: str, model_parameters: dict[str, Any],
-                   metadata: dict[str, Any]) -> Iterator[Observation]:
+                   metadata: dict[str, Any], prompt: Any = None) -> Iterator[Observation]:
+        extra = {"prompt": prompt} if prompt is not None else {}
         with self._observe(name=name, as_type="generation", input=input, model=model,
-                           model_parameters=model_parameters, metadata=metadata) as obs:
+                           model_parameters=model_parameters, metadata=metadata, **extra) as obs:
             yield obs
+
+    # -------------------------------------------------------------- промпты
+    def prompt(self, name: str, text: str, version: str) -> Any:
+        """Промпт в Langfuse Prompt Management (ревью КТ3: хранение и версии промптов с привязкой
+        к экспериментам). Источник — файл в git (`bot/prompts/*.md`): прогоны воспроизводимы по
+        коммиту, а без Langfuse бот работает как раньше. Здесь — зеркало: если текст файла
+        отличается от последней версии в Langfuse, создаётся новая версия (commit message —
+        `<файл>@<sha>`, метка — окружение). Generation ссылается на версию — в Langfuse видно,
+        какие ходы и прогоны (тег run_id) сделаны с какой версией промпта.
+        Сетевой вызов — один раз на версию файла за процесс (кэш); сбой → None, ход не ломается."""
+        if version in self._prompts:
+            return self._prompts[version]
+        ref = None
+        try:
+            try:
+                latest = self._client.get_prompt(name, label="latest", type="text", cache_ttl_seconds=0,
+                                                 max_retries=0, fetch_timeout_seconds=5)
+            except Exception:                                 # промпта ещё нет
+                latest = None
+            if latest is not None and latest.prompt == text:
+                ref = latest
+            else:
+                ref = self._client.create_prompt(name=name, prompt=text, type="text",
+                                                 labels=[self.cfg.environment], tags=[version.split("@")[0]],
+                                                 commit_message=version, config={"file_version": version})
+        except Exception:
+            logger.exception("langfuse: не удалось синхронизировать промпт %s", version)
+        self._prompts[version] = ref
+        return ref
 
     # -------------------------------------------------------------- оценки и сброс
     def score(self, trace_id: str, name: str, value: float, comment: str | None = None) -> None:

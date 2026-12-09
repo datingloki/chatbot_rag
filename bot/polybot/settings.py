@@ -107,6 +107,9 @@ class LimitSettings(BaseModel):
     turn_deadline_s: float = 25.0
     history_turns: int = 4               # сколько последних реплик идёт в промпт
     history_chars_per_turn: int = 500
+    # Бюджет всего промпта генерации, токенов (оценка — polybot/tokens.py). Сейчас промпт ≈ 2,3 тыс.;
+    # бюджет срабатывает в крайних случаях: длинная цепочка уточнений + 5 длинных фрагментов.
+    prompt_max_tokens: int = 6000
 
 
 class TelegramSettings(BaseModel):
