@@ -1,0 +1,251 @@
+{
+  "source": "Langfuse http://localhost:3000, тег run_rag_dev_20261206_182902",
+  "period": {
+    "from": "2026-12-06 18:29",
+    "to": "2026-12-06 18:29"
+  },
+  "turns": 2,
+  "handoff_actions": 0,
+  "latency_ms": {
+    "p50": 16566.4,
+    "p95": 18743.4,
+    "p99": 18936.9,
+    "max": 18985.31,
+    "mean": 16566.4
+  },
+  "ttft_note": "ответ не стримится: время до первого токена = время полного ответа",
+  "slower_than_15s": {
+    "n": 1,
+    "N": 2,
+    "share": 0.5
+  },
+  "deadline_hit": {
+    "n": 0,
+    "N": 2,
+    "share": 0.0
+  },
+  "internal_error": {
+    "n": 0,
+    "N": 2,
+    "share": 0.0
+  },
+  "tools": {
+    "retrieve": {
+      "n": 1,
+      "N": 1,
+      "share": 1.0
+    },
+    "llm": {
+      "n": 1,
+      "N": 1,
+      "share": 1.0
+    },
+    "handoff": {
+      "n": 0,
+      "N": 0,
+      "share": null
+    }
+  },
+  "tool_failures": {},
+  "valid_llm_answer": {
+    "n": 1,
+    "N": 1,
+    "share": 1.0
+  },
+  "validation_failures": {},
+  "kinds": {
+    "refuse": 1,
+    "handoff": 1
+  },
+  "reasons": {
+    "out_of_domain": 1,
+    "client_specific": 1
+  },
+  "handoff_in_domain": {
+    "n": 0,
+    "N": 0,
+    "share": null
+  },
+  "refuse": {
+    "n": 1,
+    "N": 2,
+    "share": 0.5
+  },
+  "fallback": {
+    "n": 0,
+    "N": 2,
+    "share": 0.0
+  },
+  "cost_rub": {
+    "total": 0.474,
+    "per_turn": 0.2368,
+    "per_llm_turn": 0.4736,
+    "p95_per_turn": 0.4
+  },
+  "tokens_per_llm_turn": {
+    "prompt": 2314,
+    "completion": 36
+  },
+  "steps": {
+    "mean": 5.5,
+    "p95": 6.8,
+    "max": 7,
+    "hist": {
+      "4": 1,
+      "7": 1
+    }
+  },
+  "nodes_ms": {},
+  "feedback": {
+    "up": {
+      "n": 0,
+      "N": 0,
+      "share": null
+    },
+    "rated_answers": {
+      "n": 0,
+      "N": 0,
+      "share": null
+    }
+  },
+  "by_day": {
+    "2026-12-06": {
+      "turns": 2,
+      "p95_ms": 18743.4,
+      "cost_rub": 0.474,
+      "fallback": 0
+    }
+  },
+  "latency_hist": [
+    {
+      "label": "0–1 с",
+      "lo": 0,
+      "n": 0
+    },
+    {
+      "label": "1–2 с",
+      "lo": 1,
+      "n": 0
+    },
+    {
+      "label": "2–3 с",
+      "lo": 2,
+      "n": 0
+    },
+    {
+      "label": "3–4 с",
+      "lo": 3,
+      "n": 0
+    },
+    {
+      "label": "4–5 с",
+      "lo": 4,
+      "n": 0
+    },
+    {
+      "label": "5–6 с",
+      "lo": 5,
+      "n": 0
+    },
+    {
+      "label": "6–7 с",
+      "lo": 6,
+      "n": 0
+    },
+    {
+      "label": "7–8 с",
+      "lo": 7,
+      "n": 0
+    },
+    {
+      "label": "8–9 с",
+      "lo": 8,
+      "n": 0
+    },
+    {
+      "label": "9–10 с",
+      "lo": 9,
+      "n": 0
+    },
+    {
+      "label": "10–11 с",
+      "lo": 10,
+      "n": 0
+    },
+    {
+      "label": "11–12 с",
+      "lo": 11,
+      "n": 0
+    },
+    {
+      "label": "12–13 с",
+      "lo": 12,
+      "n": 0
+    },
+    {
+      "label": "13–14 с",
+      "lo": 13,
+      "n": 0
+    },
+    {
+      "label": "14–15 с",
+      "lo": 14,
+      "n": 1
+    },
+    {
+      "label": "15–16 с",
+      "lo": 15,
+      "n": 0
+    },
+    {
+      "label": "16–17 с",
+      "lo": 16,
+      "n": 0
+    },
+    {
+      "label": "17–18 с",
+      "lo": 17,
+      "n": 0
+    },
+    {
+      "label": "18–19 с",
+      "lo": 18,
+      "n": 1
+    },
+    {
+      "label": "19–20 с",
+      "lo": 19,
+      "n": 0
+    },
+    {
+      "label": "20–21 с",
+      "lo": 20,
+      "n": 0
+    },
+    {
+      "label": "21–22 с",
+      "lo": 21,
+      "n": 0
+    },
+    {
+      "label": "22–23 с",
+      "lo": 22,
+      "n": 0
+    },
+    {
+      "label": "23–24 с",
+      "lo": 23,
+      "n": 0
+    },
+    {
+      "label": "24–25 с",
+      "lo": 24,
+      "n": 0
+    },
+    {
+      "label": "25+ с",
+      "lo": 25,
+      "n": 0
+    }
+  ]
+}

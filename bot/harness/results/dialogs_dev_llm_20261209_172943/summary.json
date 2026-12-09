@@ -1,0 +1,139 @@
+{
+  "n_dialogs": 10,
+  "D1_outcome_ok": {
+    "n": 9,
+    "N": 10,
+    "share": 0.9,
+    "wilson95": [
+      0.596,
+      0.982
+    ]
+  },
+  "D1_by_class": {
+    "K5": {
+      "n": 1,
+      "N": 2,
+      "share": 0.5,
+      "wilson95": [
+        0.095,
+        0.905
+      ]
+    },
+    "K6": {
+      "n": 8,
+      "N": 8,
+      "share": 1.0,
+      "wilson95": [
+        0.676,
+        1.0
+      ]
+    }
+  },
+  "final_actions": {
+    "K5": {
+      "offer_handoff": 1,
+      "answer": 1
+    },
+    "K6": {
+      "offer_handoff": 8
+    }
+  },
+  "D2_source_ok_among_answers": {
+    "n": 1,
+    "N": 1,
+    "share": 1.0,
+    "wilson95": [
+      0.207,
+      1.0
+    ]
+  },
+  "source_verdicts": {
+    "source_ok": 1
+  },
+  "D3_clarifications": {
+    "distribution": {
+      "1": 5,
+      "2": 1,
+      "5": 4
+    },
+    "mean": 2.7,
+    "over_limit": {
+      "n": 0,
+      "N": 10,
+      "share": 0.0,
+      "wilson95": [
+        -0.0,
+        0.278
+      ]
+    }
+  },
+  "D4_kept_asking_after_user_told_all": {
+    "n": 4,
+    "N": 10,
+    "share": 0.4,
+    "wilson95": [
+      0.168,
+      0.687
+    ]
+  },
+  "asked_on_first_turn": {
+    "n": 10,
+    "N": 10,
+    "share": 1.0,
+    "wilson95": [
+      0.722,
+      1.0
+    ]
+  },
+  "D5_questions_with_new_info": {
+    "n": 6,
+    "N": 27,
+    "share": 0.222,
+    "wilson95": [
+      0.106,
+      0.408
+    ]
+  },
+  "user_dont_know_answers": 21,
+  "D6_relevance": {
+    "questions": 27,
+    "relevant": {
+      "n": 2,
+      "N": 27,
+      "share": 0.074,
+      "wilson95": [
+        0.021,
+        0.234
+      ]
+    },
+    "partly": {
+      "n": 9,
+      "N": 27,
+      "share": 0.333,
+      "wilson95": [
+        0.186,
+        0.522
+      ]
+    },
+    "irrelevant": {
+      "n": 16,
+      "N": 27,
+      "share": 0.593,
+      "wilson95": [
+        0.407,
+        0.755
+      ]
+    },
+    "not_parsed": 0
+  },
+  "fallback_reasons": {},
+  "latency_ms_per_dialog": {
+    "p50": 8029.4,
+    "p95": 17945.8
+  },
+  "cost_rub": {
+    "bot": 7.772,
+    "user_simulator": 2.848,
+    "judge": 2.864
+  }
+}
