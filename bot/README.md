@@ -10,9 +10,13 @@
 
 ## Запуск
 
+Зависимости — `pyproject.toml` (прямые, версии закреплены) и `uv.lock` (все транзитивные). Окружение
+одно на бот, харнесс, классификатор домена и S0 — `bot/.venv`. Установка — [uv](https://docs.astral.sh/uv/)
+(на Intel-Mac проще всего `pip install uv`: у Homebrew нет готовой сборки, он собирает из исходников):
+
 ```bash
 cd bot
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+uv sync                                    # .venv ровно по uv.lock (с pytest; без него: uv sync --no-dev)
 cp .env.example .env                       # адрес LLM, Qdrant, лимиты
 .venv/bin/python -m pytest                 # тесты без сети, ~5 с
 .venv/bin/python -m polybot.check_llm      # проверка LLM из .env (≈ 1–2 ₽)
@@ -21,6 +25,12 @@ cp .env.example .env                       # адрес LLM, Qdrant, лимит�
 .venv/bin/python -m polybot.graph_config   # граф в mermaid
 docker compose up -d                       # Qdrant (понадобится на этапе 1)
 ```
+
+Команды можно запускать и через `uv run` (`uv run python -m harness.run …`) — uv сначала проверит, что
+окружение совпадает с `uv.lock`. Новая зависимость: `uv add пакет==версия` (обновит `pyproject.toml` и
+`uv.lock`), затем `uv export --frozen --no-hashes --all-groups --no-emit-project -o requirements.txt`.
+`requirements.txt` — генерируется из `uv.lock` для установки без uv (`pip install -r requirements.txt`),
+руками не правится.
 
 
 ### Telegram
@@ -156,8 +166,8 @@ S0 на dev (18.11):
 Исправлено в тот же день: шаблон `no_answer` просит описать, что нужно сделать или что происходит
 (текст ошибки — если есть); второй ход без опоры по той же проблеме — сразу консультант
 (`no_evidence_after_clarify`); уточнение модели, дословно совпадающее с предыдущим вопросом, —
-консультант (`clarify_repeated`). На тех же 10 диалогах (`llm`): итог 10/10, уточнений в среднем
-3,5 → 1,3, вопросы, на которые пользователю есть что ответить, 6/27 → 8/13, D7 5 → 0 диалогов.
+консультант (`clarify_repeated`). На тех же 10 диалогах (`llm`): итог 9/10 → 10/10, уточнений в среднем
+2,7 → 1,3, вопросы, на которые пользователю есть что ответить, 6/27 → 8/13, D7 5 → 0 диалогов.
 Одиночные ходы харнесса (реплей 1 189 ходов) поменялись только текстом шаблона, маршруты — нет.
 
 В `cases.jsonl` — все ходы, вопросы бота и эталонные вопросы из разметки: полезность вопросов проверяется вручную. Формат поля `dialog` — в начале `harness/dialogs.py`; design doc, 7.1 и 7.3.
