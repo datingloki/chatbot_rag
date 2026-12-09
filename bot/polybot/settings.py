@@ -159,6 +159,20 @@ class TracingSettings(BaseModel):
     timeout_s: int = 5
 
 
+class AlertSettings(BaseModel):
+    """Сторож `python -m polybot.watchdog` (design doc 9.6, 12.2): куда и при каких порогах слать
+    алерты. Пустой chat_id — алерты печатаются в stdout (cron пришлёт почтой)."""
+
+    chat_id: str = ""                    # служебный чат команды; бот должен быть в нём участником
+    heartbeat_interval_s: float = 60     # как часто бот пишет data/heartbeat.json
+    heartbeat_stale_s: float = 180       # старше — бот упал или завис
+    window_min: int = 60                 # окно для SLI по логу
+    min_turns: int = 5                   # меньше ходов — доли не считаем
+    fallback_share: float = 0.2
+    slow_share: float = 0.1              # ходов дольше 15 с (цель M13 — не больше 5%)
+    repeat_min: int = 60                 # как часто напоминать об активном алерте
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=BOT_DIR / ".env",
@@ -174,5 +188,6 @@ class Settings(BaseSettings):
     storage: StorageSettings = Field(default_factory=StorageSettings)
     handoff: HandoffSettings = Field(default_factory=HandoffSettings)
     tracing: TracingSettings = Field(default_factory=TracingSettings)
+    alerts: AlertSettings = Field(default_factory=AlertSettings)
     prompt_file: Path = BOT_DIR / "prompts" / "generate_v0.md"
     domain_classifier_dir: Path = REPO_DIR / "domain_classifier"

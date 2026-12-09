@@ -257,7 +257,25 @@ docker compose --profile observability up -d          # Langfuse → http://loca
 dev-ключами бот не стартует; в окружении docker compose — свои `LANGFUSE_ENCRYPTION_KEY`
 (`openssl rand -hex 32`), `LANGFUSE_SALT`, `LANGFUSE_NEXTAUTH_SECRET`, пароли `LANGFUSE_PG_PASSWORD`,
 `LANGFUSE_CLICKHOUSE_PASSWORD`, `LANGFUSE_REDIS_PASSWORD`, `LANGFUSE_MINIO_PASSWORD`,
-`LANGFUSE_INIT_USER_PASSWORD`. Мониторинга с алертами пока нет — только дашборд по запросу.
+`LANGFUSE_INIT_USER_PASSWORD`.
+
+**Алерты** — сторож `polybot.watchdog` по cron каждые 5 минут, сообщения в служебный чат Telegram.
+Проверяет: сердцебиение бота (`data/heartbeat.json`, бот пишет его раз в минуту после `getMe`;
+старше 3 мин — упал или завис), здоровье Langfuse, по логу за час — `internal_error`,
+`llm_auth`/`llm_bad_request`, долю fallback ≥ 20% и ходов дольше 15 с ≥ 10% (при ≥ 5 ходах),
+ошибки SDK Langfuse. Алерт повторяется раз в час, пока активен; при восстановлении — «восстановлено».
+Настройки — `ALERTS__*` в `.env` (`ALERTS__CHAT_ID` — id служебного чата: добавьте бота в группу и
+напишите там `/id@имя_бота`, бот ответит id чата; для алертов в личный чат — просто `/id`;
+без него алерты печатаются в stdout). Код выхода: 0 — всё в порядке, 1 — есть алерты, 2 — не
+удалось отправить.
+
+```bash
+.venv/bin/python -m polybot.watchdog --test     # пробное сообщение в служебный чат
+```
+
+```cron
+*/5 * * * * cd /opt/chatbot_rag/bot && .venv/bin/python -m polybot.watchdog >> /var/log/polybot-watchdog.log 2>&1
+```
 
 ## Граф
 

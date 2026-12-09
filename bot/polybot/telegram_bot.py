@@ -26,6 +26,7 @@ from polybot import texts
 from polybot.bot import Bot, SessionStore
 from polybot.schemas import Response
 from polybot.logs import setup_logging
+from polybot.watchdog import heartbeat_loop
 from polybot.settings import BOT_DIR, Settings
 from polybot.tracing import check_pilot_config, hash_id
 
@@ -69,6 +70,14 @@ START = (
     "/new — начать новый вопрос."
 )
 NEW_PROBLEM = "Хорошо, начнём новый вопрос. Опишите, что нужно сделать."
+
+
+def id_text(user_id: int, chat_id: int, chat_type: str) -> str:
+    """Ответ на /id: свой id — для TELEGRAM__ALLOWED_USER_IDS, id чата — для ALERTS__CHAT_ID
+    (в группе: /id@имя_бота)."""
+    if chat_type == "private":
+        return f"Ваш id: {user_id}\nid этого чата: {chat_id} (для алертов в личный чат)"
+    return f"Ваш id: {user_id}\nid этого чата: {chat_id} — его указать в ALERTS__CHAT_ID"
 NOT_TEXT = "Я пока понимаю только текстовые сообщения. Опишите, пожалуйста, вопрос текстом."
 NOT_ALLOWED = "Бот сейчас в разработке, доступ ограничен."
 OMNIDESK_SOURCE = "Архив ответов поддержки 1С:Полиграфии"
@@ -168,6 +177,9 @@ def build_dispatcher(core: Bot, allowed: set[int]):
 
     router = Router()
     router.message.filter(F.chat.type == "private")
+    # /id работает и в группах: так узнают id служебного чата для алертов (ALERTS__CHAT_ID).
+    # Отвечает только идентификаторами, бота в группе больше ничего не обрабатывает.
+    service = Router()
 
     def markup(rows: list[list[tuple[str, str]]]):
         if not rows:
@@ -185,9 +197,9 @@ def build_dispatcher(core: Bot, allowed: set[int]):
     def permitted(user) -> bool:
         return not allowed or (user is not None and user.id in allowed)
 
-    @router.message(Command("id"))
+    @service.message(Command("id"))
     async def cmd_id(m: Message) -> None:
-        await m.answer(f"Ваш id: {m.from_user.id}")
+        await m.answer(id_text(m.from_user.id, m.chat.id, m.chat.type))
 
     @router.message(CommandStart())
     async def cmd_start(m: Message) -> None:
@@ -296,6 +308,7 @@ def build_dispatcher(core: Bot, allowed: set[int]):
         await m.answer(NOT_TEXT)
 
     dp = Dispatcher()
+    dp.include_router(service)
     dp.include_router(router)
     return dp
 
@@ -322,9 +335,12 @@ async def main() -> None:
     allowed = settings.telegram.allowed
     logger.info("бот запущен", extra={"event": "start", "allowed_users": len(allowed) or "все",
                                       "tracing": core.services.tracer.enabled})
+    # сердцебиение для сторожа (polybot.watchdog): бот жив и Bot API доступен
+    beat = asyncio.create_task(heartbeat_loop(tg, interval_s=settings.alerts.heartbeat_interval_s))
     try:
         await build_dispatcher(core, allowed).start_polling(tg)
     finally:
+        beat.cancel()
         await tg.session.close()
         core.services.tracer.flush()
         close = getattr(core.services.retriever, "close", None)

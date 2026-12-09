@@ -134,3 +134,20 @@ def test_start_screen_says_dialogs_are_stored():
 
     assert "сохраняются до 90 дней" in START and "проверять и улучшать" in START
     assert "Yandex AI Studio" in START and "/new" in START
+
+
+def test_id_command_shows_chat_id_for_alerts():
+    """/id в группе даёт id чата для ALERTS__CHAT_ID (design doc 12.2) — без getUpdates и токена."""
+    from polybot.telegram_bot import id_text
+
+    group = id_text(42, -1001234567890, "supergroup")
+    assert "Ваш id: 42" in group and "-1001234567890" in group and "ALERTS__CHAT_ID" in group
+    assert "id этого чата: 42" in id_text(42, 42, "private")
+
+
+def test_id_router_is_not_limited_to_private_chats():
+    """/id должен отвечать в группе: основной роутер пропускает только личные чаты."""
+    dp = build_dispatcher(make_bot(), allowed={1})
+    service = dp.sub_routers[0]
+    assert not service.message._handler.filters                     # без фильтра типа чата
+    assert any("cmd_id" in h.callback.__name__ for h in service.message.handlers)
