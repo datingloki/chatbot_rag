@@ -1,0 +1,41 @@
+{
+  "version": "2cd4ccfe4f9b",
+  "collection": "exp_bgem3_512",
+  "schema": 2,
+  "dense_model": "BAAI/bge-m3",
+  "chunk_chars": 900,
+  "chunk_overlap": 150,
+  "sources": [
+    "faq",
+    "manual",
+    "omnidesk"
+  ],
+  "files": {
+    "faq_articles.jsonl": "6309ee878c37a9e7",
+    "faq_license_install_articles.jsonl": "a2c5f90c6941bbb5",
+    "manual_unf8_poly2_3.0.docx": "ad6bd6331402920c",
+    "omnidesk_cases.jsonl": "1433a6ca01b3a10f"
+  },
+  "dense_max_tokens": 512,
+  "avgdl": 74.72427409988386,
+  "title_avgdl": 9.841811846689895,
+  "vectors": [
+    "dense",
+    "bm25",
+    "title_bm25"
+  ],
+  "dim": 1024,
+  "documents": {
+    "faq": 100,
+    "manual": 314,
+    "omnidesk": 1292
+  },
+  "chunks": {
+    "faq": 260,
+    "manual": 811,
+    "omnidesk": 3234
+  },
+  "total_chunks": 4305,
+  "built_at": "2026-12-10T18:15:29+0300",
+  "build_seconds": 2832.7
+}

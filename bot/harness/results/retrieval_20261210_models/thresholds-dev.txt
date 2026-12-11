@@ -1,0 +1,4 @@
+minilm threshold 0.74715 answer 36/84 K4 6/33 default (83, 31)
+e5-large threshold 0.89675 answer 27/83 K4 6/33 default (83, 33)
+e5-base threshold 0.89475 answer 28/84 K4 6/33 default (84, 33)
+bge-m3 threshold 0.75985 answer 26/84 K4 6/33 default (84, 33)
