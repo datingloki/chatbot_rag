@@ -5,6 +5,7 @@
 | FAQ и лицензии | `knowledge base/faq_articles.jsonl`, `faq_license_install_articles.jsonl` | статья |
 | Руководство | `knowledge base/manual_unf8_poly2_3.0.docx` | раздел (по стилям заголовков Word) |
 | OmniDesk | `knowledge base/omnidesk_cases.jsonl` (персональные данные уже замаскированы) | обращение |
+| Сайт 1cpoly.ru | `knowledge base/site_pages/pages.json` + текст страниц `*.txt` | страница |
 """
 from __future__ import annotations
 
@@ -21,6 +22,8 @@ KB_DIR = Path(__file__).resolve().parent.parent.parent / "knowledge base"
 FAQ_FILES = ("faq_articles.jsonl", "faq_license_install_articles.jsonl")
 MANUAL_FILE = "manual_unf8_poly2_3.0.docx"
 OMNIDESK_FILE = "omnidesk_cases.jsonl"
+SITE_DIR = "site_pages"
+SITE_MANIFEST = "site_pages/pages.json"
 
 MANUAL_PRODUCT = "1С:УНФ 8. Полиграфия 2"
 MANUAL_RELEASE = "3.0"
@@ -28,8 +31,8 @@ MANUAL_RELEASE = "3.0"
 
 @dataclass
 class Document:
-    doc_id: str                 # faq:poly2-261 | manual:6.2.1 | omnidesk:261420480
-    source: str                 # faq | manual | omnidesk
+    doc_id: str                 # faq:poly2-261 | manual:6.2.1 | omnidesk:261420480 | site:techsup
+    source: str                 # faq | manual | omnidesk | site
     title: str
     text: str
     url: str = ""
@@ -245,7 +248,35 @@ def load_omnidesk(kb_dir: Path = KB_DIR) -> list[Document]:
     return docs
 
 
-def load_all(kb_dir: Path = KB_DIR, sources: tuple[str, ...] = ("faq", "manual", "omnidesk")) -> list[Document]:
+def site_files(kb_dir: Path = KB_DIR) -> tuple[str, ...]:
+    """Файлы источника `site` (для версии индекса): манифест и тексты страниц."""
+    pages = json.loads((kb_dir / SITE_MANIFEST).read_text(encoding="utf-8"))
+    return (SITE_MANIFEST, *(f"{SITE_DIR}/{p['file']}" for p in pages))
+
+
+def load_site(kb_dir: Path = KB_DIR) -> list[Document]:
+    """Официальные страницы сайта 1cpoly.ru, которых нет в FAQ: обзор продукта, регламент
+    техподдержки (`knowledge base/site_pages/README.md`)."""
+    import hashlib
+
+    docs = []
+    for p in json.loads((kb_dir / SITE_MANIFEST).read_text(encoding="utf-8")):
+        raw = (kb_dir / SITE_DIR / p["file"]).read_text(encoding="utf-8")
+        # Страница режется на разделы по строкам «## Заголовок»: заголовок раздела идёт в вектор и
+        # в BM25 по заголовкам (как раздел руководства), иначе «часы работы» тонут в тарифах.
+        sections = [s for s in re.split(r"^## ", raw, flags=re.M) if s.strip()]
+        for n, sec in enumerate(sections, 1):
+            head, _, body = sec.partition("\n")
+            text = body.strip()
+            docs.append(Document(
+                doc_id=f"site:{p['id']}.{n}", source="site", title=p["title"], text=text, url=p["url"],
+                section_path=[head.strip()],
+                meta={"file": f"{SITE_DIR}/{p['file']}", "saved_at": p["saved_at"], "section": head.strip(),
+                      "content_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}))
+    return docs
+
+
+def load_all(kb_dir: Path = KB_DIR, sources: tuple[str, ...] = ("faq", "manual", "omnidesk", "site")) -> list[Document]:
     docs: list[Document] = []
     if "faq" in sources:
         docs += load_faq(kb_dir)
@@ -253,4 +284,6 @@ def load_all(kb_dir: Path = KB_DIR, sources: tuple[str, ...] = ("faq", "manual",
         docs += load_manual(kb_dir / MANUAL_FILE)
     if "omnidesk" in sources:
         docs += load_omnidesk(kb_dir)
+    if "site" in sources:
+        docs += load_site(kb_dir)
     return docs

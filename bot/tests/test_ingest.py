@@ -252,3 +252,22 @@ def test_missing_index_explained(tmp_path):
     cfg = RetrievalSettings(qdrant_path=tmp_path / "q", collection="absent")
     with pytest.raises(RuntimeError, match="build_index"):
         QdrantRetriever(cfg, encoder=BagEncoder())
+
+
+def test_site_pages_load_with_url_and_hash():
+    """Страницы сайта (knowledge base/site_pages) — официальный источник `site` с адресом и sha256."""
+    from ingest.documents import load_site, site_files
+
+    docs = load_site()
+    assert {d.doc_id.split(".")[0] for d in docs} == {"site:poligrafiy2", "site:techsup"}
+    hours = next(d for d in docs if "Часы работы" in d.section_path[0])
+    assert "10:00 до 17:00" in hours.text and not hours.text.startswith("##")
+    assert all(d.source == "site" and d.url.startswith("https://1cpoly.ru/") and d.text for d in docs)
+    assert all(len(d.meta["content_sha256"]) == 64 for d in docs)
+    assert site_files() == ("site_pages/pages.json", "site_pages/poligrafiy2.txt", "site_pages/techsup.txt")
+
+
+def test_site_is_official_source():
+    from polybot.clients.qdrant_retriever import OFFICIAL_SOURCES
+
+    assert "site" in OFFICIAL_SOURCES and "omnidesk" not in OFFICIAL_SOURCES

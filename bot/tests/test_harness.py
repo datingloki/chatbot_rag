@@ -41,7 +41,7 @@ def test_rag_system_excludes_origin_and_uses_chain():
     assert retriever.excluded == [["omnidesk:42"]]
     assert retriever.queries == ["Не считается бумага\nВ заказе"]
     assert r.sources[0]["doc_id"] == "faq:poly2-261"
-    assert rag.info()["prompt_version"].startswith("generate_v0@")
+    assert rag.info()["prompt_version"].startswith("generate_v1@")
 
 
 def _reply(action, docs=()):

@@ -16,12 +16,12 @@ import time
 from collections import Counter
 
 from ingest.chunking import chunk_document
-from ingest.documents import FAQ_FILES, KB_DIR, MANUAL_FILE, OMNIDESK_FILE, load_all
+from ingest.documents import FAQ_FILES, KB_DIR, MANUAL_FILE, OMNIDESK_FILE, load_all, site_files
 from polybot.retrieval.encoders import DenseEncoder, SparseBM25, average_length
 from polybot.retrieval.store import DENSE, SPARSE, TITLE, connect, create_collection, manifest_path, point_id
 from polybot.settings import Settings
 
-SOURCE_FILES = {"faq": FAQ_FILES, "manual": (MANUAL_FILE,), "omnidesk": (OMNIDESK_FILE,)}
+SOURCE_FILES = {"faq": FAQ_FILES, "manual": (MANUAL_FILE,), "omnidesk": (OMNIDESK_FILE,), "site": site_files()}
 
 
 def sha256_file(path) -> str:
@@ -34,7 +34,7 @@ def sha256_file(path) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sources", default="faq,manual,omnidesk")
+    ap.add_argument("--sources", default="faq,manual,omnidesk,site")
     ap.add_argument("--batch", type=int, default=64)
     args = ap.parse_args()
     sources = tuple(s.strip() for s in args.sources.split(",") if s.strip())

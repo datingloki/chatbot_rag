@@ -27,6 +27,8 @@ from polybot.settings import RetrievalSettings
 logger = logging.getLogger(__name__)
 RRF_K = 60
 
+OFFICIAL_SOURCES = ("faq", "manual", "site")      # C03: выше архива OmniDesk
+
 
 class QdrantRetriever:
     def __init__(self, cfg: RetrievalSettings, encoder: DenseEncoder | None = None):
@@ -84,7 +86,7 @@ class QdrantRetriever:
         raise last
 
     async def _search(self, query: str, top_k: int, exclude: list[str]) -> list[Chunk]:
-        """Официальные источники (FAQ, руководство) и архив OmniDesk ищутся раздельно: в архиве
+        """Официальные источники (FAQ, руководство, страницы сайта) и архив OmniDesk ищутся раздельно: в архиве
         втрое больше чанков, и без квоты он вытесняет FAQ. В выдаче сначала официальные,
         затем не более `omnidesk_k` чанков архива (C03: приоритет официальных материалов)."""
         dense = await asyncio.to_thread(self.encoder.query, query)
@@ -92,7 +94,7 @@ class QdrantRetriever:
         if omni_k >= top_k:                       # квота выключена: одна общая выдача
             points = await self._query(dense, query, top_k, exclude, None)
         else:
-            official = await self._query(dense, query, top_k - omni_k, exclude, ["faq", "manual"])
+            official = await self._query(dense, query, top_k - omni_k, exclude, list(OFFICIAL_SOURCES))
             omni = await self._query(dense, query, omni_k, exclude, ["omnidesk"]) if omni_k else []
             points = official + omni
         chunks = []

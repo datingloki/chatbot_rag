@@ -189,5 +189,5 @@ class Settings(BaseSettings):
     handoff: HandoffSettings = Field(default_factory=HandoffSettings)
     tracing: TracingSettings = Field(default_factory=TracingSettings)
     alerts: AlertSettings = Field(default_factory=AlertSettings)
-    prompt_file: Path = BOT_DIR / "prompts" / "generate_v0.md"
+    prompt_file: Path = BOT_DIR / "prompts" / "generate_v1.md"   # v0 — без правила 5 о домене (до 10.12.2026)
     domain_classifier_dir: Path = REPO_DIR / "domain_classifier"

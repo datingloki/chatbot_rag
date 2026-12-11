@@ -13,3 +13,9 @@ def test_affirmations_removed_from_follow_ups_only():
     assert build_query(["Как поставить на комп?", "Да, касается. Как поставить вашу программу?"]) == (
         "Как установить на компьютер?\nКак установить программу 1С:Полиграфия?")
     assert build_query(["не считается бумага", "да"]) == "не считается бумага"
+
+
+def test_what_can_it_do_becomes_capabilities():
+    from polybot.retrieval.query import normalize
+
+    assert normalize("Что умеет 1С полиграфия?") == "Что возможности 1С полиграфия?"

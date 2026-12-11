@@ -116,7 +116,7 @@ def prompt_name(path: Path) -> str:
 
 
 SOURCE_LABELS = {"faq": "FAQ 1cpoly.ru", "manual": "Руководство пользователя",
-                 "omnidesk": "Архив ответов службы поддержки"}
+                 "omnidesk": "Архив ответов службы поддержки", "site": "Сайт 1cpoly.ru"}
 
 
 def source_label(c) -> str:

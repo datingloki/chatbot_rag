@@ -114,7 +114,7 @@ def test_one_turn_is_one_trace_with_node_hierarchy():
     assert gen.as_type == "generation" and gen.name == "llm"
     assert gen.fields["input"] == llm.calls[0]                        # с каким промптом вызвана
     assert gen.fields["model"] == "scripted"
-    assert gen.fields["metadata"]["prompt_version"].startswith("generate_v0@")
+    assert gen.fields["metadata"]["prompt_version"].startswith("generate_v1@")
     assert gen.fields["usage_details"] == {"input": 0, "output": 0} and "cost_details" in gen.fields
     assert gen.fields["output"].startswith("{")                       # сырой ответ модели
 

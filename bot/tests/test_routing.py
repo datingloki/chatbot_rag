@@ -322,7 +322,7 @@ def test_every_step_is_recorded():
     r = ask(bot, "вопрос")
     assert [s.node for s in r.steps] == r.path
     gen = next(s for s in r.steps if s.node == "generate")
-    assert gen.output["prompt_version"].startswith("generate_v0@")
+    assert gen.output["prompt_version"].startswith("generate_v1@")
     final = r.steps[-1]
     assert "state_before" in final.output and "state_after" in final.output
 
