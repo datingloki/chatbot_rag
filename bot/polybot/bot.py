@@ -147,6 +147,19 @@ class Bot:
                 return True
             return mark_solved(self.store.get(session_id), trace_id)
 
+    async def new_question(self, session_id: str, trace_id: str) -> bool:
+        """Кнопка «Новый вопрос» под уточнением: то же, что /new, но только если уточнение
+        относится к текущей проблеме — старая кнопка не сбрасывает уже начатый новый вопрос.
+        Решённой проблема не считается: в solved_events ничего не пишется."""
+        async with self._locks[session_id]:
+            state = self.store.get(session_id)
+            is_current = getattr(self.store, "is_current_problem_turn", None)
+            if is_current is not None and not is_current(state, trace_id):
+                return False
+            state.new_problem()
+            self.store.save(state)
+            return True
+
     async def mark_repeated_problem(self, session_id: str, trace_id: str) -> bool:
         async with self._locks[session_id]:
             mark_repeated = getattr(self.store, "mark_repeated", None)
@@ -164,6 +177,16 @@ class Bot:
         # M09 в Langfuse: одна оценка на ход — повторное нажатие заменяет её (тот же score_id)
         self.services.tracer.score(trace_id, "user_feedback", 1.0 if rating == "up" else 0.0)
         return True
+
+    async def rate_answer(self, session_id: str, trace_id: str, rating: str) -> bool:
+        """Кнопка оценки под ответом. «👍 Полезно» ещё и закрывает проблему, как раньше
+        «Проблема решена»: граница истории для промпта, запись в solved_events (M15).
+        True — проблема закрыта этим нажатием (ответ относится к текущей проблеме).
+        «👎 Не помогло» проблему не закрывает; 👎 после 👍 закрытие не отменяет."""
+        self.feedback(session_id, trace_id, rating)
+        if rating != "up":
+            return False
+        return await self.solve_problem(session_id, trace_id)
 
     async def respond(self, session_id: str, message: str,
                       exclude_doc_ids: tuple[str, ...] = (),
@@ -242,6 +265,7 @@ class Bot:
         else:
             try:
                 state = self.store.get(session_id)
+                stale = self._reset_stale_problem(state)
                 problem_started_at = state.problem_started_at
                 offer = state.handoff
                 if offer is not None and offer.status in OPEN and CONSENT_RE.match(message):
@@ -251,12 +275,31 @@ class Bot:
                 else:
                     expired = offer.offer_id if offer is not None and offer.status in OPEN else None
                     resp = await self._respond(trace_id, session_id, message, exclude_doc_ids,
-                                               dict(masked), expired)
+                                               dict(masked), expired, stale)
             finally:
                 lock.release()
             resp.latency_ms = round((time.perf_counter() - t0) * 1000, 2)
             resp.problem_started_at = problem_started_at
         return resp
+
+    def _reset_stale_problem(self, state: SessionState) -> StepRecord | None:
+        """Сбрасывает незакрытую проблему, по которой пользователь молчит дольше
+        `limits.problem_ttl_s`: новое сообщение через сутки — новый вопрос, а не ответ на старое
+        уточнение. Сброс сохраняется сразу; шаг `problem_reset` попадает в путь и трейс хода."""
+        ttl = self.settings.limits.problem_ttl_s
+        last = state.last_activity
+        if ttl <= 0 or not state.problem_open or last is None:
+            return None
+        idle_s = time.time() - last
+        if idle_s < ttl:
+            return None
+        step = StepRecord(node="problem_reset", started_at=time.time(), decision="stale",
+                          output={"idle_h": round(idle_s / 3600, 1), "chain_len": len(state.chain),
+                                  "clarifications": state.clarifications,
+                                  "had_handoff": state.handoff is not None})
+        state.new_problem()
+        self.store.save(state)
+        return step
 
     def _log(self, message: str, resp: Response, name: str = "turn") -> None:
         log_turn(resp, self.channel, name)
@@ -269,7 +312,8 @@ class Bot:
 
     async def _respond(self, trace_id: str, session_id: str, message: str,
                        exclude_doc_ids: tuple[str, ...], pii_masked: dict[str, int],
-                       expired_offer: str | None = None) -> Response:
+                       expired_offer: str | None = None,
+                       stale_reset: StepRecord | None = None) -> Response:
         t0 = time.perf_counter()
         state = self.store.get(session_id)
         if expired_offer:
@@ -283,6 +327,8 @@ class Bot:
             exclude_doc_ids=tuple(exclude_doc_ids),
             pii_masked=pii_masked,
         )
+        if stale_reset is not None:
+            ctx.steps.append(stale_reset)
         if expired_offer:
             ctx.steps.append(StepRecord(node="handoff_offer", started_at=time.time(), decision="expired",
                                         output={"offer_id": expired_offer, "consent": False}))
@@ -303,8 +349,8 @@ class Bot:
             path=ctx.path,
             handoff_offer_id=offer.offer_id if offer else None,
             actions=(["handoff_confirm", "handoff_decline"] if kind is ReplyKind.HANDOFF
-                     else ["feedback_up", "feedback_down", "solved"] if kind is ReplyKind.ANSWER
-                     else ["solved"] if kind is ReplyKind.CLARIFY else []),
+                     else ["feedback_up", "feedback_down"] if kind is ReplyKind.ANSWER
+                     else ["new_question"] if kind is ReplyKind.CLARIFY else []),
         )
 
     # ---------------------------------------------------------------- передача консультанту (C06)

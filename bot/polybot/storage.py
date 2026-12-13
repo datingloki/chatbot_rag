@@ -133,6 +133,18 @@ class SQLiteSessionStore:
             (state.session_id, state_to_json(state, self.keep_history), time.time()),
         )
 
+    def is_current_problem_turn(self, state: SessionState, trace_id: str,
+                                kinds: tuple[str, ...] = ("clarify",)) -> bool:
+        """Ход `trace_id` этого чата нужного вида и относится к текущей проблеме."""
+        marks = ", ".join("?" * len(kinds))
+        with self._lock:
+            row = self._db.execute(
+                f"SELECT 1 FROM turns WHERE trace_id = ? AND session_id = ? "
+                f"AND kind IN ({marks}) AND problem_started_at = ?",
+                (trace_id, state.session_id, *kinds, state.problem_started_at),
+            ).fetchone()
+        return row is not None
+
     def mark_solved(self, state: SessionState, trace_id: str) -> bool:
         """Записывает закрытие и сбрасывает состояние в одной транзакции."""
         with self._lock, self._db:

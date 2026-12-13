@@ -129,8 +129,8 @@ def test_answer_offers_feedback_clarify_does_not():
                                    reply("clarify", "Уточните тип заказа.")))
     a = ask(bot, "Как заменить материал в заказе?", session="a")
     c = ask(bot, "Как заменить материал в заказе?", session="c")
-    assert a.actions == ["feedback_up", "feedback_down", "solved"]
-    assert c.actions == ["solved"]
+    assert a.actions == ["feedback_up", "feedback_down"]
+    assert c.actions == ["new_question"]
     rows = keyboard_rows(a.actions, a.trace_id)
     assert [d for _, d in rows[0]] == [f"fb:up:{a.trace_id}", f"fb:down:{a.trace_id}"]
     assert all(len(d.encode()) <= 64 for row in rows for _, d in row)   # лимит Telegram

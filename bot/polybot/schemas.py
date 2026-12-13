@@ -79,6 +79,7 @@ class SessionState:
     - `problem_started_at` — когда началась текущая проблема. В промпт идут только реплики
       после этой отметки (`problem_history`): после /new, «Проблема решена» или передачи
       консультанту старая проблема не влияет на ответ по новой. В `history` реплики остаются.
+      Незакрытая проблема без реплик дольше `limits.problem_ttl_s` (сутки) сбрасывается так же.
     """
 
     session_id: str
@@ -93,6 +94,17 @@ class SessionState:
     def problem_history(self) -> list[Turn]:
         """Реплики текущей проблемы — то, что можно показывать модели."""
         return [t for t in self.history if t.ts > self.problem_started_at]
+
+    @property
+    def problem_open(self) -> bool:
+        """Есть ли незакрытая проблема: цепочка уточнений, ожидание ответа или предложение консультанта."""
+        return bool(self.chain or self.pending or self.clarifications or self.handoff)
+
+    @property
+    def last_activity(self) -> float | None:
+        """Время последней реплики текущей проблемы; None — реплик ещё нет."""
+        turns = self.problem_history
+        return turns[-1].ts if turns else None
 
     def close_problem(self) -> None:
         """Отметка «здесь проблема закончилась»: всё, что записано до неё, в промпт не идёт."""

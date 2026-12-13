@@ -46,11 +46,11 @@ def test_turns_are_logged(tmp_path):
 
 
 def test_solved_button_records_one_event_for_the_current_problem(tmp_path):
-    bot = _bot(tmp_path)
-    response = ask(bot, "??? не считается бумага")
-    expected_button = ("Проблема решена", f"solved:{response.trace_id}")
-    assert expected_button in keyboard_rows(response.actions, response.trace_id)[0]
-    assert len(expected_button[1].encode()) <= 64
+    bot = _bot(tmp_path, llm=ScriptedLLM(reply("answer", "Ответ.", ["faq:poly2-261#0"])))
+    response = ask(bot, "Как учесть замену материала?")
+    # Под ответом кнопки «Проблема решена» больше нет; старые кнопки по-прежнему работают.
+    assert [label for row in keyboard_rows(response.actions, response.trace_id) for label, _ in row] \
+        == ["👍 Полезно", "👎 Не помогло"]
 
     async def solve():
         assert not await bot.solve_problem("другой", response.trace_id)
@@ -151,3 +151,66 @@ def test_id_router_is_not_limited_to_private_chats():
     service = dp.sub_routers[0]
     assert not service.message._handler.filters                     # без фильтра типа чата
     assert any("cmd_id" in h.callback.__name__ for h in service.message.handlers)
+
+
+def test_clarify_offers_new_question_instead_of_solved(tmp_path):
+    bot = _bot(tmp_path)
+    first = ask(bot, "??? не считается бумага")                     # уточнение домена
+    assert first.actions == ["new_question"]
+    button = ("Новый вопрос", f"newq:{first.trace_id}")
+    assert keyboard_rows(first.actions, first.trace_id) == [[button]]
+    assert len(button[1].encode()) <= 64
+
+    async def press():
+        assert not await bot.new_question("другой", first.trace_id)
+        assert await bot.new_question("s1", first.trace_id)
+        assert not await bot.new_question("s1", first.trace_id)     # старая кнопка: проблема уже новая
+
+    asyncio.run(press())
+    state = bot.store.get("s1")
+    assert state.chain == [] and state.clarifications == 0 and state.pending is None
+    assert bot.store._db.execute("SELECT count(*) FROM solved_events").fetchone()[0] == 0
+
+
+def test_stale_clarification_chain_is_reset_after_a_day(tmp_path):
+    bot = _bot(tmp_path, llm=ScriptedLLM(reply("answer", "Ответ.", ["faq:poly2-261#0"])))
+    ask(bot, "??? не считается бумага")                              # уточнение домена
+    state = bot.store.get("s1")
+    for t in state.history:                                          # уточнение было 25 часов назад
+        t.ts -= 25 * 3600
+    state.problem_started_at -= 25 * 3600
+    bot.store.save(state)
+
+    r = ask(bot, "Как учесть замену материала?")
+    assert r.steps[0].node == "problem_reset" and r.steps[0].decision == "stale"
+    assert r.kind is ReplyKind.ANSWER
+    state = bot.store.get("s1")
+    assert state.chain == [] and state.clarifications == 0
+    assert [t.text for t in state.problem_history][0] == "Как учесть замену материала?"
+
+
+def test_fresh_clarification_chain_is_kept(tmp_path):
+    bot = _bot(tmp_path)
+    ask(bot, "??? не считается бумага")
+    r = ask(bot, "??? и краска")
+    assert all(s.node != "problem_reset" for s in r.steps)
+    assert bot.store.get("s1").chain == ["??? не считается бумага", "??? и краска"]
+
+
+def test_thumbs_up_closes_the_problem_thumbs_down_does_not(tmp_path):
+    bot = _bot(tmp_path, llm=ScriptedLLM(reply("answer", "Ответ.", ["faq:poly2-261#0"]),
+                                         reply("answer", "Ответ.", ["faq:poly2-261#0"])))
+    down = ask(bot, "Как учесть замену материала?", session="d")
+    up = ask(bot, "Как учесть замену материала?", session="u")
+    started = bot.store.get("u").problem_started_at
+
+    async def rate():
+        assert not await bot.rate_answer("d", down.trace_id, "down")
+        assert await bot.rate_answer("u", up.trace_id, "up")
+        assert not await bot.rate_answer("u", up.trace_id, "up")      # повтор: проблема уже закрыта
+
+    asyncio.run(rate())
+    assert bot.store.get("u").problem_started_at > started
+    rows = bot.store._db.execute("SELECT trace_id, session_id FROM solved_events").fetchall()
+    assert rows == [(up.trace_id, "u")]
+    assert bot.store.feedback_summary()["up"] == 1 and bot.store.feedback_summary()["down"] == 1

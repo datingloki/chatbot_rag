@@ -6,8 +6,9 @@
 ограничить: TELEGRAM__ALLOWED_USER_IDS=123,456 (свой id бот пришлёт на /id).
 
 Команды: /start — о боте, /new — новая проблема (сброс уточнений), /id — ваш id.
-Под содержательным ответом — оценка «👍 Полезно» / «👎 Не помогло» (M09, таблица feedback) и
-«Проблема решена»; под уточнением — только «Проблема решена» (то же, что /new). Под предложением
+Под содержательным ответом — оценка «👍 Полезно» / «👎 Не помогло» (M09, таблица feedback);
+«👍 Полезно» заодно закрывает проблему (solved_events, M15), как раньше «Проблема решена». Под уточнением — «Новый вопрос» (то же, что /new, без отметки о решении).
+Незакрытая проблема без сообщений дольше суток сбрасывается сама (LIMITS__PROBLEM_TTL_S). Под предложением
 консультанта — «Сохранить черновик» и «Не нужно» (C06): без нажатия или явного «да» ничего
 не передаётся. Черновики обращений — в той же SQLite, таблица handoff_requests.
 Состояние чатов и журнал ходов — в SQLite (STORAGE__SQLITE_PATH), переживают перезапуск.
@@ -35,6 +36,8 @@ logger = logging.getLogger("polybot.telegram")
 TG_LIMIT = 4096
 SOLVED = "solved"
 SOLVED_LABEL = "Проблема решена"
+NEW_QUESTION = "newq"
+NEW_QUESTION_LABEL = "Новый вопрос"
 REPEAT_PREFIX = "repeat:"
 # действие из Response.actions → (callback_data, подпись кнопки)
 BUTTONS = {"handoff_confirm": ("handoff_confirm", "Сохранить черновик"),
@@ -42,6 +45,7 @@ BUTTONS = {"handoff_confirm": ("handoff_confirm", "Сохранить черно
 # Оценка ответа (M09): callback_data «fb:up:<trace_id>» — оценка привязана к конкретному ходу.
 FEEDBACK = {"feedback_up": ("up", "👍 Полезно"), "feedback_down": ("down", "👎 Не помогло")}
 FEEDBACK_THANKS = "Спасибо за оценку"
+SOLVED_BY_FEEDBACK = "Спасибо! Отметила, что вопрос решён. Если появится новый, просто напишите его."
 
 
 def keyboard_rows(actions: list[str], trace_id: str,
@@ -52,6 +56,8 @@ def keyboard_rows(actions: list[str], trace_id: str,
     for action in actions:
         if action == SOLVED:
             rest.append((SOLVED_LABEL, f"{SOLVED}:{trace_id}"))
+        elif action == "new_question":
+            rest.append((NEW_QUESTION_LABEL, f"{NEW_QUESTION}:{trace_id}"))
         elif action in BUTTONS and offer_id:
             callback, label = BUTTONS[action]
             rest.append((label, f"{callback}:{offer_id}"))
@@ -233,6 +239,22 @@ def build_dispatcher(core: Bot, allowed: set[int]):
         repeat_rows = [[("Та же проблема снова", f"{REPEAT_PREFIX}{trace_id}")]]
         await q.message.answer(NEW_PROBLEM, reply_markup=markup(repeat_rows))
 
+    @router.callback_query(F.data.startswith(f"{NEW_QUESTION}:"))
+    async def cb_new_question(q: CallbackQuery) -> None:
+        if not permitted(q.from_user) or q.message is None:
+            await q.answer()
+            return
+        trace_id = q.data.removeprefix(f"{NEW_QUESTION}:")
+        if not await core.new_question(session_id(q.message.chat.id), trace_id):
+            await q.answer("Эта кнопка относится к прошлому вопросу.")
+            return
+        await q.answer()
+        try:
+            await q.message.edit_reply_markup(reply_markup=None)
+        except Exception:                                 # сообщение старое или уже без кнопки
+            pass
+        await q.message.answer(NEW_PROBLEM)
+
     @router.callback_query(F.data.startswith(REPEAT_PREFIX))
     async def cb_repeat(q: CallbackQuery) -> None:
         if not permitted(q.from_user) or q.message is None:
@@ -252,17 +274,21 @@ def build_dispatcher(core: Bot, allowed: set[int]):
             return
         _, rating, trace_id = q.data.split(":", 2)
         sid = session_id(q.message.chat.id)
-        core.feedback(sid, trace_id, rating)
+        closed = await core.rate_answer(sid, trace_id, rating)
         logger.info("feedback", extra={"event": "feedback", "trace_id": trace_id,
-                                       "session": hash_id(sid), "rating": rating})
+                                       "session": hash_id(sid), "rating": rating, "closed": closed})
         await q.answer(FEEDBACK_THANKS)
-        # Ряд оценки убираем, «Проблема решена» оставляем; повторная оценка заменила бы первую.
+        # Ряд оценки убираем (повторная оценка заменила бы первую); старые кнопки
+        # «Проблема решена» под ответами до 13.12 остаются и работают.
         try:
             rest = [row for row in (q.message.reply_markup.inline_keyboard if q.message.reply_markup else [])
                     if not any((b.callback_data or "").startswith("fb:") for b in row)]
             await q.message.edit_reply_markup(reply_markup=InlineKeyboardMarkup(inline_keyboard=rest) if rest else None)
         except Exception:                                 # сообщение старое или уже без кнопок
             pass
+        if closed:
+            repeat_rows = [[("Та же проблема снова", f"{REPEAT_PREFIX}{trace_id}")]]
+            await q.message.answer(SOLVED_BY_FEEDBACK, reply_markup=markup(repeat_rows))
 
     @router.callback_query(F.data.in_(set(BUTTONS)) | F.data.startswith("handoff_confirm:")
                            | F.data.startswith("handoff_decline:"))
