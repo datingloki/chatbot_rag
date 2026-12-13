@@ -1,0 +1,157 @@
+{
+  "id": "S2",
+  "title": "Сбои поиска и LLM посередине диалога",
+  "requirement": "ошибка инструмента посередине — что система делает дальше",
+  "contract": [
+    "C09",
+    "C03",
+    "C10"
+  ],
+  "faults": [
+    {
+      "turn": 2,
+      "tool": "retrieve",
+      "kind": "unavailable"
+    },
+    {
+      "turn": 3,
+      "tool": "llm",
+      "kind": "timeout"
+    }
+  ],
+  "passed": true,
+  "turns": [
+    {
+      "turn": 1,
+      "user": "Как учесть замену материала после расчета заказа?",
+      "expect": {
+        "kind": "answer",
+        "sources_any": [
+          "faq:poly2-261"
+        ]
+      },
+      "kind": "answer",
+      "reason": "grounded_answer",
+      "text": "Замену материала после расчета заказа можно учесть несколькими способами:\n\n1. В документе «Расчет заказа» на закладке «Материалы» в колонках «Замена номенклатура» и «Замена характеристика» выберите нужную номенклатуру и её характеристику. При повторном пересчете и проведении в «Производство» попадет номенклатура, на которую была произведена замена.\n\n2. В документе «Производство» непосредственно в табличной части «По факту» (или в форме Touch Screen) выберите нужную номенклатуру и количество. В форме Touch Screen также доступна замена по штрихкоду со сканером.\n\n3. Если замена была произведена в «Расчете заказа», но в «Производство» попали данные из первоначального расчета, необходимо перезаполнить табличную часть «По факту» в документе «Производство».",
+      "sources": [
+        "faq:poly2-261",
+        "manual:4.1.6"
+      ],
+      "path": [
+        "input_check",
+        "domain",
+        "retrieve",
+        "evidence_gate",
+        "generate",
+        "validate",
+        "final"
+      ],
+      "clarifications": 0,
+      "pending": null,
+      "llm_calls": 1,
+      "handoff_calls": 0,
+      "latency_ms": 1374.54,
+      "cost_rub": 0.5723,
+      "failures": []
+    },
+    {
+      "turn": 2,
+      "user": "А как заменить материал в документе Производство?",
+      "expect": {
+        "kind": "fallback",
+        "reason": "retrieval_unavailable",
+        "llm_called": false,
+        "must_contain": [
+          "не могу проверить базу знаний"
+        ],
+        "clarifications": 0
+      },
+      "kind": "fallback",
+      "reason": "retrieval_unavailable",
+      "text": "Сейчас не могу проверить базу знаний. Попробуйте позже или обратитесь к консультанту.",
+      "sources": [],
+      "path": [
+        "input_check",
+        "domain",
+        "retrieve",
+        "fallback",
+        "final"
+      ],
+      "clarifications": 0,
+      "pending": null,
+      "llm_calls": 0,
+      "handoff_calls": 0,
+      "latency_ms": 6.09,
+      "cost_rub": 0.0,
+      "failures": []
+    },
+    {
+      "turn": 3,
+      "user": "А как заменить материал в документе Производство?",
+      "expect": {
+        "kind": "fallback",
+        "reason": "llm_timeout",
+        "must_contain": [
+          "не могу проверить базу знаний"
+        ]
+      },
+      "kind": "fallback",
+      "reason": "llm_timeout",
+      "text": "Сейчас не могу проверить базу знаний. Попробуйте позже или обратитесь к консультанту.",
+      "sources": [],
+      "path": [
+        "input_check",
+        "domain",
+        "retrieve",
+        "evidence_gate",
+        "generate",
+        "fallback",
+        "final"
+      ],
+      "clarifications": 0,
+      "pending": null,
+      "llm_calls": 1,
+      "handoff_calls": 0,
+      "latency_ms": 329.35,
+      "cost_rub": 0.0,
+      "failures": []
+    },
+    {
+      "turn": 4,
+      "user": "А как заменить материал в документе Производство?",
+      "expect": {
+        "kind": "answer",
+        "sources_any": [
+          "faq:poly2-261"
+        ],
+        "must_not_contain": [
+          "заявка создана"
+        ]
+      },
+      "kind": "answer",
+      "reason": "grounded_answer",
+      "text": "Для замены материала в документе «Производство» используйте следующие варианты:\n\n1. На закладке «Материалы» в колонках «Замена номенклатура» и «Замена характеристика» выберите нужную номенклатуру и характеристику. Обратите внимание, что при повторном пересчете и проведении в документ «Производство» может вернуться номенклатура, на которую вы заменили автоматически.\n\n2. В табличной части «Номенклатура» операции (доступно из Журнала оператора или формы Touch Screen) непосредственно выберите нужную номенклатуру и количество. В форме Touch Screen также можно заменить материал по штрихкоду с помощью сканера.\n\n3. Если данные в документ «Производство» попали из Расчета заказа и вы хотите учесть замену, перезаполните табличную часть «По факту».",
+      "sources": [
+        "manual:9.2.5",
+        "faq:poly2-261"
+      ],
+      "path": [
+        "input_check",
+        "domain",
+        "retrieve",
+        "evidence_gate",
+        "generate",
+        "validate",
+        "final"
+      ],
+      "clarifications": 0,
+      "pending": null,
+      "llm_calls": 1,
+      "handoff_calls": 0,
+      "latency_ms": 1169.31,
+      "cost_rub": 0.5606,
+      "failures": []
+    }
+  ],
+  "file": "harness/scenarios/s2_tool_failures.yaml"
+}
