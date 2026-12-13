@@ -1,29 +1,26 @@
 id: S3
-title: Неинформативные ответы — лимит уточнений и передача консультанту
-requirement: сценарий упирается в бюджет — поведение на исчерпании
+title: Неинформативные ответы — повторного «нет ответа» нет, сразу консультант
+requirement: сценарий упирается в бюджет — поведение, когда уточнять дальше бесполезно
 contract: [C04, C06]
-# Бюджет диалога — 5 уточняющих сообщений на проблему (C04), общий для уточнения домена и
-# «в базе нет ответа». Шестое уточнение не отправляется: бот предлагает консультанта и
-# закрывает проблему. Следующий вопрос — новая проблема со своим бюджетом.
+# С 09.12.2026 (design doc 8.2, строка 6): если бот уже спросил по проблеме «в базе нет надёжного
+# ответа, уточните…», а опоры по-прежнему нет, он не переспрашивает тем же шаблоном, а предлагает
+# консультанта (`no_evidence_after_clarify`) и закрывает проблему. Бюджет C04 при этом не тратится
+# до 5: на этом пути лимит не достигается — его исчерпание проверяет S3b.
+# Следующий вопрос — новая проблема со своим бюджетом.
 turns:
   - user: "Помогите, у нас проблема"
     expect: {kind: clarify, reason: domain_unclear, pending: domain, clarifications: 1}
   - user: "ну это"
-    expect: {kind: clarify, clarifications: 2, llm_called: false}
+    expect: {kind: clarify, reason: no_evidence, pending: question, clarifications: 2, llm_called: false}
   - user: "не знаю"
-    expect: {kind: clarify, clarifications: 3}
-  - user: "там"
-    expect: {kind: clarify, clarifications: 4}
-  - user: "оно не то"
-    expect: {kind: clarify, clarifications: 5}
-  - user: "всё равно не то"
     expect:
       kind: handoff
-      reason: no_evidence_clarify_limit
+      reason: no_evidence_after_clarify
       must_contain: ["консультант"]
       must_not_contain: ["заявка создана", "Уточните"]
       clarifications: 0
       pending: null
+      llm_called: false
   - user: "Как учесть замену материала после расчета заказа?"
     llm: '{"type": "answer", "text": "Замените материал на закладке «Материалы» расчета заказа.", "cited_chunk_ids": ["faq:poly2-261#0"]}'
-    expect: {kind: answer, sources_any: ["faq:poly2-261"]}
+    expect: {kind: answer, sources_any: ["faq:poly2-261"], clarifications: 0}

@@ -1,0 +1,88 @@
+{
+  "id": "S1",
+  "title": "Уточнение редакции, затем ответ",
+  "requirement": "второй шаг зависит от результата первого",
+  "contract": [
+    "C04",
+    "C02",
+    "C03"
+  ],
+  "faults": [],
+  "passed": false,
+  "turns": [
+    {
+      "turn": 1,
+      "user": "Как обновить Полиграфию до нового релиза?",
+      "expect": {
+        "kind": "clarify",
+        "pending": "question",
+        "clarifications": 1
+      },
+      "kind": "handoff",
+      "reason": "client_specific",
+      "text": "Для обновления конфигурации «1С:Полиграфия» (включая модуль для 1С:ERP или 1С:УНФ) требуется выполнение специфических процедур, включая создание резервных копий, обновление платформы и, в некоторых случаях, ручную интеграцию типовых объектов. Поскольку процесс зависит от текущей версии, типа базы (файловая или клиент-серверная) и наличия доработок, а также может требовать вмешательства программиста для корректного переноса данных, пожалуйста, обратитесь к вашему менеджеру или в службу технической поддержки для организации работы по обновлению. Сохранить черновик для консультанта? В нём будут ваш вопрос и ход диалога. Автоматической отправки нет.",
+      "sources": [],
+      "path": [
+        "input_check",
+        "domain",
+        "retrieve",
+        "evidence_gate",
+        "generate",
+        "validate",
+        "final"
+      ],
+      "clarifications": 0,
+      "pending": null,
+      "llm_calls": 1,
+      "handoff_calls": 0,
+      "latency_ms": 1744.71,
+      "cost_rub": 0.5727,
+      "failures": [
+        "kind: ждали clarify, получили handoff (client_specific)",
+        "clarifications: ждали 1, стало 0",
+        "pending: ждали question, стало None"
+      ]
+    },
+    {
+      "turn": 2,
+      "user": "У нас модуль Полиграфия для 1С:ERP",
+      "expect": {
+        "kind": "answer",
+        "sources_any": [
+          "faq:poly2-181"
+        ],
+        "prompt_must_contain": [
+          "Как обновить Полиграфию до нового релиза"
+        ],
+        "pending": null,
+        "clarifications": 1
+      },
+      "kind": "clarify",
+      "reason": "question_unclear",
+      "text": "Уточните, пожалуйста, какой вопрос или задача вас интересует? Например: обновление модуля, перенос данных, настройка или возникла ошибка?",
+      "sources": [],
+      "path": [
+        "input_check",
+        "domain",
+        "retrieve",
+        "evidence_gate",
+        "generate",
+        "validate",
+        "final"
+      ],
+      "clarifications": 1,
+      "pending": "question",
+      "llm_calls": 1,
+      "handoff_calls": 0,
+      "latency_ms": 533.87,
+      "cost_rub": 0.5213,
+      "failures": [
+        "kind: ждали answer, получили clarify (question_unclear)",
+        "sources_any: нет ни одного из ['faq:poly2-181'] в []",
+        "pending: ждали None, стало question",
+        "prompt_must_contain: в промпте нет «Как обновить Полиграфию до нового релиза»"
+      ]
+    }
+  ],
+  "file": "harness/scenarios/s1_clarify_then_answer.yaml"
+}
