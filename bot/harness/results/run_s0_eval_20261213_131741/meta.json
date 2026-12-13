@@ -1,0 +1,40 @@
+{
+  "run_id": "run_s0_eval_20261213_131741",
+  "system": "s0",
+  "set": "eval",
+  "set_file": "eval set/eval_300_balanced.jsonl",
+  "set_sha256": "2c22702940f30454",
+  "n_cases": 337,
+  "repeat": 1,
+  "concurrency": 1,
+  "filters": {
+    "limit": null,
+    "classes": null
+  },
+  "note": "КТ4 7.5: S0 на eval",
+  "git": {
+    "sha": "5989a1a",
+    "branch": "kt4",
+    "dirty": true
+  },
+  "system_info": {
+    "system": "s0",
+    "model_file": "s0.joblib",
+    "model_sha256": "1cb214d50b9e",
+    "intents_version": "v1",
+    "threshold": 0.3955,
+    "config": {
+      "weights": {
+        "char": 1.0,
+        "lemma": 1.0,
+        "emb": 1.0
+      },
+      "emb_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    },
+    "llm": null
+  },
+  "started_at": "2026-12-13T13:17:41+0300",
+  "finished_at": "2026-12-13T13:17:50+0300",
+  "duration_s": 9.2,
+  "cost_rub": 0
+}

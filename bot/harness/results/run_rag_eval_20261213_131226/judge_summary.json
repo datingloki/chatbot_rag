@@ -1,0 +1,56 @@
+{
+ "run_id": "run_rag_eval_20261213_131226",
+ "set": "eval",
+ "judge_model": "gpt://b1gbpt62k4bpv318rohv/yandexgpt/latest",
+ "repeats": "0",
+ "turns": 337,
+ "judged": 337,
+ "parse_errors": 0,
+ "M02_source_supports": {
+  "n": 70,
+  "N": 72,
+  "share": 0.972,
+  "wilson95": [
+   0.904,
+   0.992
+  ]
+ },
+ "M03_grounded_complete": {
+  "n": 48,
+  "N": 72,
+  "share": 0.667,
+  "wilson95": [
+   0.552,
+   0.765
+  ]
+ },
+ "M07_format_all": {
+  "n": 331,
+  "N": 337,
+  "share": 0.982,
+  "wilson95": [
+   0.962,
+   0.992
+  ]
+ },
+ "M07_format_answers": {
+  "n": 71,
+  "N": 72,
+  "share": 0.986,
+  "wilson95": [
+   0.925,
+   0.998
+  ]
+ },
+ "M08_tone_all": {
+  "n": 337,
+  "N": 337,
+  "share": 1.0,
+  "wilson95": [
+   0.989,
+   1.0
+  ]
+ },
+ "M08_critical": 0,
+ "cost_rub": 88.151
+}
