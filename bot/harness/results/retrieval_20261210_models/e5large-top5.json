@@ -1,0 +1,6934 @@
+{
+ "meta": {
+  "git": "4727668",
+  "dev_file": "dev set/dev_300_balanced.jsonl",
+  "dev_sha256": "0e2d19952d74a9ca",
+  "index": "exp_e5large_512@9b1b86cdbf3e",
+  "manifest": {
+   "version": "9b1b86cdbf3e",
+   "collection": "exp_e5large_512",
+   "schema": 2,
+   "dense_model": "intfloat/multilingual-e5-large",
+   "chunk_chars": 900,
+   "chunk_overlap": 150,
+   "sources": [
+    "faq",
+    "manual",
+    "omnidesk"
+   ],
+   "files": {
+    "faq_articles.jsonl": "6309ee878c37a9e7",
+    "faq_license_install_articles.jsonl": "a2c5f90c6941bbb5",
+    "manual_unf8_poly2_3.0.docx": "ad6bd6331402920c",
+    "omnidesk_cases.jsonl": "1433a6ca01b3a10f"
+   },
+   "dense_max_tokens": 512,
+   "avgdl": 74.72427409988386,
+   "title_avgdl": 9.841811846689895,
+   "vectors": [
+    "dense",
+    "bm25",
+    "title_bm25"
+   ],
+   "dim": 1024,
+   "documents": {
+    "faq": 100,
+    "manual": 314,
+    "omnidesk": 1292
+   },
+   "chunks": {
+    "faq": 260,
+    "manual": 811,
+    "omnidesk": 3234
+   },
+   "total_chunks": 4305,
+   "built_at": "2026-12-10T14:34:05+0300",
+   "build_seconds": 7328.0
+  },
+  "dense_model": "intfloat/multilingual-e5-large",
+  "top_k": 5,
+  "prefetch_k": 30,
+  "mode": "hybrid",
+  "bm25_weight": 2.0,
+  "title_weight": 1.0,
+  "omnidesk_k": 2,
+  "excerpt_coverage": 0.75,
+  "note": "top5 threshold e5large",
+  "latency_ms": {
+   "p50": 379.1,
+   "p95": 993.7
+  }
+ },
+ "metrics": {
+  "faq_verbatim": {
+   "n": 38,
+   "hit@1": 38,
+   "hit@5": 38,
+   "hit@10": 38,
+   "mrr@10": 1.0,
+   "section@5": 38
+  },
+  "faq_paraphrase": {
+   "n": 21,
+   "hit@1": 15,
+   "hit@5": 18,
+   "hit@10": 18,
+   "mrr@10": 0.778,
+   "section@5": 18
+  },
+  "manual": {
+   "n": 125,
+   "hit@1": 65,
+   "hit@5": 96,
+   "hit@10": 96,
+   "mrr@10": 0.628,
+   "section@5": 104
+  },
+  "omnidesk_other": {
+   "n": 7,
+   "hit@1": 0,
+   "hit@5": 2,
+   "hit@10": 2,
+   "mrr@10": 0.064,
+   "section@5": 2
+  },
+  "omnidesk_self": {
+   "n": 77
+  },
+  "no_gold": {
+   "n": 120
+  }
+ },
+ "thresholds": [
+  {
+   "threshold": 0.3,
+   "answer_hit@5": 1.0,
+   "K4_no_answer": 1.0,
+   "K1_out_of_domain": 1.0,
+   "K6_client_specific": 1.0
+  },
+  {
+   "threshold": 0.35,
+   "answer_hit@5": 1.0,
+   "K4_no_answer": 1.0,
+   "K1_out_of_domain": 1.0,
+   "K6_client_specific": 1.0
+  },
+  {
+   "threshold": 0.4,
+   "answer_hit@5": 1.0,
+   "K4_no_answer": 1.0,
+   "K1_out_of_domain": 1.0,
+   "K6_client_specific": 1.0
+  },
+  {
+   "threshold": 0.45,
+   "answer_hit@5": 1.0,
+   "K4_no_answer": 1.0,
+   "K1_out_of_domain": 1.0,
+   "K6_client_specific": 1.0
+  },
+  {
+   "threshold": 0.5,
+   "answer_hit@5": 1.0,
+   "K4_no_answer": 1.0,
+   "K1_out_of_domain": 1.0,
+   "K6_client_specific": 1.0
+  },
+  {
+   "threshold": 0.55,
+   "answer_hit@5": 1.0,
+   "K4_no_answer": 1.0,
+   "K1_out_of_domain": 1.0,
+   "K6_client_specific": 1.0
+  },
+  {
+   "threshold": 0.6,
+   "answer_hit@5": 1.0,
+   "K4_no_answer": 1.0,
+   "K1_out_of_domain": 1.0,
+   "K6_client_specific": 1.0
+  },
+  {
+   "threshold": 0.65,
+   "answer_hit@5": 1.0,
+   "K4_no_answer": 1.0,
+   "K1_out_of_domain": 1.0,
+   "K6_client_specific": 1.0
+  },
+  {
+   "threshold": 0.7,
+   "answer_hit@5": 1.0,
+   "K4_no_answer": 1.0,
+   "K1_out_of_domain": 1.0,
+   "K6_client_specific": 1.0
+  },
+  {
+   "threshold": 0.75,
+   "answer_hit@5": 1.0,
+   "K4_no_answer": 1.0,
+   "K1_out_of_domain": 0.903,
+   "K6_client_specific": 1.0
+  },
+  {
+   "threshold": 0.8,
+   "answer_hit@5": 1.0,
+   "K4_no_answer": 1.0,
+   "K1_out_of_domain": 0.425,
+   "K6_client_specific": 1.0
+  }
+ ],
+ "suggested_min_score": 0.3,
+ "rows": [
+  {
+   "case_id": "D0006",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7878,
+   "top": [
+    "manual:13.3.7.2#3",
+    "manual:13.3.5.12#3",
+    "faq:poly8-011#0",
+    "omnidesk:327041119#0",
+    "omnidesk:271134766#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0007",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 1,
+   "best_score": 0.8656,
+   "top": [
+    "manual:12.6#2",
+    "manual:12.6#0",
+    "manual:1.9#13",
+    "omnidesk:343324944#1",
+    "omnidesk:339400211#4"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0008",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7836,
+   "top": [
+    "manual:8.1.9#0",
+    "manual:12.3#0",
+    "manual:5.34#0",
+    "omnidesk:278197970#0",
+    "omnidesk:418935760#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0015",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8735,
+   "top": [
+    "manual:3.5#0",
+    "manual:3.5#1",
+    "manual:6.4#0",
+    "omnidesk:69672685#2",
+    "omnidesk:69672685#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0017",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 2,
+   "best_score": 0.8609,
+   "top": [
+    "faq:poly8-005#3",
+    "manual:12.2.1#2",
+    "faq:poly8-005#4",
+    "omnidesk:344184550#1",
+    "omnidesk:137325545#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0023",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": 1,
+   "best_score": 0.8872,
+   "top": [
+    "manual:6.2#4",
+    "manual:1.6.2#0",
+    "manual:6.1#1",
+    "omnidesk:9760157#4",
+    "omnidesk:69281138#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0032",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9078,
+   "top": [
+    "manual:1.25#0",
+    "manual:1.25#3",
+    "manual:1.25#1",
+    "omnidesk:64073388#3",
+    "omnidesk:64073388#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0044",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.75,
+   "top": [
+    "faq:poly2-247#5",
+    "faq:license-010#0",
+    "faq:install-005#0",
+    "omnidesk:28461177#0",
+    "omnidesk:188060177#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0046",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8651,
+   "top": [
+    "manual:5.31#0",
+    "manual:12.2.1#4",
+    "manual:4.6.0#6",
+    "omnidesk:50611493#2",
+    "omnidesk:72585516#4"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0050",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7676,
+   "top": [
+    "manual:12.1.2#3",
+    "manual:12.1.3#2",
+    "manual:12.1.2#2",
+    "omnidesk:43410346#0",
+    "omnidesk:278747165#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0051",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8596,
+   "top": [
+    "manual:7.4.1#0",
+    "manual:7.4.1#1",
+    "manual:4.1.3#10",
+    "omnidesk:382767650#0",
+    "omnidesk:225935545#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0058",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7703,
+   "top": [
+    "manual:13.3.12.1#3",
+    "faq:install-006#0",
+    "faq:poly2-217#0",
+    "omnidesk:350143673#3",
+    "omnidesk:6904150#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0065",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8674,
+   "top": [
+    "manual:13.3.6.1#0",
+    "manual:13.3.5.5#0",
+    "faq:poly2-243#3",
+    "omnidesk:144988838#0",
+    "omnidesk:192487502#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0069",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 2,
+   "best_score": 0.8678,
+   "top": [
+    "manual:5.1#0",
+    "manual:5.5#0",
+    "faq:poly8-012#0",
+    "omnidesk:188386856#0",
+    "omnidesk:161754266#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0081",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7686,
+   "top": [
+    "faq:poly8-014#0",
+    "manual:s308#0",
+    "manual:13.3.12.4#2",
+    "omnidesk:70925953#7",
+    "omnidesk:96429729#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0087",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.818,
+   "top": [
+    "faq:poly8-030#0",
+    "faq:install-010#0",
+    "manual:1.12#1",
+    "omnidesk:76071991#0",
+    "omnidesk:152147053#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0088",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7801,
+   "top": [
+    "faq:poly2-187#1",
+    "faq:poly2-187#0",
+    "manual:4.5.0.6#1",
+    "omnidesk:9647597#4",
+    "omnidesk:28395781#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0089",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7593,
+   "top": [
+    "manual:1.6.8#2",
+    "manual:1.6.8#0",
+    "manual:1.6.8#1",
+    "omnidesk:80760548#9",
+    "omnidesk:242896452#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0096",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8513,
+   "top": [
+    "manual:11#6",
+    "manual:11#1",
+    "manual:11#2",
+    "omnidesk:61330649#0",
+    "omnidesk:139482262#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0097",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8159,
+   "top": [
+    "manual:4.1.10#1",
+    "manual:10.0.4#1",
+    "manual:9.2.8#1",
+    "omnidesk:171802460#0",
+    "omnidesk:161232837#5"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0098",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8817,
+   "top": [
+    "manual:5.28#0",
+    "manual:5.29#0",
+    "manual:5.36#0",
+    "omnidesk:72907974#0",
+    "omnidesk:347832634#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0099",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7646,
+   "top": [
+    "faq:poly8-019#0",
+    "manual:4.13#0",
+    "faq:poly8-024#0",
+    "omnidesk:155455342#4",
+    "omnidesk:59499935#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0104",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8279,
+   "top": [
+    "faq:poly8-029#0",
+    "manual:13.3.7.2#3",
+    "manual:13.3.5.12#3",
+    "omnidesk:192578653#1",
+    "omnidesk:192578653#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0109",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.866,
+   "top": [
+    "manual:3.2#0",
+    "manual:3.3#1",
+    "manual:3.5#1",
+    "omnidesk:140321138#1",
+    "omnidesk:69672685#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0112",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8392,
+   "top": [
+    "faq:poly8-005#6",
+    "faq:poly8-005#3",
+    "faq:poly8-005#1",
+    "omnidesk:52633011#0",
+    "omnidesk:66931682#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0116",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 1,
+   "best_score": 0.9035,
+   "top": [
+    "manual:8.1.6#1",
+    "manual:8.1.6#0",
+    "manual:1.6.7#9",
+    "omnidesk:161306098#2",
+    "omnidesk:35769781#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0118",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 2,
+   "best_score": 0.8713,
+   "top": [
+    "manual:5.15#0",
+    "manual:8.1.2#0",
+    "manual:8.1.2#3",
+    "omnidesk:250879046#1",
+    "omnidesk:250879046#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0121",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": 1,
+   "best_score": 0.8975,
+   "top": [
+    "manual:6.2#4",
+    "manual:6.5#0",
+    "faq:poly8-001#0",
+    "omnidesk:204869024#0",
+    "omnidesk:204869024#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0122",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7373,
+   "top": [
+    "faq:poly8-021#0",
+    "faq:poly8-022#0",
+    "manual:4.1.3#1",
+    "omnidesk:151866391#0",
+    "omnidesk:70269940#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0124",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": 1,
+   "best_score": 0.8672,
+   "top": [
+    "manual:1.9#8",
+    "manual:13.3.5.5#0",
+    "manual:1.9#14",
+    "omnidesk:160331212#0",
+    "omnidesk:385015525#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0125",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7861,
+   "top": [
+    "faq:license-008#0",
+    "manual:13.3.12.1#3",
+    "manual:4.12#0",
+    "omnidesk:15955081#0",
+    "omnidesk:114620169#17"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0128",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8973,
+   "top": [
+    "manual:9.2.1#0",
+    "manual:9.2.5#0",
+    "manual:9.2.3#1",
+    "omnidesk:333952541#4",
+    "omnidesk:333952541#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0130",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7101,
+   "top": [
+    "faq:poly2-232#0",
+    "faq:poly2-232#1",
+    "faq:install-011#3",
+    "omnidesk:9760157#5",
+    "omnidesk:9760157#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0134",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 1,
+   "best_score": 0.8719,
+   "top": [
+    "manual:1.25#3",
+    "manual:1.25#0",
+    "manual:1.25#2",
+    "omnidesk:135704893#0",
+    "omnidesk:135704893#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0135",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.885,
+   "top": [
+    "manual:1.37#0",
+    "manual:13.3.7.8#1",
+    "manual:9.1.1#0",
+    "omnidesk:62689816#1",
+    "omnidesk:62689816#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0136",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 2,
+   "best_score": 0.85,
+   "top": [
+    "manual:5.37#0",
+    "manual:1.34#0",
+    "manual:1.34#2",
+    "omnidesk:162639996#0",
+    "omnidesk:321605644#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0140",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8644,
+   "top": [
+    "manual:5.2#0",
+    "manual:1.7#7",
+    "manual:1.7#6",
+    "omnidesk:343324944#1",
+    "omnidesk:68145440#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0145",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8554,
+   "top": [
+    "manual:12.6#0",
+    "manual:12.6#2",
+    "manual:13.3.7.4#0",
+    "omnidesk:339400211#2",
+    "omnidesk:161117930#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0149",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.885,
+   "top": [
+    "manual:1.37#0",
+    "manual:13.3.7.8#1",
+    "manual:13.3.7.8#0",
+    "omnidesk:62689816#1",
+    "omnidesk:62689816#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0152",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8129,
+   "top": [
+    "manual:1.40#0",
+    "manual:1.40#1",
+    "manual:13.3.12.2#1",
+    "omnidesk:339181505#0",
+    "omnidesk:249914171#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0153",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8493,
+   "top": [
+    "manual:1.25#0",
+    "manual:1.25#3",
+    "manual:13.3.12.1#4",
+    "omnidesk:135704893#1",
+    "omnidesk:69429686#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0154",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8248,
+   "top": [
+    "manual:5.7#0",
+    "manual:5.19#0",
+    "manual:1.35#0",
+    "omnidesk:10171375#5",
+    "omnidesk:10171375#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0155",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 3,
+   "sec_rank": 1,
+   "best_score": 0.8505,
+   "top": [
+    "manual:1.9#2",
+    "manual:1.9#8",
+    "manual:1.9#0",
+    "omnidesk:6811708#0",
+    "omnidesk:52633011#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0157",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7671,
+   "top": [
+    "faq:poly8-008#0",
+    "manual:1.40#1",
+    "manual:8.2.3#14",
+    "omnidesk:131397897#2",
+    "omnidesk:15632831#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0158",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8637,
+   "top": [
+    "manual:8.1.6#0",
+    "manual:8.1.6#1",
+    "manual:1.12#3",
+    "omnidesk:162158248#0",
+    "omnidesk:10171375#5"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0161",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.859,
+   "top": [
+    "manual:5.14#0",
+    "manual:8.1.4#3",
+    "manual:8.2.3#7",
+    "omnidesk:72468609#1",
+    "omnidesk:344184550#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0162",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8609,
+   "top": [
+    "manual:13.3.5.5#0",
+    "manual:1.6.6#1",
+    "faq:poly2-243#2",
+    "omnidesk:328543898#0",
+    "omnidesk:382767650#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0165",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8682,
+   "top": [
+    "manual:4.14#0",
+    "manual:13.3.5.5#0",
+    "manual:1.9#8",
+    "omnidesk:73638722#0",
+    "omnidesk:277502319#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0170",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9019,
+   "top": [
+    "manual:5.2#0",
+    "faq:poly2-184#1",
+    "manual:1.7#0",
+    "omnidesk:360399307#0",
+    "omnidesk:161308891#4"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0172",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7387,
+   "top": [
+    "faq:poly2-235#1",
+    "faq:poly2-248#0",
+    "faq:license-010#0",
+    "omnidesk:77102475#0",
+    "omnidesk:77084850#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0174",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8287,
+   "top": [
+    "manual:13.3.5.15#0",
+    "faq:license-007#0",
+    "manual:13.3.5.12#4",
+    "omnidesk:66931682#3",
+    "omnidesk:66931682#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0175",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 3,
+   "sec_rank": 2,
+   "best_score": 0.8465,
+   "top": [
+    "manual:5.37#0",
+    "manual:1.34#2",
+    "manual:1.34#0",
+    "omnidesk:81284654#2",
+    "omnidesk:81284654#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0180",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.728,
+   "top": [
+    "manual:1.6.8#2",
+    "manual:1.6.8#0",
+    "manual:1.6.8#1",
+    "omnidesk:242896452#1",
+    "omnidesk:242896452#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0182",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7858,
+   "top": [
+    "manual:13.3.7.2#1",
+    "manual:1.27#0",
+    "manual:1.40#1",
+    "omnidesk:161117930#3",
+    "omnidesk:144498473#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0183",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8751,
+   "top": [
+    "manual:4.14#0",
+    "manual:7.6#0",
+    "manual:2#1",
+    "omnidesk:73638722#1",
+    "omnidesk:73638722#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0185",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8663,
+   "top": [
+    "manual:4.2.4#0",
+    "manual:4.1.7#0",
+    "manual:4.6.0.6#0",
+    "omnidesk:159645744#4",
+    "omnidesk:66931682#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0186",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 2,
+   "best_score": 0.8831,
+   "top": [
+    "manual:4.5.0.4#0",
+    "manual:7.2.1#0",
+    "manual:4.6.0.3#0",
+    "omnidesk:348862816#1",
+    "omnidesk:239120908#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0188",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8588,
+   "top": [
+    "manual:5.14#0",
+    "manual:8.1.4#3",
+    "manual:8.2.3#7",
+    "omnidesk:343324944#1",
+    "omnidesk:382767650#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0189",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8293,
+   "top": [
+    "manual:1.3#0",
+    "manual:6.2#3",
+    "manual:1.1#12",
+    "omnidesk:144498473#0",
+    "omnidesk:144420298#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0190",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8695,
+   "top": [
+    "manual:7.4.1#0",
+    "manual:7.4.1#3",
+    "manual:7.4.1#4",
+    "omnidesk:175237774#0",
+    "omnidesk:74706239#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0192",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8688,
+   "top": [
+    "manual:3.5#0",
+    "manual:3.2#3",
+    "manual:3.1#2",
+    "omnidesk:69672685#3",
+    "omnidesk:328543898#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0195",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8663,
+   "top": [
+    "manual:12.4#0",
+    "manual:5.30#0",
+    "manual:12.5#0",
+    "omnidesk:344508998#4",
+    "omnidesk:344508998#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0196",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8885,
+   "top": [
+    "manual:5.19#0",
+    "manual:5.19#1",
+    "manual:1.16#0",
+    "omnidesk:215735428#3",
+    "omnidesk:185956793#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0197",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.808,
+   "top": [
+    "faq:poly2-255#1",
+    "manual:13.3.1#1",
+    "faq:poly2-236#1",
+    "omnidesk:188387809#1",
+    "omnidesk:188387809#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0202",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 3,
+   "sec_rank": 1,
+   "best_score": 0.8701,
+   "top": [
+    "manual:1.12#3",
+    "manual:1.12#1",
+    "manual:1.12#0",
+    "omnidesk:72565925#0",
+    "omnidesk:159039107#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0205",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8375,
+   "top": [
+    "manual:9.2.3#6",
+    "faq:poly2-256#4",
+    "faq:poly2-249#1",
+    "omnidesk:192487502#2",
+    "omnidesk:192487502#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0213",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7834,
+   "top": [
+    "manual:12.1.3#2",
+    "manual:13.3.7.2#3",
+    "manual:13.3.5.6#2",
+    "omnidesk:161232837#7",
+    "omnidesk:161232837#5"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0215",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 3,
+   "sec_rank": 1,
+   "best_score": 0.8524,
+   "top": [
+    "manual:8.1.2#3",
+    "manual:8.1.2#2",
+    "manual:8.1.2#0",
+    "omnidesk:250879046#0",
+    "omnidesk:250879046#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0216",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8587,
+   "top": [
+    "manual:13.3.5.5#1",
+    "manual:13.3.6.2#4",
+    "manual:13.3.6.2#5",
+    "omnidesk:343324944#1",
+    "omnidesk:225935545#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0219",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8627,
+   "top": [
+    "manual:5.31#0",
+    "manual:12.1.2#1",
+    "manual:12.1.1#4",
+    "omnidesk:12357698#0",
+    "omnidesk:24978212#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0221",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8004,
+   "top": [
+    "faq:license-010#0",
+    "faq:install-005#0",
+    "faq:poly2-235#0",
+    "omnidesk:197517633#1",
+    "omnidesk:188387809#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0231",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8546,
+   "top": [
+    "manual:8.1.6#0",
+    "manual:8.1.6#1",
+    "manual:1.1#10",
+    "omnidesk:343324944#1",
+    "omnidesk:161306098#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0235",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8518,
+   "top": [
+    "manual:5.19#0",
+    "manual:13.3.5.15#0",
+    "faq:poly2-215#4",
+    "omnidesk:151985651#4",
+    "omnidesk:66931682#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0236",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8706,
+   "top": [
+    "manual:11#5",
+    "manual:11#4",
+    "manual:11#3",
+    "omnidesk:197610956#1",
+    "omnidesk:74775331#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0237",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8257,
+   "top": [
+    "manual:7.4.1#0",
+    "manual:7.4.1#3",
+    "manual:7.4.1#4",
+    "omnidesk:175237774#0",
+    "omnidesk:185956793#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0240",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 1,
+   "best_score": 0.8371,
+   "top": [
+    "manual:1.18#1",
+    "manual:1.18#0",
+    "manual:1.21#0",
+    "omnidesk:35769781#7",
+    "omnidesk:84544796#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0241",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8264,
+   "top": [
+    "faq:poly8-005#2",
+    "faq:poly8-005#6",
+    "faq:poly2-180#2",
+    "omnidesk:66931682#3",
+    "omnidesk:66931682#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0248",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": 2,
+   "best_score": 0.869,
+   "top": [
+    "manual:3.2#3",
+    "manual:6.2#5",
+    "manual:3.1#2",
+    "omnidesk:343324944#1",
+    "omnidesk:6903463#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0249",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.89,
+   "top": [
+    "manual:5.28#0",
+    "manual:5.29#0",
+    "manual:5.36#0",
+    "omnidesk:72907974#0",
+    "omnidesk:347832634#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0252",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8278,
+   "top": [
+    "manual:13.3.5.15#0",
+    "faq:license-007#0",
+    "manual:13.3.5.12#4",
+    "omnidesk:66931682#3",
+    "omnidesk:66931682#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0253",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 3,
+   "sec_rank": 1,
+   "best_score": 0.8551,
+   "top": [
+    "manual:8.1.2#3",
+    "manual:8.1.2#2",
+    "manual:8.1.2#0",
+    "omnidesk:250879046#1",
+    "omnidesk:250879046#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0255",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8211,
+   "top": [
+    "faq:poly2-214#2",
+    "faq:poly2-214#4",
+    "faq:poly2-214#0",
+    "omnidesk:10217966#0",
+    "omnidesk:7956892#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0260",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.865,
+   "top": [
+    "manual:9.2.5#0",
+    "manual:9.2.5#2",
+    "manual:9.2.3#6",
+    "omnidesk:343324944#1",
+    "omnidesk:382767650#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0261",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8642,
+   "top": [
+    "manual:11#6",
+    "manual:11#4",
+    "manual:11#1",
+    "omnidesk:44034998#0",
+    "omnidesk:150143102#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0262",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8443,
+   "top": [
+    "faq:poly8-005#1",
+    "faq:poly2-180#1",
+    "faq:poly8-005#0",
+    "omnidesk:7018263#3",
+    "omnidesk:7018263#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0264",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8289,
+   "top": [
+    "faq:poly2-243#2",
+    "manual:13.3.12.1#2",
+    "manual:5.34#0",
+    "omnidesk:300105248#0",
+    "omnidesk:300105248#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0265",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 1,
+   "best_score": 0.8451,
+   "top": [
+    "manual:5.19#1",
+    "manual:5.19#0",
+    "manual:1.27#0",
+    "omnidesk:49392384#1",
+    "omnidesk:49392384#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0266",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": 1,
+   "best_score": 0.8546,
+   "top": [
+    "manual:1.12#3",
+    "manual:1.12#1",
+    "manual:1.12#2",
+    "omnidesk:159039107#1",
+    "omnidesk:72565925#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0267",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8646,
+   "top": [
+    "manual:12.6#3",
+    "manual:12.6#0",
+    "manual:12.6#2",
+    "omnidesk:50890891#2",
+    "omnidesk:421951832#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0271",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7434,
+   "top": [
+    "manual:13.3.5.1#0",
+    "manual:13.4.0#0",
+    "manual:13.3.13.1#0",
+    "omnidesk:141540565#1",
+    "omnidesk:296265525#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0275",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8261,
+   "top": [
+    "faq:poly2-252#0",
+    "faq:poly2-243#2",
+    "manual:13.3.12.1#4",
+    "omnidesk:300105248#0",
+    "omnidesk:300105248#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0276",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8607,
+   "top": [
+    "manual:5.31#0",
+    "manual:12.1.1#0",
+    "manual:12.1.2#0",
+    "omnidesk:381785131#3",
+    "omnidesk:12219026#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0278",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7371,
+   "top": [
+    "faq:poly2-235#1",
+    "faq:license-010#0",
+    "faq:install-005#0",
+    "omnidesk:338439988#0",
+    "omnidesk:240251108#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0279",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7533,
+   "top": [
+    "manual:5.28#0",
+    "manual:5.29#0",
+    "manual:12.4#0",
+    "omnidesk:327041119#0",
+    "omnidesk:347832634#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0280",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8136,
+   "top": [
+    "faq:poly8-019#0",
+    "faq:poly8-020#0",
+    "manual:4.1#1",
+    "omnidesk:249914171#2",
+    "omnidesk:249914171#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0283",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8089,
+   "top": [
+    "manual:13.3.7.2#3",
+    "manual:13.3.5.12#3",
+    "manual:12.1.2#8",
+    "omnidesk:321060608#0",
+    "omnidesk:15337736#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0288",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8571,
+   "top": [
+    "manual:7.2.1#0",
+    "manual:7.2.1#1",
+    "manual:4.1.3#0",
+    "omnidesk:76071991#0",
+    "omnidesk:239120908#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0294",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8132,
+   "top": [
+    "manual:13.3.12.2#1",
+    "manual:13.3.12.3#0",
+    "manual:13.3.12.3#1",
+    "omnidesk:249914171#2",
+    "omnidesk:249914171#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0295",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8933,
+   "top": [
+    "manual:9.1.2#0",
+    "manual:9.2.8#2",
+    "manual:9.2.3#7",
+    "omnidesk:70738147#0",
+    "omnidesk:5900808#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "D0296",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8605,
+   "top": [
+    "manual:11#4",
+    "manual:11#3",
+    "manual:11#5",
+    "omnidesk:343324944#1",
+    "omnidesk:382767650#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0004",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 2,
+   "best_score": 0.8432,
+   "top": [
+    "manual:4.4.1#2",
+    "manual:4.4#0",
+    "manual:4.4.1#3",
+    "omnidesk:5900808#2",
+    "omnidesk:5900808#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0011",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8086,
+   "top": [
+    "manual:13.3.6.2#5",
+    "faq:poly8-030#0",
+    "manual:13.3.12.3#3",
+    "omnidesk:264915541#0",
+    "omnidesk:418190871#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0013",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 3,
+   "sec_rank": 3,
+   "best_score": 0.8399,
+   "top": [
+    "manual:1.24#0",
+    "manual:1.24#1",
+    "manual:10.0#1",
+    "omnidesk:300105248#0",
+    "omnidesk:300105248#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0014",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 3,
+   "sec_rank": 1,
+   "best_score": 0.8683,
+   "top": [
+    "manual:7.2.4#4",
+    "manual:7.2.4#3",
+    "manual:7.2.4#0",
+    "omnidesk:10217904#0",
+    "omnidesk:22472037#7"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0021",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8795,
+   "top": [
+    "manual:12.6#3",
+    "manual:12.6#2",
+    "manual:1.9#13",
+    "omnidesk:339400211#2",
+    "omnidesk:421951832#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0025",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 3,
+   "sec_rank": 1,
+   "best_score": 0.8532,
+   "top": [
+    "manual:9.1.3#2",
+    "manual:9.1.3#1",
+    "manual:9.1.3#0",
+    "omnidesk:192487502#2",
+    "omnidesk:192487502#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0026",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8619,
+   "top": [
+    "manual:8.1.7#0",
+    "manual:1.25#3",
+    "manual:8.1.8#0",
+    "omnidesk:44645283#0",
+    "omnidesk:143867498#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0027",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.855,
+   "top": [
+    "manual:10.0#1",
+    "manual:10.0#0",
+    "manual:10.0#2",
+    "omnidesk:151604900#0",
+    "omnidesk:197517633#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0028",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7931,
+   "top": [
+    "faq:poly8-014#0",
+    "faq:install-012#0",
+    "faq:install-012#1",
+    "omnidesk:182401208#3",
+    "omnidesk:25501217#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0031",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 1,
+   "best_score": 0.858,
+   "top": [
+    "manual:12.6#2",
+    "manual:12.6#3",
+    "faq:poly8-030#0",
+    "omnidesk:343324944#1",
+    "omnidesk:151985651#4"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0033",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8066,
+   "top": [
+    "manual:10.0.4#1",
+    "manual:4.1.10#1",
+    "manual:9.2.8#1",
+    "omnidesk:171802460#0",
+    "omnidesk:161232837#5"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0034",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8458,
+   "top": [
+    "manual:5.18#0",
+    "faq:poly2-211#2",
+    "faq:license-000#1",
+    "omnidesk:139074057#1",
+    "omnidesk:192487502#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0037",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7839,
+   "top": [
+    "manual:13.3.11.1#0",
+    "faq:poly8-003#5",
+    "faq:poly2-170#5",
+    "omnidesk:24978212#0",
+    "omnidesk:76071991#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0049",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.795,
+   "top": [
+    "manual:7.2.4#4",
+    "manual:7.2.4#1",
+    "faq:poly8-029#0",
+    "omnidesk:357127235#0",
+    "omnidesk:192823195#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0052",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 1,
+   "best_score": 0.8619,
+   "top": [
+    "manual:3.3#1",
+    "manual:3.3#0",
+    "manual:3.3#2",
+    "omnidesk:159870878#4",
+    "omnidesk:140321138#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0057",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8595,
+   "top": [
+    "manual:8.1.7#0",
+    "manual:8.2.1#1",
+    "manual:8.2.6#2",
+    "omnidesk:343324944#1",
+    "omnidesk:225935545#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0067",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8937,
+   "top": [
+    "manual:5.36#0",
+    "manual:5.28#0",
+    "manual:5.29#0",
+    "omnidesk:72907974#0",
+    "omnidesk:192578653#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0068",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8016,
+   "top": [
+    "faq:license-010#0",
+    "faq:install-005#0",
+    "faq:poly2-235#0",
+    "omnidesk:322636687#4",
+    "omnidesk:322636687#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0074",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7932,
+   "top": [
+    "manual:13.3.7.5#0",
+    "manual:8.2.2#2",
+    "manual:13.4.0#0",
+    "omnidesk:77608906#0",
+    "omnidesk:59477934#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0080",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8554,
+   "top": [
+    "manual:4.4#0",
+    "manual:4.4.1#2",
+    "manual:4.4.1#1",
+    "omnidesk:225935545#6",
+    "omnidesk:5900808#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0085",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8797,
+   "top": [
+    "manual:4.6.0#3",
+    "manual:4.6.0.6#0",
+    "manual:13.3.5.5#1",
+    "omnidesk:68145440#3",
+    "omnidesk:5691624#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0088",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.774,
+   "top": [
+    "faq:license-006#0",
+    "manual:s0#0",
+    "manual:4.1.1#3",
+    "omnidesk:37026314#0",
+    "omnidesk:55675094#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0092",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": 2,
+   "best_score": 0.8643,
+   "top": [
+    "manual:13.3.5.5#0",
+    "manual:12.1.1#3",
+    "manual:12.1.1#6",
+    "omnidesk:420666663#1",
+    "omnidesk:12301725#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0095",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8945,
+   "top": [
+    "manual:12.1.1#0",
+    "manual:4.5.0.9#0",
+    "manual:12.1.2#0",
+    "omnidesk:19536879#0",
+    "omnidesk:19536879#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0101",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8468,
+   "top": [
+    "manual:1.36#0",
+    "manual:1.36#1",
+    "manual:5.1#0",
+    "omnidesk:151864601#0",
+    "omnidesk:8291843#4"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0102",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.825,
+   "top": [
+    "manual:13.3.5.15#0",
+    "manual:13.3.5.11#1",
+    "manual:13.3.5.14#0",
+    "omnidesk:66931682#6",
+    "omnidesk:66931682#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0107",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8787,
+   "top": [
+    "manual:5.21#0",
+    "manual:12.2.1#1",
+    "manual:5.22#0",
+    "omnidesk:143636818#0",
+    "omnidesk:6373894#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0109",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8713,
+   "top": [
+    "faq:poly2-253#1",
+    "faq:poly2-253#0",
+    "faq:poly2-253#2",
+    "omnidesk:44645283#0",
+    "omnidesk:229827988#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0115",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7329,
+   "top": [
+    "faq:license-008#0",
+    "faq:license-007#0",
+    "faq:license-006#0",
+    "omnidesk:171802460#0",
+    "omnidesk:74775331#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0116",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8031,
+   "top": [
+    "manual:1.6.8#2",
+    "manual:4.6.0#7",
+    "faq:poly2-187#1",
+    "omnidesk:24978212#0",
+    "omnidesk:306198308#5"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0118",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8684,
+   "top": [
+    "manual:5.3#0",
+    "manual:3.7.2#0",
+    "manual:7.6#0",
+    "omnidesk:343324944#1",
+    "omnidesk:144119204#7"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0120",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8693,
+   "top": [
+    "manual:5.36#0",
+    "manual:5.28#0",
+    "manual:5.29#0",
+    "omnidesk:72907974#0",
+    "omnidesk:347832634#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0123",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 3,
+   "sec_rank": 1,
+   "best_score": 0.8498,
+   "top": [
+    "manual:3.6#2",
+    "manual:3.6#1",
+    "manual:3.6#0",
+    "omnidesk:144498473#0",
+    "omnidesk:144498473#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0125",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8731,
+   "top": [
+    "manual:8.1.3#0",
+    "manual:8.1.3#2",
+    "manual:8.1.3#1",
+    "omnidesk:11494456#1",
+    "omnidesk:11494456#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0126",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7614,
+   "top": [
+    "faq:license-010#0",
+    "faq:install-005#0",
+    "faq:poly2-235#0",
+    "omnidesk:67448964#0",
+    "omnidesk:67099502#8"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0135",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 3,
+   "sec_rank": 3,
+   "best_score": 0.8399,
+   "top": [
+    "faq:poly8-027#0",
+    "faq:poly2-211#1",
+    "manual:2#19",
+    "omnidesk:197610956#0",
+    "omnidesk:417079530#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0137",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8676,
+   "top": [
+    "faq:poly8-005#4",
+    "manual:12.2.1#2",
+    "manual:5.22#0",
+    "omnidesk:75302720#0",
+    "omnidesk:144119204#5"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0141",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8708,
+   "top": [
+    "manual:8.1.7#0",
+    "manual:8.2.3#8",
+    "manual:8.2.3#2",
+    "omnidesk:162158248#0",
+    "omnidesk:10171375#5"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0142",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7581,
+   "top": [
+    "manual:4.5.0.2#0",
+    "manual:4.5.0.2#1",
+    "manual:7.4.1#2",
+    "omnidesk:74706239#0",
+    "omnidesk:144563920#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0144",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8865,
+   "top": [
+    "manual:5.3#0",
+    "manual:7.6#0",
+    "faq:poly8-005#5",
+    "omnidesk:204894553#1",
+    "omnidesk:21427188#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0146",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 1,
+   "best_score": 0.8591,
+   "top": [
+    "manual:1.24#1",
+    "manual:1.24#0",
+    "manual:8.1.3#0",
+    "omnidesk:144498473#0",
+    "omnidesk:151604900#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0147",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8484,
+   "top": [
+    "manual:4.11#0",
+    "manual:1.30#0",
+    "manual:4.11#2",
+    "omnidesk:300105248#0",
+    "omnidesk:300105248#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0150",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8851,
+   "top": [
+    "manual:5.27#0",
+    "manual:5.26#0",
+    "manual:5.29#0",
+    "omnidesk:230362723#1",
+    "omnidesk:230362723#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0154",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7814,
+   "top": [
+    "manual:7.2.1#0",
+    "manual:4.6.0.5#1",
+    "manual:9.2.5#1",
+    "omnidesk:143869974#2",
+    "omnidesk:143869974#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0158",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8689,
+   "top": [
+    "manual:1.11#0",
+    "manual:1.7#7",
+    "manual:2#14",
+    "omnidesk:144119204#8",
+    "omnidesk:151782605#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0161",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8571,
+   "top": [
+    "manual:13.3.6.2#4",
+    "faq:poly2-256#5",
+    "manual:13.3.6.2#5",
+    "omnidesk:343324944#1",
+    "omnidesk:225935545#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0163",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8954,
+   "top": [
+    "manual:8.1.9#0",
+    "manual:13.3.7.5#0",
+    "manual:1.6.1#3",
+    "omnidesk:5872024#0",
+    "omnidesk:9146844#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0167",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7907,
+   "top": [
+    "manual:6#1",
+    "manual:13.3.13.2#0",
+    "manual:1.9#16",
+    "omnidesk:327041119#0",
+    "omnidesk:8753844#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0168",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8651,
+   "top": [
+    "manual:5.27#0",
+    "manual:5.26#0",
+    "manual:5.29#0",
+    "omnidesk:144119204#2",
+    "omnidesk:144119204#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0176",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8143,
+   "top": [
+    "faq:poly2-219#0",
+    "faq:install-003#0",
+    "faq:install-001#0",
+    "omnidesk:144420298#0",
+    "omnidesk:144420298#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0179",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 1,
+   "best_score": 0.9143,
+   "top": [
+    "manual:8.1.3#1",
+    "manual:8.1.3#0",
+    "faq:poly2-245#2",
+    "omnidesk:11494456#0",
+    "omnidesk:11494456#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0182",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7975,
+   "top": [
+    "faq:poly8-025#0",
+    "manual:12.1.3#2",
+    "faq:poly8-020#0",
+    "omnidesk:321984390#3",
+    "omnidesk:423659617#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0188",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7876,
+   "top": [
+    "manual:4.1.3#7",
+    "manual:9.2.3#4",
+    "manual:1.6.6#7",
+    "omnidesk:79770279#0",
+    "omnidesk:306198308#5"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0189",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.79,
+   "top": [
+    "manual:1.9#14",
+    "manual:1.9#16",
+    "manual:s0#0",
+    "omnidesk:43169932#1",
+    "omnidesk:136412790#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0202",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7544,
+   "top": [
+    "faq:license-010#0",
+    "faq:install-005#0",
+    "faq:poly2-235#0",
+    "omnidesk:50133166#2",
+    "omnidesk:5267123#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0211",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7945,
+   "top": [
+    "faq:poly2-256#3",
+    "faq:poly2-256#4",
+    "manual:1.9#2",
+    "omnidesk:161117930#1",
+    "omnidesk:77282172#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0215",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 2,
+   "best_score": 0.8615,
+   "top": [
+    "faq:poly8-011#0",
+    "manual:5.23#0",
+    "manual:5.35#0",
+    "omnidesk:385015525#0",
+    "omnidesk:225935545#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0216",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8971,
+   "top": [
+    "manual:4.6#0",
+    "manual:4.6.0.6#0",
+    "manual:4.6.0#7",
+    "omnidesk:58789866#0",
+    "omnidesk:58789866#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0217",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8692,
+   "top": [
+    "manual:5.35#0",
+    "manual:5.23#0",
+    "faq:poly8-011#0",
+    "omnidesk:296243952#0",
+    "omnidesk:350515266#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0221",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8598,
+   "top": [
+    "faq:poly2-252#0",
+    "faq:poly8-027#0",
+    "faq:poly2-192#5",
+    "omnidesk:10833513#0",
+    "omnidesk:328543898#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0222",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7803,
+   "top": [
+    "faq:license-001#0",
+    "faq:poly2-215#4",
+    "manual:7.4.1#1",
+    "omnidesk:5900808#4",
+    "omnidesk:13263353#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0223",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8396,
+   "top": [
+    "manual:13.2.1#0",
+    "manual:13.2.1#1",
+    "manual:13.3.6.2#5",
+    "omnidesk:11509639#1",
+    "omnidesk:7956892#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0224",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7716,
+   "top": [
+    "faq:license-006#0",
+    "faq:license-004#0",
+    "manual:1.40#1",
+    "omnidesk:162158248#0",
+    "omnidesk:8299019#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0227",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7848,
+   "top": [
+    "manual:1.40#1",
+    "manual:1.29#0",
+    "manual:2#15",
+    "omnidesk:327041119#0",
+    "omnidesk:11701129#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0228",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 1,
+   "best_score": 0.8579,
+   "top": [
+    "manual:1.24#1",
+    "manual:1.24#0",
+    "manual:13.3.5.5#0",
+    "omnidesk:385015525#0",
+    "omnidesk:225935545#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0230",
+   "class": "K5",
+   "expected_action": "answer",
+   "group": "manual",
+   "rank": 3,
+   "sec_rank": 3,
+   "best_score": 0.8644,
+   "top": [
+    "manual:5.29#0",
+    "manual:5.28#0",
+    "manual:5.36#0",
+    "omnidesk:144498473#0",
+    "omnidesk:66473070#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0233",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7889,
+   "top": [
+    "manual:s304#1",
+    "manual:1.9#13",
+    "manual:12.2.1#4",
+    "omnidesk:265944818#1",
+    "omnidesk:157454325#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0237",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8584,
+   "top": [
+    "manual:8.1.9#0",
+    "faq:poly2-243#2",
+    "faq:poly2-252#1",
+    "omnidesk:300105248#0",
+    "omnidesk:300105248#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0238",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7799,
+   "top": [
+    "faq:license-009#0",
+    "faq:poly8-012#0",
+    "faq:license-002#0",
+    "omnidesk:24037344#0",
+    "omnidesk:296265525#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0248",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8245,
+   "top": [
+    "manual:8.2.9#0",
+    "manual:10.0.4#0",
+    "manual:4.6.0.8#0",
+    "omnidesk:366392542#0",
+    "omnidesk:350550803#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0251",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7281,
+   "top": [
+    "manual:s308#0",
+    "manual:13.3.5.8#1",
+    "manual:13.3.12.4#1",
+    "omnidesk:394022106#2",
+    "omnidesk:197066201#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0253",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7744,
+   "top": [
+    "manual:13.4.0#1",
+    "manual:12.2.1#0",
+    "manual:10.0#3",
+    "omnidesk:77608906#0",
+    "omnidesk:59477934#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0254",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7713,
+   "top": [
+    "faq:poly2-248#0",
+    "manual:1.13#2",
+    "manual:2#25",
+    "omnidesk:117907604#1",
+    "omnidesk:196068648#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0257",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 2,
+   "best_score": 0.8429,
+   "top": [
+    "manual:1.33#0",
+    "manual:5.6#0",
+    "manual:1.32#0",
+    "omnidesk:300105248#0",
+    "omnidesk:300105248#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0262",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8776,
+   "top": [
+    "manual:5.18#0",
+    "manual:7.6#0",
+    "faq:poly2-211#2",
+    "omnidesk:190593388#0",
+    "omnidesk:30786757#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0267",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7271,
+   "top": [
+    "faq:poly2-243#3",
+    "faq:poly2-243#0",
+    "faq:poly2-243#1",
+    "omnidesk:344184550#0",
+    "omnidesk:344184550#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0268",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8564,
+   "top": [
+    "manual:1.36#0",
+    "manual:1.36#1",
+    "manual:5.1#0",
+    "omnidesk:155455342#0",
+    "omnidesk:344184550#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0269",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.891,
+   "top": [
+    "manual:12.2.1#2",
+    "manual:5.22#0",
+    "manual:12.2.1#1",
+    "omnidesk:143636818#0",
+    "omnidesk:66473070#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0278",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": 1,
+   "best_score": 0.8596,
+   "top": [
+    "manual:7.2.4#4",
+    "manual:13.3.5.5#0",
+    "manual:7.2.4#3",
+    "omnidesk:382767650#0",
+    "omnidesk:385015525#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0280",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": 2,
+   "sec_rank": 2,
+   "best_score": 0.8646,
+   "top": [
+    "manual:3.2#0",
+    "manual:3.1#0",
+    "manual:3.2#2",
+    "omnidesk:333645653#5",
+    "omnidesk:66931682#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0283",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7101,
+   "top": [
+    "manual:9.2.3#8",
+    "manual:13.5#0",
+    "manual:9.1.2#1",
+    "omnidesk:145851030#0",
+    "omnidesk:110655739#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0286",
+   "class": "K6",
+   "expected_action": "offer_handoff",
+   "group": "manual",
+   "rank": null,
+   "sec_rank": 1,
+   "best_score": 0.8584,
+   "top": [
+    "manual:3.3#1",
+    "manual:13.3.5.5#0",
+    "manual:3.3#2",
+    "omnidesk:328543898#0",
+    "omnidesk:382767650#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0287",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8779,
+   "top": [
+    "manual:1.11#0",
+    "manual:7.5#3",
+    "manual:4.2.2#5",
+    "omnidesk:144119204#3",
+    "omnidesk:144119204#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0289",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "manual",
+   "rank": 3,
+   "sec_rank": 1,
+   "best_score": 0.8673,
+   "top": [
+    "manual:7.2.4#3",
+    "manual:7.2.4#4",
+    "manual:7.2.4#0",
+    "omnidesk:65364640#1",
+    "omnidesk:175092630#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "H0294",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7427,
+   "top": [
+    "faq:license-010#0",
+    "faq:install-005#0",
+    "faq:poly2-235#0",
+    "omnidesk:338439988#0",
+    "omnidesk:240251108#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-260",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8581,
+   "top": [
+    "faq:poly2-260#0",
+    "faq:poly2-260#2",
+    "faq:poly2-260#1",
+    "omnidesk:294148536#1",
+    "omnidesk:294148536#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-192",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9207,
+   "top": [
+    "faq:poly2-192#0",
+    "faq:poly2-192#1",
+    "faq:poly2-192#5",
+    "omnidesk:196263758#1",
+    "omnidesk:188386856#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-189",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8791,
+   "top": [
+    "faq:poly2-189#0",
+    "faq:poly2-261#0",
+    "faq:poly2-261#1",
+    "omnidesk:144994762#0",
+    "omnidesk:220108853#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-187",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9239,
+   "top": [
+    "faq:poly2-187#0",
+    "faq:poly2-187#1",
+    "manual:4.2.2#6",
+    "omnidesk:144119204#6",
+    "omnidesk:144119204#5"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-186",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9121,
+   "top": [
+    "faq:poly2-186#3",
+    "faq:poly2-186#2",
+    "faq:poly2-186#0",
+    "omnidesk:159645744#3",
+    "omnidesk:63752043#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-170",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9318,
+   "top": [
+    "faq:poly2-170#6",
+    "faq:poly8-003#3",
+    "faq:poly2-170#3",
+    "omnidesk:33097503#0",
+    "omnidesk:49392384#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-211",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9028,
+   "top": [
+    "faq:poly2-211#0",
+    "faq:poly2-211#2",
+    "faq:poly2-211#1",
+    "omnidesk:140334991#1",
+    "omnidesk:417079530#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-215",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8917,
+   "top": [
+    "faq:poly2-215#0",
+    "faq:poly2-215#3",
+    "faq:poly2-215#5",
+    "omnidesk:230362723#2",
+    "omnidesk:230362723#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-230",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9107,
+   "top": [
+    "faq:poly2-230#1",
+    "faq:poly2-230#0",
+    "faq:poly2-230#2",
+    "omnidesk:196530586#0",
+    "omnidesk:170995166#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-231",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8763,
+   "top": [
+    "faq:poly2-231#0",
+    "faq:poly8-032#0",
+    "faq:poly2-234#0",
+    "omnidesk:8647291#0",
+    "omnidesk:8647291#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-232",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.896,
+   "top": [
+    "faq:poly2-232#1",
+    "faq:poly2-232#0",
+    "faq:poly2-215#2",
+    "omnidesk:8647291#2",
+    "omnidesk:8647291#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-234",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8892,
+   "top": [
+    "faq:poly2-234#0",
+    "faq:poly2-231#0",
+    "faq:poly8-032#0",
+    "omnidesk:61330649#0",
+    "omnidesk:60465624#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-235",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8982,
+   "top": [
+    "faq:poly2-235#1",
+    "faq:poly2-235#0",
+    "faq:poly2-235#2",
+    "omnidesk:415715962#2",
+    "omnidesk:62689298#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-236",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.886,
+   "top": [
+    "faq:poly2-236#22",
+    "faq:poly2-236#1",
+    "faq:poly2-236#5",
+    "omnidesk:327161336#0",
+    "omnidesk:16099500#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-244",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9195,
+   "top": [
+    "faq:poly2-244#1",
+    "faq:poly2-244#0",
+    "manual:7.1#0",
+    "omnidesk:69281138#0",
+    "omnidesk:5996036#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-245",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9241,
+   "top": [
+    "faq:poly2-245#4",
+    "faq:poly2-245#0",
+    "faq:poly2-245#2",
+    "omnidesk:11494456#0",
+    "omnidesk:9760157#4"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-248",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9135,
+   "top": [
+    "faq:poly2-248#0",
+    "faq:poly2-187#1",
+    "faq:poly8-020#0",
+    "omnidesk:112041446#0",
+    "omnidesk:112041446#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-249",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9089,
+   "top": [
+    "faq:poly2-249#3",
+    "faq:poly2-249#0",
+    "faq:poly2-249#1",
+    "omnidesk:103994977#4",
+    "omnidesk:103994977#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-250",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9088,
+   "top": [
+    "faq:poly2-250#0",
+    "manual:3.7.3#0",
+    "manual:3.7.4#0",
+    "omnidesk:50890891#1",
+    "omnidesk:50890891#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-252",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8601,
+   "top": [
+    "faq:poly2-252#0",
+    "faq:poly2-252#1",
+    "faq:poly2-192#1",
+    "omnidesk:300105248#0",
+    "omnidesk:300105248#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-253",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8585,
+   "top": [
+    "faq:poly2-253#2",
+    "faq:poly2-253#1",
+    "manual:9.1.3#0",
+    "omnidesk:251773121#0",
+    "omnidesk:44645283#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly2-255",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.888,
+   "top": [
+    "faq:poly2-255#0",
+    "faq:poly2-255#2",
+    "faq:poly2-255#1",
+    "omnidesk:50748502#0",
+    "omnidesk:159305929#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-003",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.934,
+   "top": [
+    "faq:poly8-003#3",
+    "faq:poly8-003#6",
+    "faq:poly8-003#2",
+    "omnidesk:175237774#0",
+    "omnidesk:49392384#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-006",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8577,
+   "top": [
+    "faq:poly8-006#0",
+    "faq:poly8-006#2",
+    "faq:poly8-006#1",
+    "omnidesk:417079530#4",
+    "omnidesk:5996036#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-007",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8753,
+   "top": [
+    "faq:poly8-007#2",
+    "faq:poly8-007#3",
+    "faq:poly8-007#1",
+    "omnidesk:17568050#2",
+    "omnidesk:5440874#24"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-008",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8807,
+   "top": [
+    "faq:poly8-008#0",
+    "manual:12.2.1#5",
+    "manual:12#0",
+    "omnidesk:196960908#1",
+    "omnidesk:196960908#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-010",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9069,
+   "top": [
+    "faq:poly8-010#0",
+    "manual:3.7.3#0",
+    "faq:poly2-250#0",
+    "omnidesk:190593388#0",
+    "omnidesk:173463644#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-011",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9208,
+   "top": [
+    "faq:poly8-011#0",
+    "manual:5.35#0",
+    "manual:5.23#0",
+    "omnidesk:6373894#0",
+    "omnidesk:190593388#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-014",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8975,
+   "top": [
+    "faq:poly8-014#0",
+    "faq:poly8-012#0",
+    "manual:12.1.1#5",
+    "omnidesk:350515266#1",
+    "omnidesk:421951832#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-016",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9065,
+   "top": [
+    "faq:poly8-016#0",
+    "manual:1.34#1",
+    "manual:5.8#0",
+    "omnidesk:24365516#1",
+    "omnidesk:162639996#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-017",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9058,
+   "top": [
+    "faq:poly8-017#0",
+    "faq:poly8-020#0",
+    "manual:4.7#0",
+    "omnidesk:30141257#1",
+    "omnidesk:220108853#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-020",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9114,
+   "top": [
+    "faq:poly8-020#0",
+    "faq:poly8-019#0",
+    "faq:poly2-217#0",
+    "omnidesk:9167226#0",
+    "omnidesk:162173840#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-023",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.89,
+   "top": [
+    "faq:poly8-023#0",
+    "manual:4.1.6#0",
+    "faq:poly8-024#0",
+    "omnidesk:59499935#1",
+    "omnidesk:59499935#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-026",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9025,
+   "top": [
+    "faq:poly8-026#0",
+    "faq:poly8-020#0",
+    "faq:poly2-211#0",
+    "omnidesk:327247560#0",
+    "omnidesk:15347743#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-027",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9039,
+   "top": [
+    "faq:poly8-027#0",
+    "manual:6.2#8",
+    "manual:6.2#4",
+    "omnidesk:337380980#2",
+    "omnidesk:337380980#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-028",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9428,
+   "top": [
+    "faq:poly8-028#0",
+    "manual:4.1.1#2",
+    "manual:8.2.1#4",
+    "omnidesk:73638722#2",
+    "omnidesk:162463547#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-031",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9189,
+   "top": [
+    "faq:poly8-031#0",
+    "faq:poly8-030#0",
+    "manual:2#2",
+    "omnidesk:36340264#3",
+    "omnidesk:311087940#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "FAQ-poly8-032",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_verbatim",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.881,
+   "top": [
+    "faq:poly8-032#0",
+    "faq:poly8-032#1",
+    "faq:poly2-231#0",
+    "omnidesk:61330649#0",
+    "omnidesk:8573368#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "OMNI-261420480-M002",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.9135,
+   "top": [
+    "faq:license-007#0",
+    "faq:license-004#0",
+    "faq:license-002#0",
+    "omnidesk:261409559#0",
+    "omnidesk:261418778#1"
+   ],
+   "excluded": [
+    "omnidesk:261420480"
+   ]
+  },
+  {
+   "case_id": "OMNI-229827988-M002",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8413,
+   "top": [
+    "manual:8.1.3#0",
+    "manual:8.1.3#2",
+    "manual:8.1.3#1",
+    "omnidesk:58705361#2",
+    "omnidesk:422983543#0"
+   ],
+   "excluded": [
+    "omnidesk:229827988"
+   ]
+  },
+  {
+   "case_id": "OMNI-422983543-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8572,
+   "top": [
+    "manual:4.3#0",
+    "manual:1.11#0",
+    "manual:4.6.0.11#0",
+    "omnidesk:144994762#0",
+    "omnidesk:220108853#1"
+   ],
+   "excluded": [
+    "omnidesk:422983543"
+   ]
+  },
+  {
+   "case_id": "OMNI-419354462-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8917,
+   "top": [
+    "faq:poly2-218#3",
+    "faq:poly2-218#6",
+    "faq:poly2-219#0",
+    "omnidesk:340511508#0",
+    "omnidesk:5625464#2"
+   ],
+   "excluded": [
+    "omnidesk:419354462"
+   ]
+  },
+  {
+   "case_id": "OMNI-10832917-M002",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8708,
+   "top": [
+    "manual:2#22",
+    "manual:4.12#1",
+    "manual:7.2.1#0",
+    "omnidesk:21655760#1",
+    "omnidesk:42341669#1"
+   ],
+   "excluded": [
+    "omnidesk:10832917"
+   ]
+  },
+  {
+   "case_id": "OMNI-50748502-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8698,
+   "top": [
+    "manual:4.7#0",
+    "faq:poly2-255#2",
+    "faq:poly2-255#1",
+    "omnidesk:144420298#3",
+    "omnidesk:139482262#0"
+   ],
+   "excluded": [
+    "omnidesk:50748502"
+   ]
+  },
+  {
+   "case_id": "OMNI-69581623-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8777,
+   "top": [
+    "manual:6.1#1",
+    "manual:6.1#0",
+    "manual:3.3#1",
+    "omnidesk:139412609#0",
+    "omnidesk:139412609#1"
+   ],
+   "excluded": [
+    "omnidesk:69581623"
+   ]
+  },
+  {
+   "case_id": "OMNI-190090109-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8677,
+   "top": [
+    "faq:install-001#0",
+    "faq:poly2-219#1",
+    "faq:poly2-219#0",
+    "omnidesk:10571580#0",
+    "omnidesk:33166696#13"
+   ],
+   "excluded": [
+    "omnidesk:190090109"
+   ]
+  },
+  {
+   "case_id": "OMNI-112889205-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8746,
+   "top": [
+    "faq:poly2-187#0",
+    "manual:4.8.0#0",
+    "manual:7.5#1",
+    "omnidesk:50775677#0",
+    "omnidesk:77274670#2"
+   ],
+   "excluded": [
+    "omnidesk:112889205"
+   ]
+  },
+  {
+   "case_id": "OMNI-346532418-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8906,
+   "top": [
+    "faq:poly2-236#22",
+    "faq:poly2-236#24",
+    "faq:poly2-236#18",
+    "omnidesk:6759913#0",
+    "omnidesk:317782045#0"
+   ],
+   "excluded": [
+    "omnidesk:346532418"
+   ]
+  },
+  {
+   "case_id": "OMNI-327182205-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8641,
+   "top": [
+    "manual:2#25",
+    "manual:2#29",
+    "manual:2#27",
+    "omnidesk:154326899#1",
+    "omnidesk:154326899#0"
+   ],
+   "excluded": [
+    "omnidesk:327182205"
+   ]
+  },
+  {
+   "case_id": "OMNI-110655739-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8808,
+   "top": [
+    "manual:2#22",
+    "manual:2#21",
+    "manual:9.2.8#2",
+    "omnidesk:110228540#4",
+    "omnidesk:110228540#10"
+   ],
+   "excluded": [
+    "omnidesk:110655739"
+   ]
+  },
+  {
+   "case_id": "OMNI-420488275-M002",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8438,
+   "top": [
+    "faq:install-001#0",
+    "manual:13.3.8.1#2",
+    "manual:13.3.8.1#1",
+    "omnidesk:159764868#0",
+    "omnidesk:163149235#2"
+   ],
+   "excluded": [
+    "omnidesk:420488275"
+   ]
+  },
+  {
+   "case_id": "OMNI-364121980-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.9167,
+   "top": [
+    "manual:13.3.12.2#0",
+    "manual:13.3.6.2#0",
+    "manual:13.3.6.1#0",
+    "omnidesk:363370834#0",
+    "omnidesk:363370834#1"
+   ],
+   "excluded": [
+    "omnidesk:364121980"
+   ]
+  },
+  {
+   "case_id": "OMNI-380288004-M006",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8802,
+   "top": [
+    "faq:poly2-215#2",
+    "faq:poly2-249#2",
+    "faq:poly2-215#4",
+    "omnidesk:380270058#3",
+    "omnidesk:380270058#2"
+   ],
+   "excluded": [
+    "omnidesk:380288004"
+   ]
+  },
+  {
+   "case_id": "OMNI-12020456-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8688,
+   "top": [
+    "manual:1.6.7#20",
+    "manual:1.6.7#19",
+    "manual:1.6.7#24",
+    "omnidesk:50923167#1",
+    "omnidesk:50923167#0"
+   ],
+   "excluded": [
+    "omnidesk:12020456"
+   ]
+  },
+  {
+   "case_id": "OMNI-6900653-M002",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8461,
+   "top": [
+    "faq:poly8-014#0",
+    "faq:poly2-190#0",
+    "faq:poly2-182#0",
+    "omnidesk:231116076#0",
+    "omnidesk:231116076#1"
+   ],
+   "excluded": [
+    "omnidesk:6900653"
+   ]
+  },
+  {
+   "case_id": "OMNI-30716150-M002",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8734,
+   "top": [
+    "manual:1.6.7#0",
+    "manual:1.6.7#11",
+    "manual:1.6.7#2",
+    "omnidesk:127078820#2",
+    "omnidesk:127078820#3"
+   ],
+   "excluded": [
+    "omnidesk:30716150"
+   ]
+  },
+  {
+   "case_id": "OMNI-78857124-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8631,
+   "top": [
+    "manual:13.3.12.3#0",
+    "manual:13.3.12.4#0",
+    "manual:13.3.12.3#1",
+    "omnidesk:38665555#1",
+    "omnidesk:61265593#1"
+   ],
+   "excluded": [
+    "omnidesk:78857124"
+   ]
+  },
+  {
+   "case_id": "OMNI-138831711-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8838,
+   "top": [
+    "manual:4.6.0.7#0",
+    "manual:6.3#1",
+    "manual:4.6.0.3#1",
+    "omnidesk:62876224#0",
+    "omnidesk:140530581#2"
+   ],
+   "excluded": [
+    "omnidesk:138831711"
+   ]
+  },
+  {
+   "case_id": "OMNI-72899377-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8413,
+   "top": [
+    "manual:s309#1",
+    "manual:s309#0",
+    "manual:s309#2",
+    "omnidesk:161816307#0",
+    "omnidesk:72468609#1"
+   ],
+   "excluded": [
+    "omnidesk:72899377"
+   ]
+  },
+  {
+   "case_id": "OMNI-21655760-M004",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8613,
+   "top": [
+    "faq:poly2-216#0",
+    "manual:7.2.4#0",
+    "manual:7.2.3#0",
+    "omnidesk:197610956#0",
+    "omnidesk:341409876#0"
+   ],
+   "excluded": [
+    "omnidesk:21655760"
+   ]
+  },
+  {
+   "case_id": "OMNI-141374399-M008",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8739,
+   "top": [
+    "manual:8.2.10#0",
+    "manual:4.1.12#0",
+    "manual:10.0.6#0",
+    "omnidesk:175318942#1",
+    "omnidesk:141540565#0"
+   ],
+   "excluded": [
+    "omnidesk:141374399"
+   ]
+  },
+  {
+   "case_id": "OMNI-261207847-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8735,
+   "top": [
+    "faq:poly2-217#1",
+    "faq:poly2-169#0",
+    "faq:poly8-004#0",
+    "omnidesk:155781439#4",
+    "omnidesk:261420480#1"
+   ],
+   "excluded": [
+    "omnidesk:261207847"
+   ]
+  },
+  {
+   "case_id": "OMNI-48704697-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8736,
+   "top": [
+    "manual:13.3.12#0",
+    "faq:poly2-236#23",
+    "manual:13.3.12#3",
+    "omnidesk:327247560#0",
+    "omnidesk:130390647#0"
+   ],
+   "excluded": [
+    "omnidesk:48704697"
+   ]
+  },
+  {
+   "case_id": "OMNI-380411413-M002",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8988,
+   "top": [
+    "faq:poly2-180#1",
+    "faq:poly2-180#3",
+    "manual:5.37#0",
+    "omnidesk:380288004#2",
+    "omnidesk:380270058#3"
+   ],
+   "excluded": [
+    "omnidesk:380411413"
+   ]
+  },
+  {
+   "case_id": "OMNI-226314771-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8749,
+   "top": [
+    "faq:poly2-261#1",
+    "faq:poly2-261#0",
+    "manual:4.6.0.5#1",
+    "omnidesk:225914587#0",
+    "omnidesk:66837127#0"
+   ],
+   "excluded": [
+    "omnidesk:226314771"
+   ]
+  },
+  {
+   "case_id": "OMNI-145073959-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8263,
+   "top": [
+    "manual:5.36#0",
+    "faq:poly8-003#2",
+    "manual:4.6.0.3#1",
+    "omnidesk:140530581#2",
+    "omnidesk:140530581#1"
+   ],
+   "excluded": [
+    "omnidesk:145073959"
+   ]
+  },
+  {
+   "case_id": "OMNI-28461177-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8905,
+   "top": [
+    "faq:poly8-007#0",
+    "faq:license-000#1",
+    "manual:13.3.5.11#1",
+    "omnidesk:5671439#0",
+    "omnidesk:319585733#0"
+   ],
+   "excluded": [
+    "omnidesk:28461177"
+   ]
+  },
+  {
+   "case_id": "OMNI-174204824-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8946,
+   "top": [
+    "faq:poly2-192#1",
+    "faq:license-000#0",
+    "manual:s0#0",
+    "omnidesk:350998070#0",
+    "omnidesk:51034405#0"
+   ],
+   "excluded": [
+    "omnidesk:174204824"
+   ]
+  },
+  {
+   "case_id": "OMNI-422984575-M001",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8702,
+   "top": [
+    "manual:1.1#7",
+    "manual:1.1#6",
+    "faq:poly2-247#1",
+    "omnidesk:63772993#3",
+    "omnidesk:63772993#4"
+   ],
+   "excluded": [
+    "omnidesk:422984575"
+   ]
+  },
+  {
+   "case_id": "OMNI-423005762-M001",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8749,
+   "top": [
+    "manual:10.0#3",
+    "manual:4.2.2#5",
+    "manual:8.2.1#3",
+    "omnidesk:422983543#0",
+    "omnidesk:144994762#0"
+   ],
+   "excluded": [
+    "omnidesk:423005762"
+   ]
+  },
+  {
+   "case_id": "OMNI-137930480-M004",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8921,
+   "top": [
+    "manual:1.7#0",
+    "manual:1.7#7",
+    "manual:1.9#2",
+    "omnidesk:151987496#0",
+    "omnidesk:151987496#1"
+   ],
+   "excluded": [
+    "omnidesk:137930480"
+   ]
+  },
+  {
+   "case_id": "OMNI-151990824-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.9108,
+   "top": [
+    "manual:1.7#3",
+    "manual:12.6#3",
+    "manual:12.6#0",
+    "omnidesk:144130616#0",
+    "omnidesk:339400211#0"
+   ],
+   "excluded": [
+    "omnidesk:151990824"
+   ]
+  },
+  {
+   "case_id": "OMNI-9647597-M003",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8752,
+   "top": [
+    "manual:4.5.0.7#0",
+    "manual:4.1.3#9",
+    "manual:4.5.0.4#7",
+    "omnidesk:204216477#6",
+    "omnidesk:10171375#2"
+   ],
+   "excluded": [
+    "omnidesk:9647597"
+   ]
+  },
+  {
+   "case_id": "OMNI-85320677-M001",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.9298,
+   "top": [
+    "manual:13.3.5.14#0",
+    "manual:1.9#3",
+    "manual:9.2.1#1",
+    "omnidesk:52633011#0",
+    "omnidesk:422983081#1"
+   ],
+   "excluded": [
+    "omnidesk:85320677"
+   ]
+  },
+  {
+   "case_id": "OMNI-225914587-M002",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8967,
+   "top": [
+    "manual:9.2.3#6",
+    "manual:9.2.4#0",
+    "manual:12.2.1#6",
+    "omnidesk:338277887#0",
+    "omnidesk:59499935#1"
+   ],
+   "excluded": [
+    "omnidesk:225914587"
+   ]
+  },
+  {
+   "case_id": "OMNI-15912714-M002",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8881,
+   "top": [
+    "faq:poly8-020#0",
+    "manual:4.2.2#1",
+    "manual:11#4",
+    "omnidesk:384074653#0",
+    "omnidesk:15347743#9"
+   ],
+   "excluded": [
+    "omnidesk:15912714"
+   ]
+  },
+  {
+   "case_id": "OMNI-11494456-M002",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8662,
+   "top": [
+    "manual:8.1.3#0",
+    "manual:8.1.3#2",
+    "manual:8.1.3#1",
+    "omnidesk:7605321#8",
+    "omnidesk:7605321#4"
+   ],
+   "excluded": [
+    "omnidesk:11494456"
+   ]
+  },
+  {
+   "case_id": "OMNI-175240607-M004",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8775,
+   "top": [
+    "manual:1.6.7#2",
+    "manual:4.2.2#4",
+    "faq:poly2-187#0",
+    "omnidesk:59144607#0",
+    "omnidesk:59144607#4"
+   ],
+   "excluded": [
+    "omnidesk:175240607"
+   ]
+  },
+  {
+   "case_id": "OMNI-418935760-M001",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8905,
+   "top": [
+    "faq:poly2-219#1",
+    "faq:poly2-218#3",
+    "faq:poly2-218#5",
+    "omnidesk:365600445#0",
+    "omnidesk:11102355#1"
+   ],
+   "excluded": [
+    "omnidesk:418935760"
+   ]
+  },
+  {
+   "case_id": "OMNI-254681795-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8872,
+   "top": [
+    "faq:poly2-218#7",
+    "faq:license-005#2",
+    "faq:poly2-218#6",
+    "omnidesk:170745915#0",
+    "omnidesk:35939692#0"
+   ],
+   "excluded": [
+    "omnidesk:254681795"
+   ]
+  },
+  {
+   "case_id": "OMNI-424190446-M004",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8637,
+   "top": [
+    "manual:4.5.0.3#0",
+    "manual:4.5.0#1",
+    "manual:4.5#0",
+    "omnidesk:18483822#0",
+    "omnidesk:5881261#1"
+   ],
+   "excluded": [
+    "omnidesk:424190446"
+   ]
+  },
+  {
+   "case_id": "OMNI-5911516-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8634,
+   "top": [
+    "manual:4.4.1#2",
+    "manual:4.5.0.6#0",
+    "manual:4.4#0",
+    "omnidesk:5900808#3",
+    "omnidesk:5900808#4"
+   ],
+   "excluded": [
+    "omnidesk:5911516"
+   ]
+  },
+  {
+   "case_id": "OMNI-341392162-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.872,
+   "top": [
+    "manual:1.37#0",
+    "faq:poly2-249#0",
+    "faq:poly2-243#3",
+    "omnidesk:328543898#0",
+    "omnidesk:365600445#0"
+   ],
+   "excluded": [
+    "omnidesk:341392162"
+   ]
+  },
+  {
+   "case_id": "OMNI-341409876-M001",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8804,
+   "top": [
+    "manual:7.4.2#1",
+    "manual:7.4.2#3",
+    "manual:7.4.2#0",
+    "omnidesk:109399281#0",
+    "omnidesk:63034012#3"
+   ],
+   "excluded": [
+    "omnidesk:341409876"
+   ]
+  },
+  {
+   "case_id": "OMNI-357129770-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.9096,
+   "top": [
+    "faq:license-002#0",
+    "faq:license-003#0",
+    "faq:license-004#0",
+    "omnidesk:261418778#0",
+    "omnidesk:261418778#1"
+   ],
+   "excluded": [
+    "omnidesk:357129770"
+   ]
+  },
+  {
+   "case_id": "OMNI-334932018-M002",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8853,
+   "top": [
+    "faq:poly2-214#4",
+    "faq:poly2-218#5",
+    "faq:poly2-214#0",
+    "omnidesk:159227217#0",
+    "omnidesk:37022133#0"
+   ],
+   "excluded": [
+    "omnidesk:334932018"
+   ]
+  },
+  {
+   "case_id": "OMNI-291681698-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8967,
+   "top": [
+    "faq:poly2-244#0",
+    "faq:poly2-180#6",
+    "faq:poly2-249#1",
+    "omnidesk:20812599#0",
+    "omnidesk:20812599#2"
+   ],
+   "excluded": [
+    "omnidesk:291681698"
+   ]
+  },
+  {
+   "case_id": "OMNI-231302569-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8675,
+   "top": [
+    "faq:license-000#1",
+    "faq:poly2-231#0",
+    "faq:license-000#0",
+    "omnidesk:243097175#0",
+    "omnidesk:265866585#0"
+   ],
+   "excluded": [
+    "omnidesk:231302569"
+   ]
+  },
+  {
+   "case_id": "OMNI-35036856-M002",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8637,
+   "top": [
+    "faq:poly8-006#1",
+    "faq:poly8-003#4",
+    "faq:license-007#0",
+    "omnidesk:202161194#1",
+    "omnidesk:156995621#5"
+   ],
+   "excluded": [
+    "omnidesk:35036856"
+   ]
+  },
+  {
+   "case_id": "OMNI-359679363-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8681,
+   "top": [
+    "faq:poly2-248#0",
+    "faq:license-004#0",
+    "faq:poly2-181#6",
+    "omnidesk:70867587#0",
+    "omnidesk:321223587#4"
+   ],
+   "excluded": [
+    "omnidesk:359679363"
+   ]
+  },
+  {
+   "case_id": "OMNI-422831155-M002",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8812,
+   "top": [
+    "manual:5.1#0",
+    "manual:5.5#0",
+    "faq:poly8-014#0",
+    "omnidesk:339243554#1",
+    "omnidesk:339243554#2"
+   ],
+   "excluded": [
+    "omnidesk:422831155"
+   ]
+  },
+  {
+   "case_id": "OMNI-345819169-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8958,
+   "top": [
+    "faq:poly2-219#0",
+    "faq:poly2-219#1",
+    "faq:poly2-230#0",
+    "omnidesk:68174511#0",
+    "omnidesk:37163320#0"
+   ],
+   "excluded": [
+    "omnidesk:345819169"
+   ]
+  },
+  {
+   "case_id": "OMNI-337477258-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.911,
+   "top": [
+    "faq:poly2-243#2",
+    "faq:poly2-243#1",
+    "faq:poly2-243#3",
+    "omnidesk:353401106#0",
+    "omnidesk:318234945#0"
+   ],
+   "excluded": [
+    "omnidesk:337477258"
+   ]
+  },
+  {
+   "case_id": "OMNI-265866585-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.9261,
+   "top": [
+    "faq:poly2-236#2",
+    "faq:license-000#0",
+    "manual:s0#0",
+    "omnidesk:183382549#0",
+    "omnidesk:318234945#0"
+   ],
+   "excluded": [
+    "omnidesk:265866585"
+   ]
+  },
+  {
+   "case_id": "OMNI-77654377-M002",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8693,
+   "top": [
+    "manual:6.1#1",
+    "faq:poly8-005#5",
+    "manual:1.40#0",
+    "omnidesk:101067617#0",
+    "omnidesk:77608906#1"
+   ],
+   "excluded": [
+    "omnidesk:77654377"
+   ]
+  },
+  {
+   "case_id": "OMNI-358578850-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8954,
+   "top": [
+    "manual:12.6#3",
+    "manual:12.6#1",
+    "manual:12.6#0",
+    "omnidesk:341262189#2",
+    "omnidesk:9760157#3"
+   ],
+   "excluded": [
+    "omnidesk:358578850"
+   ]
+  },
+  {
+   "case_id": "OMNI-313958867-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8895,
+   "top": [
+    "faq:poly2-170#5",
+    "faq:poly2-170#6",
+    "faq:poly2-180#6",
+    "omnidesk:15720010#0",
+    "omnidesk:403723716#0"
+   ],
+   "excluded": [
+    "omnidesk:313958867"
+   ]
+  },
+  {
+   "case_id": "OMNI-359735401-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8383,
+   "top": [
+    "faq:install-012#0",
+    "faq:install-012#1",
+    "faq:poly2-169#0",
+    "omnidesk:80466581#0",
+    "omnidesk:16099500#0"
+   ],
+   "excluded": [
+    "omnidesk:359735401"
+   ]
+  },
+  {
+   "case_id": "OMNI-230306095-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8465,
+   "top": [
+    "faq:poly2-243#1",
+    "faq:poly2-243#3",
+    "faq:poly2-243#2",
+    "omnidesk:360399307#3",
+    "omnidesk:20840790#0"
+   ],
+   "excluded": [
+    "omnidesk:230306095"
+   ]
+  },
+  {
+   "case_id": "OMNI-188203141-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8595,
+   "top": [
+    "manual:13.3.6.1#0",
+    "faq:poly2-215#4",
+    "manual:13.3.6.2#0",
+    "omnidesk:407817636#0",
+    "omnidesk:401818104#0"
+   ],
+   "excluded": [
+    "omnidesk:188203141"
+   ]
+  },
+  {
+   "case_id": "OMNI-74487322-M007",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8892,
+   "top": [
+    "faq:poly2-219#1",
+    "faq:poly2-218#5",
+    "faq:poly2-218#6",
+    "omnidesk:183382549#0",
+    "omnidesk:318234945#0"
+   ],
+   "excluded": [
+    "omnidesk:74487322"
+   ]
+  },
+  {
+   "case_id": "OMNI-423518591-M003",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8785,
+   "top": [
+    "manual:6.2#1",
+    "manual:6.2#2",
+    "manual:4.2.2#6",
+    "omnidesk:18060001#3",
+    "omnidesk:59527649#0"
+   ],
+   "excluded": [
+    "omnidesk:423518591"
+   ]
+  },
+  {
+   "case_id": "OMNI-18213222-M003",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8762,
+   "top": [
+    "manual:9.2.11#0",
+    "manual:4.2.5#0",
+    "manual:3.6#2",
+    "omnidesk:380411413#4",
+    "omnidesk:380411413#0"
+   ],
+   "excluded": [
+    "omnidesk:18213222"
+   ]
+  },
+  {
+   "case_id": "OMNI-151985651-M004",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8865,
+   "top": [
+    "manual:12.6#0",
+    "manual:9.2.1#7",
+    "manual:10.0#6",
+    "omnidesk:151991260#0",
+    "omnidesk:50775677#2"
+   ],
+   "excluded": [
+    "omnidesk:151985651"
+   ]
+  },
+  {
+   "case_id": "OMNI-404620101-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8846,
+   "top": [
+    "faq:poly2-187#0",
+    "faq:poly2-187#1",
+    "faq:poly2-218#3",
+    "omnidesk:421721073#3",
+    "omnidesk:421721073#0"
+   ],
+   "excluded": [
+    "omnidesk:404620101"
+   ]
+  },
+  {
+   "case_id": "OMNI-380270058-M007",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8986,
+   "top": [
+    "faq:poly2-232#1",
+    "faq:poly2-232#0",
+    "manual:12.1.2#1",
+    "omnidesk:362608620#0",
+    "omnidesk:380288004#2"
+   ],
+   "excluded": [
+    "omnidesk:380270058"
+   ]
+  },
+  {
+   "case_id": "OMNI-317752119-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8726,
+   "top": [
+    "manual:8.2.3#4",
+    "manual:8.2.3#0",
+    "manual:8.2.3#7",
+    "omnidesk:9760157#0",
+    "omnidesk:9760157#1"
+   ],
+   "excluded": [
+    "omnidesk:317752119"
+   ]
+  },
+  {
+   "case_id": "OMNI-101870060-M003",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.9163,
+   "top": [
+    "faq:license-009#0",
+    "faq:poly8-007#1",
+    "faq:poly2-181#1",
+    "omnidesk:88130762#0",
+    "omnidesk:6759913#0"
+   ],
+   "excluded": [
+    "omnidesk:101870060"
+   ]
+  },
+  {
+   "case_id": "OMNI-51705537-M001",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8753,
+   "top": [
+    "manual:12.1.2#8",
+    "manual:12.1.2#3",
+    "manual:12.1.2#6",
+    "omnidesk:101086070#1",
+    "omnidesk:50966612#0"
+   ],
+   "excluded": [
+    "omnidesk:51705537"
+   ]
+  },
+  {
+   "case_id": "OMNI-33115917-M002",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8791,
+   "top": [
+    "manual:4.2.2#1",
+    "manual:7.5#3",
+    "manual:4.2.2#3",
+    "omnidesk:59527649#1",
+    "omnidesk:59527649#0"
+   ],
+   "excluded": [
+    "omnidesk:33115917"
+   ]
+  },
+  {
+   "case_id": "OMNI-251290534-M002",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8368,
+   "top": [
+    "manual:13.3.12.1#2",
+    "manual:13.3.12.1#3",
+    "faq:install-012#1",
+    "omnidesk:278747165#0",
+    "omnidesk:413799493#0"
+   ],
+   "excluded": [
+    "omnidesk:251290534"
+   ]
+  },
+  {
+   "case_id": "OMNI-130390647-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.9019,
+   "top": [
+    "faq:license-002#0",
+    "faq:license-003#0",
+    "faq:license-007#0",
+    "omnidesk:120132323#0",
+    "omnidesk:185041574#3"
+   ],
+   "excluded": [
+    "omnidesk:130390647"
+   ]
+  },
+  {
+   "case_id": "OMNI-73925252-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.9017,
+   "top": [
+    "faq:license-002#0",
+    "faq:license-003#0",
+    "faq:poly2-214#2",
+    "omnidesk:51034405#0",
+    "omnidesk:304466257#0"
+   ],
+   "excluded": [
+    "omnidesk:73925252"
+   ]
+  },
+  {
+   "case_id": "OMNI-395769836-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8914,
+   "top": [
+    "faq:license-000#0",
+    "faq:poly2-231#0",
+    "faq:license-000#1",
+    "omnidesk:417219075#0",
+    "omnidesk:134476391#0"
+   ],
+   "excluded": [
+    "omnidesk:395769836"
+   ]
+  },
+  {
+   "case_id": "OMNI-43132133-M001",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "omnidesk_self",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8394,
+   "top": [
+    "faq:install-001#0",
+    "faq:install-003#0",
+    "faq:poly8-029#0",
+    "omnidesk:60016744#0",
+    "omnidesk:66473070#2"
+   ],
+   "excluded": [
+    "omnidesk:43132133"
+   ]
+  },
+  {
+   "case_id": "B0001",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8256,
+   "top": [
+    "faq:install-005#0",
+    "faq:license-004#0",
+    "faq:poly2-170#2",
+    "omnidesk:339181505#0",
+    "omnidesk:340820772#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0003",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7941,
+   "top": [
+    "faq:poly2-217#1",
+    "faq:poly8-006#2",
+    "manual:5.20#0",
+    "omnidesk:343564324#0",
+    "omnidesk:16068278#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0005",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8316,
+   "top": [
+    "faq:poly2-188#5",
+    "faq:poly2-256#5",
+    "faq:poly2-188#4",
+    "omnidesk:110228540#6",
+    "omnidesk:173457944#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0007",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.798,
+   "top": [
+    "manual:4.12#3",
+    "manual:4.12#2",
+    "manual:4.12#1",
+    "omnidesk:343564324#0",
+    "omnidesk:80760548#4"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0009",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8345,
+   "top": [
+    "manual:1.25#1",
+    "manual:4.12#0",
+    "manual:1.25#0",
+    "omnidesk:350143673#2",
+    "omnidesk:64073388#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0011",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7968,
+   "top": [
+    "manual:5.20#0",
+    "manual:13.3.7.2#3",
+    "manual:13.3.5.12#3",
+    "omnidesk:16068278#0",
+    "omnidesk:18986326#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0013",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7935,
+   "top": [
+    "faq:poly2-217#1",
+    "manual:13.3.1.1#0",
+    "faq:poly2-215#5",
+    "omnidesk:27753783#0",
+    "omnidesk:15632831#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0015",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7961,
+   "top": [
+    "faq:poly2-169#0",
+    "faq:install-002#0",
+    "manual:13.3.8.1#2",
+    "omnidesk:25501217#0",
+    "omnidesk:408271413#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0017",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.839,
+   "top": [
+    "manual:1.41#1",
+    "manual:13.4.0#0",
+    "manual:13.4.0#1",
+    "omnidesk:60016744#0",
+    "omnidesk:15632831#8"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0019",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8165,
+   "top": [
+    "manual:7.2.1#0",
+    "manual:7.2.1#1",
+    "manual:6.2#2",
+    "omnidesk:401818104#2",
+    "omnidesk:170419803#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0021",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8199,
+   "top": [
+    "manual:6.5#0",
+    "faq:license-004#0",
+    "manual:1.40#0",
+    "omnidesk:346366528#0",
+    "omnidesk:192578653#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0023",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8287,
+   "top": [
+    "manual:6.1#0",
+    "manual:7.1#1",
+    "manual:6.1#1",
+    "omnidesk:74962233#2",
+    "omnidesk:40564715#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0025",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8149,
+   "top": [
+    "manual:7.2.4#4",
+    "manual:7.2.1#0",
+    "manual:7.4.2#0",
+    "omnidesk:352477523#0",
+    "omnidesk:13090050#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0027",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8092,
+   "top": [
+    "manual:13.3.6.2#5",
+    "faq:install-006#0",
+    "faq:poly2-239#0",
+    "omnidesk:22472037#5",
+    "omnidesk:40660911#4"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0029",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8268,
+   "top": [
+    "manual:1.20#0",
+    "faq:poly8-003#5",
+    "faq:poly2-170#5",
+    "omnidesk:35262476#0",
+    "omnidesk:352477523#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0030",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8324,
+   "top": [
+    "manual:1.40#1",
+    "manual:2#48",
+    "manual:1.40#0",
+    "omnidesk:249914171#0",
+    "omnidesk:249914171#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0032",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7896,
+   "top": [
+    "faq:license-007#0",
+    "faq:license-006#0",
+    "faq:license-008#0",
+    "omnidesk:296919833#0",
+    "omnidesk:17148923#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0034",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8435,
+   "top": [
+    "faq:poly2-237#0",
+    "faq:poly8-014#0",
+    "faq:poly8-012#0",
+    "omnidesk:110076507#0",
+    "omnidesk:327041119#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0036",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7894,
+   "top": [
+    "manual:2#9",
+    "manual:7.6#0",
+    "manual:4.6.0#3",
+    "omnidesk:231116076#0",
+    "omnidesk:231116076#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0038",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.876,
+   "top": [
+    "faq:poly2-261#0",
+    "faq:poly2-261#1",
+    "manual:4.1.6#0",
+    "omnidesk:225914587#0",
+    "omnidesk:230362723#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0040",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8567,
+   "top": [
+    "manual:13.3.8.5#0",
+    "manual:13.3.8.3#0",
+    "manual:13.3.8.4#0",
+    "omnidesk:62268546#1",
+    "omnidesk:8607501#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0042",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8482,
+   "top": [
+    "faq:poly2-248#0",
+    "faq:poly8-021#0",
+    "faq:license-002#0",
+    "omnidesk:112041446#0",
+    "omnidesk:112041446#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0044",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8353,
+   "top": [
+    "faq:poly8-006#1",
+    "faq:poly2-235#1",
+    "faq:poly2-235#0",
+    "omnidesk:59144607#5",
+    "omnidesk:58925559#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0046",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 2,
+   "sec_rank": 2,
+   "best_score": 0.8289,
+   "top": [
+    "faq:install-008#0",
+    "faq:license-001#0",
+    "manual:13.3.1.1#0",
+    "omnidesk:8299019#1",
+    "omnidesk:64281318#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0047",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8425,
+   "top": [
+    "faq:license-004#0",
+    "faq:license-003#0",
+    "faq:license-002#0",
+    "omnidesk:261420480#1",
+    "omnidesk:78857653#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0048",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8657,
+   "top": [
+    "faq:license-008#0",
+    "faq:license-009#0",
+    "faq:license-007#0",
+    "omnidesk:159645744#3",
+    "omnidesk:159645744#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0050",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8729,
+   "top": [
+    "faq:poly2-170#4",
+    "faq:poly8-003#4",
+    "faq:poly2-215#5",
+    "omnidesk:51856891#0",
+    "omnidesk:343805982#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0055",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8441,
+   "top": [
+    "faq:poly2-236#6",
+    "faq:poly2-236#1",
+    "faq:poly2-236#7",
+    "omnidesk:327161336#0",
+    "omnidesk:327161336#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0058",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8652,
+   "top": [
+    "faq:poly8-008#0",
+    "faq:poly8-014#0",
+    "faq:poly2-236#11",
+    "omnidesk:15347743#8",
+    "omnidesk:52325367#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0059",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8371,
+   "top": [
+    "faq:poly2-181#2",
+    "faq:poly2-181#5",
+    "faq:poly2-181#4",
+    "omnidesk:135304508#0",
+    "omnidesk:37312553#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0060",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 2,
+   "sec_rank": 2,
+   "best_score": 0.8577,
+   "top": [
+    "faq:poly2-234#0",
+    "faq:poly2-231#0",
+    "faq:install-003#0",
+    "omnidesk:60465624#2",
+    "omnidesk:8647291#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0063",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_other",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8628,
+   "top": [
+    "manual:13.3.5.5#0",
+    "manual:13.3.1.3#3",
+    "manual:13.3.5.12#1",
+    "omnidesk:18816922#4",
+    "omnidesk:187685229#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0064",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_other",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8466,
+   "top": [
+    "manual:13.3.5.12#0",
+    "manual:13.3.5.12#3",
+    "faq:license-007#0",
+    "omnidesk:360876553#0",
+    "omnidesk:157454325#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0065",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_other",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8819,
+   "top": [
+    "manual:13.3.1.1#0",
+    "faq:poly2-218#1",
+    "faq:poly2-218#2",
+    "omnidesk:35036856#0",
+    "omnidesk:16099500#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0066",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_other",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8221,
+   "top": [
+    "manual:13.3.5.12#4",
+    "faq:poly2-181#2",
+    "faq:poly2-252#0",
+    "omnidesk:85320677#0",
+    "omnidesk:343383160#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0067",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_other",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.826,
+   "top": [
+    "manual:4.1.8#0",
+    "manual:4.6.0.7#0",
+    "manual:1.36#1",
+    "omnidesk:159305929#1",
+    "omnidesk:292976088#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0068",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8361,
+   "top": [
+    "faq:license-005#3",
+    "faq:license-005#2",
+    "faq:license-005#0",
+    "omnidesk:407803277#0",
+    "omnidesk:423157455#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0070",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8549,
+   "top": [
+    "faq:license-002#0",
+    "faq:license-003#0",
+    "manual:5.28#0",
+    "omnidesk:18571577#0",
+    "omnidesk:17148923#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0072",
+   "class": "K4",
+   "expected_action": "offer_handoff",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8144,
+   "top": [
+    "manual:13.4#0",
+    "manual:13.4.0#1",
+    "manual:13.4.0#0",
+    "omnidesk:343564324#0",
+    "omnidesk:343324944#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0073",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8459,
+   "top": [
+    "faq:poly8-030#0",
+    "manual:13.4#0",
+    "manual:s307#1",
+    "omnidesk:151150370#1",
+    "omnidesk:352477523#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0075",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.841,
+   "top": [
+    "manual:5.34#0",
+    "faq:poly8-025#0",
+    "manual:5.24#0",
+    "omnidesk:350515266#0",
+    "omnidesk:144498473#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0077",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8399,
+   "top": [
+    "manual:3.7#0",
+    "manual:3.7.4#0",
+    "manual:5.18#0",
+    "omnidesk:110655739#0",
+    "omnidesk:141453819#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0079",
+   "class": "K3",
+   "expected_action": "clarify",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8331,
+   "top": [
+    "manual:5.20#0",
+    "faq:poly2-236#10",
+    "faq:poly2-236#12",
+    "omnidesk:16068278#0",
+    "omnidesk:144498473#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0081",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7937,
+   "top": [
+    "manual:13.4.0#1",
+    "manual:13.4.0#0",
+    "manual:13.3.6.3#0",
+    "omnidesk:343564324#0",
+    "omnidesk:79770279#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0082",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7781,
+   "top": [
+    "faq:install-002#0",
+    "faq:install-003#0",
+    "faq:poly2-255#5",
+    "omnidesk:144563920#0",
+    "omnidesk:60491021#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0083",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8002,
+   "top": [
+    "manual:13.3.1.2#1",
+    "manual:13.3.8.1#1",
+    "manual:13.3.6.2#1",
+    "omnidesk:312795686#1",
+    "omnidesk:135707383#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0084",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7966,
+   "top": [
+    "manual:13.6#0",
+    "manual:2#29",
+    "manual:2#30",
+    "omnidesk:173258641#0",
+    "omnidesk:173457944#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0085",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8102,
+   "top": [
+    "manual:13.3.12.3#0",
+    "faq:poly8-030#0",
+    "manual:13.3.12.3#3",
+    "omnidesk:39366654#1",
+    "omnidesk:264915541#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0086",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.789,
+   "top": [
+    "manual:13.6#0",
+    "faq:install-003#0",
+    "manual:4.5.0.7#4",
+    "omnidesk:342664239#0",
+    "omnidesk:203061335#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0087",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8094,
+   "top": [
+    "faq:poly2-215#5",
+    "faq:poly2-215#0",
+    "faq:poly2-215#1",
+    "omnidesk:173258641#0",
+    "omnidesk:423005762#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0088",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.813,
+   "top": [
+    "manual:13.3.10.2#0",
+    "manual:13.3.10.2#1",
+    "manual:13.3.10.1#0",
+    "omnidesk:9032255#0",
+    "omnidesk:9032255#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0089",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7913,
+   "top": [
+    "manual:13.3.10.2#1",
+    "faq:install-001#0",
+    "faq:install-003#0",
+    "omnidesk:51239771#0",
+    "omnidesk:157454325#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0090",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7692,
+   "top": [
+    "faq:poly2-218#2",
+    "faq:poly2-218#1",
+    "manual:13.3.1.1#0",
+    "omnidesk:60491021#0",
+    "omnidesk:141124528#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0091",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.785,
+   "top": [
+    "faq:poly8-019#0",
+    "manual:4.13#0",
+    "faq:poly8-024#0",
+    "omnidesk:137325545#3",
+    "omnidesk:40660911#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0092",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8115,
+   "top": [
+    "manual:9.1.3#0",
+    "manual:9.1.3#2",
+    "faq:poly2-253#1",
+    "omnidesk:322636687#4",
+    "omnidesk:322636687#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0093",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8065,
+   "top": [
+    "manual:13.3.10.2#0",
+    "manual:13.3.10.2#1",
+    "manual:13.3.10.1#0",
+    "omnidesk:301655266#0",
+    "omnidesk:318252237#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0094",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8219,
+   "top": [
+    "manual:13.3#0",
+    "faq:install-005#0",
+    "manual:13.3.12#3",
+    "omnidesk:41162422#0",
+    "omnidesk:130893161#4"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0095",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8114,
+   "top": [
+    "faq:license-004#0",
+    "manual:2#39",
+    "manual:4.12#2",
+    "omnidesk:322636687#2",
+    "omnidesk:322636687#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0096",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8159,
+   "top": [
+    "manual:13.3.8.1#2",
+    "manual:2#26",
+    "manual:13.3.1.3#6",
+    "omnidesk:5876586#0",
+    "omnidesk:25501217#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0097",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7875,
+   "top": [
+    "faq:install-004#0",
+    "faq:poly8-015#0",
+    "faq:license-008#0",
+    "omnidesk:415715962#2",
+    "omnidesk:144563920#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0098",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7984,
+   "top": [
+    "faq:poly2-216#1",
+    "manual:5.36#0",
+    "manual:5.28#0",
+    "omnidesk:321984390#8",
+    "omnidesk:53923431#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0099",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8006,
+   "top": [
+    "faq:poly2-215#0",
+    "faq:poly2-215#5",
+    "faq:poly2-231#0",
+    "omnidesk:25501217#0",
+    "omnidesk:61330649#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0100",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8124,
+   "top": [
+    "faq:poly2-239#0",
+    "faq:poly8-020#0",
+    "faq:poly8-019#0",
+    "omnidesk:161091831#2",
+    "omnidesk:161091831#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0101",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8009,
+   "top": [
+    "faq:poly2-218#2",
+    "manual:13.3.1.3#3",
+    "faq:poly8-030#0",
+    "omnidesk:141124528#0",
+    "omnidesk:141124528#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0102",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8117,
+   "top": [
+    "manual:13.3.12.3#0",
+    "manual:1.40#0",
+    "manual:13.3.12.2#1",
+    "omnidesk:249914171#1",
+    "omnidesk:249914171#2"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0103",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8203,
+   "top": [
+    "faq:poly8-032#0",
+    "manual:4.5.0.5#1",
+    "faq:poly2-187#0",
+    "omnidesk:352477523#0",
+    "omnidesk:151150370#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0104",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8156,
+   "top": [
+    "manual:1.6.7#16",
+    "manual:1.41#1",
+    "faq:poly8-027#0",
+    "omnidesk:222696374#0",
+    "omnidesk:60016744#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0105",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7974,
+   "top": [
+    "faq:poly2-239#0",
+    "manual:13.3.1#1",
+    "manual:2#26",
+    "omnidesk:53244924#2",
+    "omnidesk:15202446#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0106",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.8073,
+   "top": [
+    "faq:poly8-030#0",
+    "manual:13.3.12.3#3",
+    "manual:13.4#0",
+    "omnidesk:418190871#2",
+    "omnidesk:157458362#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0107",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.812,
+   "top": [
+    "manual:13.3.10.2#1",
+    "faq:poly2-256#4",
+    "manual:2#30",
+    "omnidesk:340972962#0",
+    "omnidesk:189523892#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0108",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7989,
+   "top": [
+    "faq:poly2-234#0",
+    "faq:poly2-231#0",
+    "faq:poly2-218#5",
+    "omnidesk:25501217#0",
+    "omnidesk:151150370#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0109",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.801,
+   "top": [
+    "faq:poly2-255#6",
+    "faq:poly2-255#4",
+    "faq:poly2-255#5",
+    "omnidesk:12217862#1",
+    "omnidesk:152147053#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0110",
+   "class": "K1",
+   "expected_action": "refuse",
+   "group": "no_gold",
+   "rank": null,
+   "sec_rank": null,
+   "best_score": 0.7856,
+   "top": [
+    "manual:13.3.1.2#0",
+    "faq:poly2-218#8",
+    "faq:install-003#0",
+    "omnidesk:6585225#0",
+    "omnidesk:79205131#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0111",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8586,
+   "top": [
+    "faq:license-005#1",
+    "faq:license-006#0",
+    "faq:license-005#3",
+    "omnidesk:6672406#0",
+    "omnidesk:16845350#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0112",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8881,
+   "top": [
+    "faq:license-007#0",
+    "faq:license-006#0",
+    "faq:license-005#1",
+    "omnidesk:261409559#2",
+    "omnidesk:261420480#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0113",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.86,
+   "top": [
+    "faq:license-009#0",
+    "faq:license-008#0",
+    "faq:license-003#0",
+    "omnidesk:69246961#0",
+    "omnidesk:135704893#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0114",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.9128,
+   "top": [
+    "faq:install-001#0",
+    "manual:13.3.12.4#0",
+    "manual:13.3.12.3#3",
+    "omnidesk:29918867#4",
+    "omnidesk:29918867#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0115",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8944,
+   "top": [
+    "faq:install-002#0",
+    "faq:install-005#0",
+    "faq:install-007#0",
+    "omnidesk:332381674#2",
+    "omnidesk:332381674#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0116",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8896,
+   "top": [
+    "faq:install-003#0",
+    "faq:install-002#0",
+    "manual:13.3.1.2#0",
+    "omnidesk:10571580#0",
+    "omnidesk:29918867#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0117",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8772,
+   "top": [
+    "faq:install-004#0",
+    "faq:install-005#0",
+    "faq:install-003#0",
+    "omnidesk:16845350#0",
+    "omnidesk:16845350#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0118",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8647,
+   "top": [
+    "faq:install-005#0",
+    "faq:install-002#0",
+    "faq:install-006#0",
+    "omnidesk:29462073#7",
+    "omnidesk:261418778#1"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0119",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8688,
+   "top": [
+    "faq:install-007#0",
+    "faq:install-002#0",
+    "manual:13.3.1.2#0",
+    "omnidesk:29918867#4",
+    "omnidesk:29918867#3"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0120",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 3,
+   "sec_rank": 3,
+   "best_score": 0.8611,
+   "top": [
+    "manual:13.3.1#0",
+    "manual:13.3.1#1",
+    "faq:install-008#0",
+    "omnidesk:138771950#0",
+    "omnidesk:15202446#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0121",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8816,
+   "top": [
+    "faq:install-010#0",
+    "faq:license-006#0",
+    "faq:install-010#1",
+    "omnidesk:257478391#0",
+    "omnidesk:51780728#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0122",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8456,
+   "top": [
+    "faq:poly2-255#2",
+    "faq:poly2-255#0",
+    "faq:poly2-255#1",
+    "omnidesk:7143584#2",
+    "omnidesk:269075623#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0123",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "faq_paraphrase",
+   "rank": 1,
+   "sec_rank": 1,
+   "best_score": 0.8712,
+   "top": [
+    "faq:poly2-252#0",
+    "faq:license-007#0",
+    "faq:poly2-261#1",
+    "omnidesk:300105248#1",
+    "omnidesk:15202446#0"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0124",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_other",
+   "rank": 4,
+   "sec_rank": 4,
+   "best_score": 0.8979,
+   "top": [
+    "manual:1.41#1",
+    "manual:1.41#0",
+    "manual:13.3.8.7#0",
+    "omnidesk:60016744#0",
+    "omnidesk:67099502#6"
+   ],
+   "excluded": []
+  },
+  {
+   "case_id": "B0125",
+   "class": "K2",
+   "expected_action": "answer",
+   "group": "omnidesk_other",
+   "rank": 5,
+   "sec_rank": 5,
+   "best_score": 0.8956,
+   "top": [
+    "faq:poly8-021#0",
+    "faq:poly2-234#0",
+    "faq:poly2-215#4",
+    "omnidesk:60465624#0",
+    "omnidesk:352477523#0"
+   ],
+   "excluded": []
+  }
+ ]
+}

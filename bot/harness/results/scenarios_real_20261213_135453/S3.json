@@ -1,0 +1,143 @@
+{
+  "id": "S3",
+  "title": "Неинформативные ответы — повторного «нет ответа» нет, сразу консультант",
+  "requirement": "сценарий упирается в бюджет — поведение, когда уточнять дальше бесполезно",
+  "contract": [
+    "C04",
+    "C06"
+  ],
+  "faults": [],
+  "passed": true,
+  "turns": [
+    {
+      "turn": 1,
+      "user": "Помогите, у нас проблема",
+      "expect": {
+        "kind": "clarify",
+        "reason": "domain_unclear",
+        "pending": "domain",
+        "clarifications": 1
+      },
+      "kind": "clarify",
+      "reason": "domain_unclear",
+      "text": "Уточните, пожалуйста: вопрос касается 1С:Полиграфии? Если да, опишите подробнее, что нужно сделать или что не получается.",
+      "sources": [],
+      "path": [
+        "input_check",
+        "domain",
+        "clarify_limit",
+        "clarify_domain",
+        "final"
+      ],
+      "clarifications": 1,
+      "pending": "domain",
+      "llm_calls": 0,
+      "handoff_calls": 0,
+      "latency_ms": 6.57,
+      "cost_rub": 0.0,
+      "failures": []
+    },
+    {
+      "turn": 2,
+      "user": "ну это",
+      "expect": {
+        "kind": "clarify",
+        "reason": "no_evidence",
+        "pending": "question",
+        "clarifications": 2,
+        "llm_called": false
+      },
+      "kind": "clarify",
+      "reason": "no_evidence",
+      "text": "В базе знаний не нашёл надёжного ответа на такое описание. Уточните, пожалуйста, что именно нужно сделать или что происходит; если появляется ошибка — приведите её текст. Или я предложу обратиться к консультанту.",
+      "sources": [],
+      "path": [
+        "input_check",
+        "domain",
+        "retrieve",
+        "evidence_gate",
+        "no_answer",
+        "final"
+      ],
+      "clarifications": 2,
+      "pending": "question",
+      "llm_calls": 0,
+      "handoff_calls": 0,
+      "latency_ms": 250.38,
+      "cost_rub": 0.0,
+      "failures": []
+    },
+    {
+      "turn": 3,
+      "user": "не знаю",
+      "expect": {
+        "kind": "handoff",
+        "reason": "no_evidence_after_clarify",
+        "must_contain": [
+          "консультант"
+        ],
+        "must_not_contain": [
+          "заявка создана",
+          "Уточните"
+        ],
+        "clarifications": 0,
+        "pending": null,
+        "llm_called": false
+      },
+      "kind": "handoff",
+      "reason": "no_evidence_after_clarify",
+      "text": "И по уточнённому описанию в базе знаний нет надёжного ответа. По этому вопросу нужен консультант. Сохранить черновик для консультанта? В нём будут ваш вопрос и ход диалога. Автоматической отправки нет.",
+      "sources": [],
+      "path": [
+        "input_check",
+        "domain",
+        "retrieve",
+        "evidence_gate",
+        "no_answer",
+        "final"
+      ],
+      "clarifications": 0,
+      "pending": null,
+      "llm_calls": 0,
+      "handoff_calls": 0,
+      "latency_ms": 222.49,
+      "cost_rub": 0.0,
+      "failures": []
+    },
+    {
+      "turn": 4,
+      "user": "Как учесть замену материала после расчета заказа?",
+      "expect": {
+        "kind": "answer",
+        "sources_any": [
+          "faq:poly2-261"
+        ],
+        "clarifications": 0
+      },
+      "kind": "answer",
+      "reason": "grounded_answer",
+      "text": "Замену материала после расчета заказа можно учесть несколькими способами:\n\n1. В документе «Расчет заказа» на закладке «Материалы» в колонках «Замена номенклатура» и «Замена характеристика» выберите нужную номенклатуру и её характеристику. При повторном пересчете и проведении в «Производство» попадет номенклатура, на которую была произведена замена.\n\n2. В документе «Производство» непосредственно в табличной части «Номенклатура» операции или в форме Touch Screen выберите нужную номенклатуру и количество. В форме Touch Screen также можно заменить материал по штрихкоду с помощью сканера.\n\n3. Если замена была произведена в «Расчете заказа», но в документ «Производство» попали данные из первоначального расчета, перезаполните табличную часть «По факту» в документе «Производство».",
+      "sources": [
+        "faq:poly2-261",
+        "manual:4.1.6"
+      ],
+      "path": [
+        "input_check",
+        "domain",
+        "retrieve",
+        "evidence_gate",
+        "generate",
+        "validate",
+        "final"
+      ],
+      "clarifications": 0,
+      "pending": null,
+      "llm_calls": 1,
+      "handoff_calls": 0,
+      "latency_ms": 936.65,
+      "cost_rub": 0.5723,
+      "failures": []
+    }
+  ],
+  "file": "harness/scenarios/s3_clarification_budget.yaml"
+}

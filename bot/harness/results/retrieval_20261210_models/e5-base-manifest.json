@@ -1,0 +1,41 @@
+{
+  "version": "a4a702ed63b6",
+  "collection": "exp_e5base_512",
+  "schema": 2,
+  "dense_model": "intfloat/multilingual-e5-base",
+  "chunk_chars": 900,
+  "chunk_overlap": 150,
+  "sources": [
+    "faq",
+    "manual",
+    "omnidesk"
+  ],
+  "files": {
+    "faq_articles.jsonl": "6309ee878c37a9e7",
+    "faq_license_install_articles.jsonl": "a2c5f90c6941bbb5",
+    "manual_unf8_poly2_3.0.docx": "ad6bd6331402920c",
+    "omnidesk_cases.jsonl": "1433a6ca01b3a10f"
+  },
+  "dense_max_tokens": 512,
+  "avgdl": 74.72427409988386,
+  "title_avgdl": 9.841811846689895,
+  "vectors": [
+    "dense",
+    "bm25",
+    "title_bm25"
+  ],
+  "dim": 768,
+  "documents": {
+    "faq": 100,
+    "manual": 314,
+    "omnidesk": 1292
+  },
+  "chunks": {
+    "faq": 260,
+    "manual": 811,
+    "omnidesk": 3234
+  },
+  "total_chunks": 4305,
+  "built_at": "2026-12-10T16:28:06+0300",
+  "build_seconds": 3938.2
+}

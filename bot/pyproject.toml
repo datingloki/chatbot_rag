@@ -1,0 +1,43 @@
+[project]
+name = "polybot"
+version = "0.4.0"
+description = "RAG-бот поддержки 1С:Полиграфии: бот, харнесс, классификатор домена и baseline S0 в одном окружении"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+# Версии закреплены — те же, что были в requirements.txt (КТ3–КТ4). Окружение одно на бот, харнесс,
+# классификатор домена (../domain_classifier) и S0 (../s0_baseline): харнесс импортирует их в
+# одном процессе. Транзитивные версии фиксирует uv.lock.
+dependencies = [
+    # бот
+    "pydantic==2.12.4",
+    "pydantic-settings==2.12.0",
+    "openai==2.8.1",
+    "aiogram==3.24.0",
+    # поиск
+    "qdrant-client==1.20.0",
+    "fastembed==0.7.3",
+    "onnxruntime==1.23.2",
+    "tokenizers==0.23.3",
+    "huggingface_hub==0.36.2",
+    # классификатор домена и S0 (как в ../domain_classifier/requirements.txt, ../s0_baseline/requirements.txt)
+    "scikit-learn==1.9.1",
+    "numpy==2.5.4",
+    "scipy==1.18.1",
+    "joblib==1.6.0",
+    "navec==0.10.0",
+    "natasha==1.6.0",
+    "pymorphy3==2.0.6",
+    "pymorphy3-dicts-ru==2.4.417150.4580142",
+    # трейсинг (КТ4)
+    "langfuse==3.15.0",
+    # импортируются напрямую (харнесс, дашборд, реплей, очистка Langfuse); раньше — только транзитивно
+    "httpx==0.28.1",
+    "PyYAML==6.0.3",
+]
+
+[dependency-groups]
+dev = ["pytest==9.0.1"]
+
+[tool.uv]
+# не пакет: код запускается как модули из папки bot/ (python -m polybot.telegram_bot, -m harness.run)
+package = false

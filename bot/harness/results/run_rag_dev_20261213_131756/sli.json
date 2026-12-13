@@ -1,0 +1,489 @@
+{
+  "source": "Langfuse http://localhost:3000, тег run_rag_dev_20261213_131756",
+  "period": {
+    "from": "2026-12-13 13:17 МСК",
+    "to": "2026-12-13 13:24 МСК"
+  },
+  "sample_rate": 1.0,
+  "turns": 1164,
+  "handoff_actions": 0,
+  "latency_ms": {
+    "p50": 1499.1,
+    "p95": 3707.0,
+    "p99": 4579.1,
+    "p95_ci95": [
+      3460.6,
+      4000.5
+    ],
+    "n": 1164,
+    "min_n": {
+      "0.5": 10,
+      "0.95": 60,
+      "0.99": 300
+    },
+    "max": 6508.45,
+    "mean": 1410.9
+  },
+  "ttft_note": "ответ не стримится: время до первого токена = время полного ответа",
+  "slower_than_15s": {
+    "n": 0,
+    "N": 1164,
+    "share": 0.0,
+    "ci95": [
+      0.0,
+      0.003
+    ]
+  },
+  "deadline_hit": {
+    "n": 0,
+    "N": 1164,
+    "share": 0.0,
+    "ci95": [
+      0.0,
+      0.003
+    ]
+  },
+  "internal_error": {
+    "n": 0,
+    "N": 1164,
+    "share": 0.0,
+    "ci95": [
+      0.0,
+      0.003
+    ]
+  },
+  "tools": {
+    "retrieve": {
+      "n": 813,
+      "N": 813,
+      "share": 1.0,
+      "ci95": [
+        0.995,
+        1.0
+      ]
+    },
+    "llm": {
+      "n": 735,
+      "N": 735,
+      "share": 1.0,
+      "ci95": [
+        0.995,
+        1.0
+      ]
+    },
+    "handoff": {
+      "n": 0,
+      "N": 0,
+      "share": null,
+      "ci95": null
+    }
+  },
+  "tool_attempts": {
+    "llm": {
+      "attempts": 735,
+      "failed": 0,
+      "calls_retried": 0,
+      "attempt_ok": {
+        "n": 735,
+        "N": 735,
+        "share": 1.0,
+        "ci95": [
+          0.995,
+          1.0
+        ]
+      }
+    },
+    "retrieve": {
+      "attempts": 813,
+      "failed": 0,
+      "calls_retried": 0,
+      "attempt_ok": {
+        "n": 813,
+        "N": 813,
+        "share": 1.0,
+        "ci95": [
+          0.995,
+          1.0
+        ]
+      }
+    }
+  },
+  "tool_failures": {},
+  "valid_llm_answer": {
+    "n": 729,
+    "N": 735,
+    "share": 0.9918,
+    "ci95": [
+      0.982,
+      0.996
+    ]
+  },
+  "validation_failures": {
+    "validation_unknown_citation": 6
+  },
+  "kinds": {
+    "refuse": 331,
+    "handoff": 326,
+    "answer": 290,
+    "clarify": 211,
+    "fallback": 6
+  },
+  "reasons": {
+    "out_of_domain": 330,
+    "client_specific": 323,
+    "grounded_answer": 290,
+    "question_unclear": 115,
+    "no_evidence": 75,
+    "domain_unclear": 21,
+    "validation_unknown_citation": 6,
+    "no_evidence_clarify_limit": 3,
+    "llm_out_of_domain": 1
+  },
+  "handoff_in_domain": {
+    "n": 326,
+    "N": 813,
+    "share": 0.401,
+    "ci95": [
+      0.368,
+      0.435
+    ]
+  },
+  "refuse": {
+    "n": 331,
+    "N": 1164,
+    "share": 0.2844,
+    "ci95": [
+      0.259,
+      0.311
+    ]
+  },
+  "fallback": {
+    "n": 6,
+    "N": 1164,
+    "share": 0.0052,
+    "ci95": [
+      0.002,
+      0.011
+    ]
+  },
+  "cost_rub": {
+    "total": 386.263,
+    "unknown_calls": 0,
+    "total_max": 386.263,
+    "per_turn": 0.3318,
+    "per_llm_turn": 0.5255,
+    "p95_per_turn": 0.6
+  },
+  "tokens_per_llm_turn": {
+    "prompt": 2434,
+    "completion": 129
+  },
+  "steps": {
+    "mean": 6.05,
+    "p95": 7.0,
+    "max": 8,
+    "hist": {
+      "4": 330,
+      "5": 21,
+      "6": 78,
+      "7": 729,
+      "8": 6
+    }
+  },
+  "nodes_ms": {
+    "generate": {
+      "n": 735,
+      "p50": 1229.3,
+      "p95": 2736.2
+    },
+    "retrieve": {
+      "n": 813,
+      "p50": 620.7,
+      "p95": 1877.2
+    },
+    "domain": {
+      "n": 1164,
+      "p50": 2.0,
+      "p95": 6.7
+    },
+    "validate": {
+      "n": 735,
+      "p50": 0.1,
+      "p95": 0.2
+    },
+    "input_check": {
+      "n": 1164,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "refuse": {
+      "n": 330,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "final": {
+      "n": 1164,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "evidence_gate": {
+      "n": 813,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "no_answer": {
+      "n": 78,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "clarify_limit": {
+      "n": 21,
+      "p50": 0.0,
+      "p95": null
+    },
+    "clarify_domain": {
+      "n": 21,
+      "p50": 0.0,
+      "p95": null
+    },
+    "fallback": {
+      "n": 6,
+      "p50": 0.0,
+      "p95": null
+    }
+  },
+  "feedback": {
+    "up": {
+      "n": 0,
+      "N": 0,
+      "share": null,
+      "ci95": null
+    },
+    "rated_answers": {
+      "n": 0,
+      "N": 290,
+      "share": 0.0,
+      "ci95": [
+        -0.0,
+        0.013
+      ]
+    }
+  },
+  "by_day": {
+    "2026-12-13": {
+      "turns": 1164,
+      "p95_ms": 3707.0,
+      "cost_rub": 386.263,
+      "fallback": 6
+    }
+  },
+  "latency_hist": [
+    {
+      "label": "0–1 с",
+      "lo": 0,
+      "n": 442
+    },
+    {
+      "label": "1–2 с",
+      "lo": 1,
+      "n": 365
+    },
+    {
+      "label": "2–3 с",
+      "lo": 2,
+      "n": 244
+    },
+    {
+      "label": "3–4 с",
+      "lo": 3,
+      "n": 70
+    },
+    {
+      "label": "4–5 с",
+      "lo": 4,
+      "n": 37
+    },
+    {
+      "label": "5–6 с",
+      "lo": 5,
+      "n": 4
+    },
+    {
+      "label": "6–7 с",
+      "lo": 6,
+      "n": 2
+    },
+    {
+      "label": "7–8 с",
+      "lo": 7,
+      "n": 0
+    },
+    {
+      "label": "8–9 с",
+      "lo": 8,
+      "n": 0
+    },
+    {
+      "label": "9–10 с",
+      "lo": 9,
+      "n": 0
+    },
+    {
+      "label": "10–11 с",
+      "lo": 10,
+      "n": 0
+    },
+    {
+      "label": "11–12 с",
+      "lo": 11,
+      "n": 0
+    },
+    {
+      "label": "12–13 с",
+      "lo": 12,
+      "n": 0
+    },
+    {
+      "label": "13–14 с",
+      "lo": 13,
+      "n": 0
+    },
+    {
+      "label": "14–15 с",
+      "lo": 14,
+      "n": 0
+    },
+    {
+      "label": "15–16 с",
+      "lo": 15,
+      "n": 0
+    },
+    {
+      "label": "16–17 с",
+      "lo": 16,
+      "n": 0
+    },
+    {
+      "label": "17–18 с",
+      "lo": 17,
+      "n": 0
+    },
+    {
+      "label": "18–19 с",
+      "lo": 18,
+      "n": 0
+    },
+    {
+      "label": "19–20 с",
+      "lo": 19,
+      "n": 0
+    },
+    {
+      "label": "20–21 с",
+      "lo": 20,
+      "n": 0
+    },
+    {
+      "label": "21–22 с",
+      "lo": 21,
+      "n": 0
+    },
+    {
+      "label": "22–23 с",
+      "lo": 22,
+      "n": 0
+    },
+    {
+      "label": "23–24 с",
+      "lo": 23,
+      "n": 0
+    },
+    {
+      "label": "24–25 с",
+      "lo": 24,
+      "n": 0
+    },
+    {
+      "label": "25+ с",
+      "lo": 25,
+      "n": 0
+    }
+  ],
+  "state": {
+    "with_state": {
+      "n": 1164,
+      "N": 1164
+    },
+    "clarifications_per_problem": {
+      "problems": 616,
+      "mean": 0.59,
+      "p95": 1.0,
+      "max": 5,
+      "hist": {
+        "0": 367,
+        "1": 219,
+        "4": 3,
+        "5": 27
+      }
+    },
+    "clarify_stops": {
+      "no_evidence_clarify_limit": 3
+    },
+    "prompt_cut": {
+      "fragments": {
+        "n": 0,
+        "N": 735,
+        "share": 0.0,
+        "ci95": [
+          -0.0,
+          0.005
+        ]
+      },
+      "history": {
+        "n": 0,
+        "N": 735,
+        "share": 0.0,
+        "ci95": [
+          -0.0,
+          0.005
+        ]
+      }
+    },
+    "fragments_in_prompt": {
+      "mean": 4.8,
+      "hist": {
+        "3": 33,
+        "4": 81,
+        "5": 621
+      }
+    },
+    "weak_fragment_in_prompt": {
+      "n": 426,
+      "N": 735,
+      "share": 0.5796,
+      "ci95": [
+        0.544,
+        0.615
+      ]
+    },
+    "uncited_fragments": {
+      "n": 862,
+      "N": 1391,
+      "share": 0.6197,
+      "ci95": [
+        0.594,
+        0.645
+      ]
+    },
+    "answer_not_top1": {
+      "n": 51,
+      "N": 290,
+      "share": 0.1759,
+      "ci95": [
+        0.136,
+        0.224
+      ]
+    },
+    "chain_max": 2
+  }
+}
