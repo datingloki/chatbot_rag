@@ -243,3 +243,32 @@ def test_retention_task_is_off_for_memory_store_or_zero_interval(monkeypatch):
     s.storage.backend = "sqlite"
     s.storage.retention_interval_s = 0
     assert start_retention(s, object()) is None
+
+
+def test_delivery_timings_user_ttft_is_first_sent_part():
+    from polybot.telegram_bot import delivery_timings
+
+    # Telegram получил в 100.0, шлюз — в 100.4, ответ готов в 102.4, две части сообщения
+    t = delivery_timings(100.0, 100.4, 102.4, [(102.4, 102.6), (102.6, 102.9)])
+    assert t["in_lag_ms"] == 400.0 and t["respond_ms"] == 2000.0
+    assert t["gw_ttft_ms"] == 2200.0 and t["gw_e2e_ms"] == 2500.0
+    assert t["tg_ttft_ms"] == 2600.0 and t["tg_e2e_ms"] == 2900.0
+    assert t["send_ms"] == 500.0 and t["parts"] == 2.0
+    # message.date округлён вниз до секунды: отрицательной задержки не бывает
+    assert delivery_timings(101.0, 100.9, 101.0, [(101.0, 101.1)])["in_lag_ms"] == 0.0
+
+
+def test_record_delivery_logs_and_scores_the_turn(caplog):
+    import logging
+
+    from polybot.bot import Bot
+
+    scores = []
+    bot = Bot.__new__(Bot)
+    bot.services = type("S", (), {"tracer": type("T", (), {
+        "score": lambda self, tid, name, v: scores.append((tid, name, v))})()})()
+    with caplog.at_level(logging.INFO):
+        bot.record_delivery("abc", {"tg_ttft_ms": 2600.0, "tg_e2e_ms": 2900.0, "in_lag_ms": 400.0,
+                                    "send_ms": 500.0, "parts": 2.0})
+    assert ("abc", "delivery_tg_e2e_ms", 2900.0) in scores and len(scores) == 4
+    assert any(getattr(r, "event", None) == "delivery" for r in caplog.records)

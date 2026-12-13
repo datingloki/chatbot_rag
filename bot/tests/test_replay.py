@@ -50,3 +50,15 @@ def test_what_if_needs_live_call_when_generation_was_not_recorded():
     s.retrieval.min_score = 0.5                        # теперь опора есть, а ответа LLM в записи нет
     res = asyncio.run(replay_one(record(r, msg), s))
     assert res["status"] == "needs_live_call" and res["missing"] == ["generate"]
+
+
+def test_langfuse_steps_follow_trace_path_not_start_time():
+    from harness.replay import order_by_path
+
+    # startTime совпал до миллисекунды: Langfuse отдал узлы не по порядку и со служебным queue
+    children = [{"name": n} for n in ("domain", "input_check", "queue", "retrieve", "generate",
+                                      "evidence_gate", "final", "validate")]
+    path = ["input_check:ok", "domain:in", "retrieve:ok", "evidence_gate:found", "generate:ok",
+            "validate:ok", "final"]
+    assert [o["name"] for o in order_by_path(children, path)] == [p.split(":")[0] for p in path]
+    assert order_by_path(children, None) == children

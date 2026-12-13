@@ -166,14 +166,32 @@ def from_langfuse(trace_id: str, settings: Settings) -> Recorded:
         raise SystemExit(f"трейс {trace_id} — «{t.get('name')}», не ход графа: реплей не нужен")
     obs = sorted(t["observations"], key=lambda o: o["startTime"])
     root = next(o for o in obs if o["name"] == "turn")
+    children = [o for o in obs if o.get("parentObservationId") == root["id"]]
     steps = [{"node": o["name"], "decision": (o.get("metadata") or {}).get("decision"),
               "output": o.get("output") or {}}
-             for o in obs if o.get("parentObservationId") == root["id"]]
+             for o in order_by_path(children, (t.get("metadata") or {}).get("path"))]
     out = t.get("output") or {}
     return Recorded(trace_id=trace_id, message=t["input"]["message"], steps=steps,
                     session=_session_from_final(t.get("sessionId") or "replay", steps),
                     recorded={"kind": out.get("kind"), "reason": out.get("reason"),
                               "text": out.get("text"), "path": [_dec(s) for s in steps]})
+
+
+def order_by_path(children: list[dict[str, Any]], path: list[str] | None) -> list[dict[str, Any]]:
+    """Шаги хода из Langfuse в порядке графа. startTime соседних узлов совпадает до миллисекунды,
+    поэтому порядок берётся из `metadata.path` трейса (тот же путь, что в логе и `traces.jsonl`);
+    служебные observation вне пути (`queue` с `acquired`) в шаги не входят. Без `path` — порядок startTime."""
+    if not path:
+        return children
+    left = list(children)
+    out = []
+    for entry in path:
+        node = entry.split(":", 1)[0]
+        hit = next((o for o in left if o["name"] == node), None)
+        if hit is not None:
+            out.append(hit)
+            left.remove(hit)
+    return out
 
 
 def _kind(action: str) -> str:

@@ -130,3 +130,16 @@ def test_canary_frozen_list_matches_rule():
     assert ids == select(dev)                        # список воспроизводится правилом и seed
     cases = canary_cases(dev, ids)
     assert Counter(c["primary_class"] for c in cases) == {k: 10 for k in CLASSES}
+
+
+def test_dirty_files_ignore_results_and_list_code_changes():
+    from harness.run import dirty_files
+
+    porcelain = "\n".join([
+        " M bot/polybot/bot.py",
+        "?? bot/harness/judge.py",
+        "?? bot/harness/results/run_rag_eval_20261213_131226/meta.json",
+        "R  bot/old.py -> bot/new.py",
+    ])
+    assert dirty_files(porcelain) == ["M bot/polybot/bot.py", "?? bot/harness/judge.py", "R bot/new.py"]
+    assert dirty_files("?? bot/harness/results/x/cases.jsonl") == []

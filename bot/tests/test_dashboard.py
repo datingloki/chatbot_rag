@@ -62,3 +62,20 @@ def test_state_metrics_from_turn_state():
     assert s["weak_fragment_in_prompt"]["n"] == 1
     assert s["uncited_fragments"]["n"] == 6 and s["uncited_fragments"]["N"] == 8
     assert s["answer_not_top1"]["n"] == 1
+
+
+def test_delivery_from_logs_gives_user_ttft_and_e2e(tmp_path):
+    from harness.dashboard import delivery_from_logs, render
+
+    log = tmp_path / "log.jsonl"
+    rows = [{"event": "delivery", "trace_id": f"t{i}", "tg_ttft_ms": 2000 + i, "tg_e2e_ms": 2500 + i,
+             "in_lag_ms": 300, "send_ms": 150} for i in range(10)]
+    log.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+    turns = [turn(i, 1000) for i in range(12)]                     # у двух ходов доставки нет
+    s = compute(turns, {}, delivery_from_logs([log]))
+    d = s["delivery"]
+    assert d["n"] == 10 and d["turns_without"] == 2
+    assert d["tg_ttft_ms"]["p50"] is not None and d["tg_e2e_ms"]["max"] == 2509
+    assert d["tg_e2e_ms"]["p95"] is None                           # 10 ходов — P95 не показываем
+    assert "Telegram: TTFT / e2e" in render(s, "t", "логи")
+    assert compute(turns, {})["delivery"]["n"] == 0                # прогон харнесса: доставки нет

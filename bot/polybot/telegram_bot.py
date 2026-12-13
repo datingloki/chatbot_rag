@@ -22,6 +22,7 @@ import asyncio
 import html
 import logging
 import re
+import time
 
 from polybot import texts
 from polybot.bot import Bot, SessionStore
@@ -33,6 +34,25 @@ from polybot.settings import BOT_DIR, Settings
 from polybot.tracing import check_pilot_config, hash_id
 
 logger = logging.getLogger("polybot.telegram")
+
+
+def delivery_timings(tg_received: float, gw_in: float, responded: float,
+                     sends: list[tuple[float, float]]) -> dict[str, float]:
+    """Задержка, которую видит пользователь (3.2, 9.3). Время — `time.time()`, секунды.
+    `tg_received` — `message.date`: когда сервер Telegram получил сообщение (точность 1 с);
+    `gw_in` — вход в обработчик шлюза; `responded` — `Bot.respond` вернул ответ;
+    `sends` — (начало, конец) каждого `sendMessage`. Ответ не стримится, поэтому TTFT
+    пользователя — до первого доставленного сообщения, e2e — до последнего.
+    in_lag_ms — Telegram → шлюз (long polling), ±1 с; gw_*_ms — от входа в шлюз, точно;
+    tg_*_ms — от получения сервером Telegram (gw + in_lag); send_ms — сами отправки.
+    Доставку от сервера Telegram до устройства пользователя Bot API не сообщает."""
+    in_lag = max(0.0, gw_in - tg_received)
+    first, last = sends[0][1], sends[-1][1]
+    ms = lambda x: round(x * 1000, 1)  # noqa: E731
+    return {"in_lag_ms": ms(in_lag), "respond_ms": ms(responded - gw_in),
+            "send_ms": ms(sum(e - b for b, e in sends)), "parts": float(len(sends)),
+            "gw_ttft_ms": ms(first - gw_in), "gw_e2e_ms": ms(last - gw_in),
+            "tg_ttft_ms": ms(first - gw_in + in_lag), "tg_e2e_ms": ms(last - gw_in + in_lag)}
 
 TG_LIMIT = 4096
 SOLVED = "solved"
@@ -194,12 +214,16 @@ def build_dispatcher(core: Bot, allowed: set[int]):
         return InlineKeyboardMarkup(inline_keyboard=[
             [InlineKeyboardButton(text=label, callback_data=data) for label, data in row] for row in rows])
 
-    async def send(m: Message, resp: Response) -> None:
+    async def send(m: Message, resp: Response) -> list[tuple[float, float]]:
         parts = split_message(format_reply(resp))
         rows = keyboard_rows(resp.actions, resp.trace_id, resp.handoff_offer_id)
+        sends = []
         for i, part in enumerate(parts):
+            t0 = time.time()
             await m.answer(part, parse_mode="HTML", disable_web_page_preview=True,
                            reply_markup=markup(rows) if i == len(parts) - 1 else None)
+            sends.append((t0, time.time()))
+        return sends
 
     def permitted(user) -> bool:
         return not allowed or (user is not None and user.id in allowed)
@@ -320,6 +344,7 @@ def build_dispatcher(core: Bot, allowed: set[int]):
         if not permitted(m.from_user):
             await m.answer(NOT_ALLOWED)
             return
+        gw_in = time.time()
         sid = session_id(m.chat.id)
         try:
             async with ChatActionSender.typing(bot=m.bot, chat_id=m.chat.id):
@@ -328,7 +353,13 @@ def build_dispatcher(core: Bot, allowed: set[int]):
             logger.exception("ход упал вне графа", extra={"event": "turn_crash", "session": hash_id(sid)})
             await m.answer(texts.FALLBACK_TOOL)
             return
-        await send(m, resp)
+        responded = time.time()
+        sends = await send(m, resp)
+        if sends and resp.trace_id:
+            try:
+                core.record_delivery(resp.trace_id, delivery_timings(m.date.timestamp(), gw_in, responded, sends))
+            except Exception:  # noqa: BLE001 — замер не должен ломать ход
+                logger.exception("не удалось записать доставку", extra={"event": "delivery_error"})
 
     @router.message()
     async def on_other(m: Message) -> None:

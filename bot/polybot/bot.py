@@ -182,6 +182,15 @@ class Bot:
         self.services.tracer.score(trace_id, "user_feedback", 1.0 if rating == "up" else 0.0)
         return True
 
+    def record_delivery(self, trace_id: str, timings: dict[str, float]) -> None:
+        """Доставка ответа в Telegram (шлюз, после `Bot.respond`): событие `delivery` в логе и
+        оценки `delivery_*_ms` на трейсе хода — корень трейса к этому моменту уже закрыт.
+        Поля — `delivery_timings` в `polybot/telegram_bot.py`."""
+        logger.info("delivery", extra={"event": "delivery", "trace_id": trace_id, **timings})
+        for name in ("tg_ttft_ms", "tg_e2e_ms", "in_lag_ms", "send_ms"):
+            if name in timings:
+                self.services.tracer.score(trace_id, f"delivery_{name}", float(timings[name]))
+
     async def rate_answer(self, session_id: str, trace_id: str, rating: str) -> bool:
         """Кнопка оценки под ответом. «👍 Полезно» ещё и закрывает проблему, как раньше
         «Проблема решена»: граница истории для промпта, запись в solved_events (M15).

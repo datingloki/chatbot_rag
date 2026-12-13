@@ -126,6 +126,23 @@ def from_logs(files: list[Path]) -> tuple[list[Turn], dict[str, float]]:
     return out, feedback
 
 
+DELIVERY = ("tg_ttft_ms", "tg_e2e_ms", "in_lag_ms", "send_ms")
+
+
+def delivery_from_logs(files: list[Path]) -> dict[str, dict[str, float]]:
+    """Доставка в Telegram (событие `delivery` шлюза) по trace_id хода."""
+    out: dict[str, dict[str, float]] = {}
+    for f in files:
+        for line in f.open(encoding="utf-8"):
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if r.get("event") == "delivery" and r.get("trace_id"):
+                out[r["trace_id"]] = {k: float(r[k]) for k in DELIVERY if k in r}
+    return out
+
+
 class Langfuse:
     def __init__(self, settings: Settings):
         import httpx
@@ -190,6 +207,23 @@ class Langfuse:
         return {tid: v for tid, (_, v) in latest.items()}
 
 
+    def delivery(self, turns: list[Turn], env: str | None) -> dict[str, dict[str, float]]:
+        """Оценки `delivery_*_ms`, которые шлюз Telegram пишет на трейс хода после отправки."""
+        if not turns:
+            return {}
+        ids = {t.trace_id for t in turns}
+        since = datetime.fromtimestamp(min(t.ts for t in turns) - 1, timezone.utc).isoformat()
+        out: dict[str, dict[str, float]] = defaultdict(dict)
+        for name in DELIVERY:
+            params: dict[str, Any] = {"name": f"delivery_{name}", "fromTimestamp": since}
+            if env:
+                params["environment"] = env
+            for sc in self._pages("/v2/scores", params):
+                if sc.get("traceId") in ids:
+                    out[sc["traceId"]][name] = float(sc["value"])
+        return dict(out)
+
+
 # ---------------------------------------------------------------- расчёт SLI
 def q(xs: list[float], p: float) -> float | None:
     if not xs:
@@ -240,7 +274,8 @@ def tool_failed(reason: str | None, prefix: str) -> bool:
     return reason[len(prefix):] in TOOL_KINDS
 
 
-def compute(turns: list[Turn], feedback: list[float] | None) -> dict[str, Any]:
+def compute(turns: list[Turn], feedback: list[float] | None,
+            delivery: dict[str, dict[str, float]] | None = None) -> dict[str, Any]:
     graph = [t for t in turns if t.name == "turn"]
     actions = [t for t in turns if t.name != "turn"]
     lat = [t.latency_ms for t in graph]
@@ -281,7 +316,9 @@ def compute(turns: list[Turn], feedback: list[float] | None) -> dict[str, Any]:
         "latency_ms": {"p50": q_min(lat, .5), "p95": q_min(lat, .95), "p99": q_min(lat, .99),
                        "p95_ci95": quantile_ci(lat, .95), "n": n, "min_n": MIN_N,
                        "max": max(lat) if lat else None, "mean": round(sum(lat) / n, 1) if n else None},
-        "ttft_note": "ответ не стримится: время до первого токена = время полного ответа",
+        "ttft_note": "ответ не стримится: время до первого токена = время полного ответа; "
+                     "TTFT и e2e пользователя в Telegram — блок delivery",
+        "delivery": delivery_metrics(graph, delivery or {}),
         "slower_than_15s": share(sum(x > SLO_P95_MS for x in lat), n),
         "deadline_hit": share(sum(t.deadline_hit for t in graph), n),
         "internal_error": share(sum(t.reason == "internal_error" for t in graph), n),
@@ -328,6 +365,18 @@ def compute(turns: list[Turn], feedback: list[float] | None) -> dict[str, Any]:
         "latency_hist": latency_hist(lat),
         "state": state_metrics(graph),
     }
+
+
+def delivery_metrics(graph: list[Turn], delivery: dict[str, dict[str, float]]) -> dict[str, Any]:
+    """TTFT и e2e, которые видит пользователь Telegram: от получения сообщения сервером Telegram
+    до первого / последнего доставленного сообщения ответа (`delivery_timings`, шлюз)."""
+    rows = [delivery[t.trace_id] for t in graph if t.trace_id in delivery]
+    out: dict[str, Any] = {"n": len(rows), "turns_without": len(graph) - len(rows), "min_n": MIN_N}
+    for k in DELIVERY:
+        xs = [r[k] for r in rows if k in r]
+        out[k] = {"p50": q_min(xs, .5), "p95": q_min(xs, .95), "max": max(xs) if xs else None,
+                  "slower_than_15s": share(sum(x > SLO_P95_MS for x in xs), len(xs)) if k == "tg_e2e_ms" else None}
+    return out
 
 
 CLARIFY_STOP = ("clarify_limit", "no_evidence_clarify_limit", "clarify_repeated", "no_evidence_after_clarify")
@@ -536,6 +585,23 @@ document.querySelectorAll('[data-tip]').forEach(el=>{
 """
 
 
+def delivery_value(d: dict[str, Any]) -> str:
+    if not d["n"]:
+        return "—"
+    sec = lambda v: "—" if v is None else f"{v / 1000:.1f} с"  # noqa: E731
+    return f"P50 {sec(d['tg_ttft_ms']['p50'])} / {sec(d['tg_e2e_ms']['p50'])}"
+
+
+def delivery_sub(d: dict[str, Any]) -> str:
+    if not d["n"]:
+        return "нет событий доставки: прогон харнесса или логи до 13.12.2026"
+    sec = lambda v: "—" if v is None else f"{v / 1000:.1f} с"  # noqa: E731
+    e2e = d["tg_e2e_ms"]
+    p95 = f"P95 e2e {sec(e2e['p95'])}" if e2e["p95"] is not None else f"P95 — нужно ≥ {MIN_N[0.95]} ходов"
+    return (f"{d['n']} ходов · {p95} · максимум {sec(e2e['max'])} · Telegram → шлюз P50 "
+            f"{sec(d['in_lag_ms']['p50'])} (±1 с) · отправка P50 {sec(d['send_ms']['p50'])}")
+
+
 def render(s: dict[str, Any], title: str, source: str) -> str:
     lat, tools, tries = s["latency_ms"], s["tools"], s["tool_attempts"]
     p95 = lat["p95"]
@@ -549,6 +615,7 @@ def render(s: dict[str, Any], title: str, source: str) -> str:
     tiles = [
         tile("Ходов", str(s["turns"]), f"+ действий с черновиком: {s['handoff_actions']}"),
         tile("M13 полный ответ P95", sec(p95), p95_sub, verdict_p95(lat)),
+        tile("Telegram: TTFT / e2e пользователя", delivery_value(s["delivery"]), delivery_sub(s["delivery"])),
         tile("Дольше 15 с", fmt_share(s["slower_than_15s"]),
              f"{s['slower_than_15s']['n']} из {s['turns']} · цель ≤ 5%{fmt_ci(s['slower_than_15s'])}",
              verdict_share(s["slower_than_15s"], .05, False)),
@@ -668,16 +735,18 @@ def main() -> None:
     settings = Settings()
     if args.logs:
         turns, feedback = from_logs(args.logs)
+        delivery = delivery_from_logs(args.logs)
         source = "логи " + ", ".join(str(p) for p in args.logs)
     else:
         lf = Langfuse(settings)
         since = datetime.now(timezone.utc) - timedelta(days=args.days) if args.days else None
         turns = lf.turns(args.run, args.env, since, None)
         feedback = lf.feedback(turns, args.env)
+        delivery = lf.delivery(turns, args.env)
         source = f"Langfuse {settings.tracing.host}, " + (f"тег {args.run}" if args.run else f"окружение {args.env}")
     if not turns:
         raise SystemExit("нет ходов по этому фильтру")
-    sli = compute(turns, feedback)
+    sli = compute(turns, feedback, delivery)
     out = args.out or (RESULTS / args.run if args.run and (RESULTS / args.run).exists()
                        else RESULTS / "dashboards" / time.strftime("%Y%m%d_%H%M%S"))
     out.mkdir(parents=True, exist_ok=True)

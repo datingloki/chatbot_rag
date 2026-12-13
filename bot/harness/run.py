@@ -73,13 +73,31 @@ def quantile(xs: list[float], q: float) -> float:
     return statistics.quantiles(xs, n=100, method="inclusive")[int(q * 100) - 1]
 
 
+GIT_PATHS = ("bot", "domain_classifier", "s0_baseline")
+GIT_IGNORED = ("bot/harness/results/",)  # результаты прогонов — не код: из-за них прогон не «грязный»
+
+
+def dirty_files(porcelain: str) -> list[str]:
+    """Строки `git status --porcelain` → изменённые и новые файлы кода, без папки результатов.
+    Пример строки: ` M bot/polybot/bot.py`, `?? bot/harness/judge.py`."""
+    out = []
+    for line in porcelain.splitlines():
+        if len(line) < 4:
+            continue
+        path = line[3:].split(" -> ")[-1].strip('"')
+        if not path.startswith(GIT_IGNORED):
+            out.append(f"{line[:2].strip()} {path}")
+    return out
+
+
 def git_state() -> dict[str, Any]:
     def run(*args: str) -> str:
-        return subprocess.run(["git", *args], capture_output=True, text=True, cwd=REPO_DIR).stdout.strip()
+        return subprocess.run(["git", *args], capture_output=True, text=True, cwd=REPO_DIR).stdout.rstrip()
 
     try:
+        files = dirty_files(run("status", "--porcelain", "--untracked-files=all", "--", *GIT_PATHS))
         return {"sha": run("rev-parse", "--short", "HEAD"), "branch": run("rev-parse", "--abbrev-ref", "HEAD"),
-                "dirty": bool(run("status", "--porcelain", "--", "bot", "domain_classifier", "s0_baseline"))}
+                "dirty": bool(files), "dirty_files": files}
     except Exception:  # noqa: BLE001
         return {"sha": "unknown"}
 
