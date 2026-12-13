@@ -262,3 +262,15 @@ def test_prompt_version_synced_once_and_linked_to_generation():
     tracer = bot.services.tracer
     assert tracer.prompt("generate", fake.versions[0].prompt, "generate_v0@other") is fake.versions[0]   # тот же текст
     assert tracer.prompt("generate", "новый текст", "generate_v1@abc").version == 2                 # новый — версия 2
+
+
+def test_stale_problem_reset_is_a_step_in_the_trace():
+    llm = ScriptedLLM(reply("answer", "Ответ.", [CHUNK.chunk_id]))
+    bot, fake = traced_bot(llm)
+    ask(bot, "??? не считается бумага")                       # уточнение домена
+    state = bot.store.get("s1")
+    for t in state.history:                                   # уточнение было 25 часов назад
+        t.ts -= 25 * 3600
+    ask(bot, "Как заменить материал в заказе?")
+    reset = next(o for o in walk(fake.roots[1]) if o.name == "problem_reset")
+    assert reset.fields["metadata"]["decision"] == "stale"

@@ -40,7 +40,7 @@ NODE_TYPES = {
 }
 # Шаги, которые пишутся задним числом по готовой записи (мгновенные, без ожидания). Очередь,
 # действия с черновиком и падение вне графа — живые span'ы (Bot._respond_locked, _handoff, _traced).
-OFF_GRAPH_STEPS = {"handoff_offer", "crash"}
+OFF_GRAPH_STEPS = {"handoff_offer", "problem_reset", "crash"}
 COST_CURRENCY = "RUB"       # Langfuse подписывает стоимость как $, у нас — рубли (3.3)
 
 
