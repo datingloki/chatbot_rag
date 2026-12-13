@@ -88,6 +88,10 @@ class Bot:
         # оба прочитали бы одно состояние, и второе затёрло бы первое.
         self._locks: defaultdict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
 
+    def busy_sessions(self) -> set[str]:
+        """Чаты, у которых сейчас идёт ход (захвачена очередь чата)."""
+        return {sid for sid, lock in self._locks.items() if lock.locked()}
+
     @classmethod
     def from_settings(
         cls,

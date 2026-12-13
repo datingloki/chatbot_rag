@@ -132,6 +132,10 @@ class StorageSettings(BaseModel):
     backend: Literal["memory", "sqlite"] = "sqlite"
     sqlite_path: Path = BOT_DIR / "data" / "polybot.sqlite3"
     keep_history: int = 50               # сколько реплик чата хранить
+    # Автоочистка SQLite (C08): записи старше retention_days удаляет сам бот — при запуске и затем
+    # раз в retention_interval_s. 0 — не чистить (тогда `python -m polybot.retention … --apply` вручную).
+    retention_days: float = 90
+    retention_interval_s: float = 86400
 
     @field_validator("sqlite_path", mode="after")
     @classmethod

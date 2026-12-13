@@ -1,21 +1,37 @@
-"""Очистка локальной базы пилота. По умолчанию показывает объём изменений."""
+"""Очистка локальной базы пилота: записи старше 90 дней (C08). По умолчанию показывает объём изменений.
+
+Бот чистит базу сам: при запуске и затем раз в сутки (`retention_loop`, `STORAGE__RETENTION_INTERVAL_S`).
+Вручную: `python -m polybot.retention data/polybot.sqlite3 [--apply]`.
+"""
 
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
+import logging
 import sqlite3
 import time
+from collections.abc import Callable, Collection
 from contextlib import closing
 from pathlib import Path
 
 RETENTION_SECONDS = 90 * 86400
+RETRY_S = 3600                       # база занята или ошибка — следующая попытка через час
+
+logger = logging.getLogger("polybot.retention")
 
 
-def clean_sqlite(path: Path, *, apply: bool = False, now: float | None = None) -> dict[str, int]:
-    cutoff = (time.time() if now is None else now) - RETENTION_SECONDS
+def clean_sqlite(path: Path, *, apply: bool = False, now: float | None = None,
+                 retention_s: float = RETENTION_SECONDS, skip_sessions: Collection[str] = (),
+                 busy_timeout_s: float = 5.0) -> dict[str, int]:
+    """`skip_sessions` — чаты, у которых сейчас идёт ход: их состояние не трогаем, иначе ход
+    сохранит прочитанное до очистки состояние поверх. Они дочищаются при следующем запуске."""
+    cutoff = (time.time() if now is None else now) - retention_s
+    skip = set(skip_sessions)
     mode = "rw" if apply else "ro"
-    with closing(sqlite3.connect(f"{path.resolve().as_uri()}?mode={mode}", uri=True)) as db, db:
+    with closing(sqlite3.connect(f"{path.resolve().as_uri()}?mode={mode}", uri=True,
+                                 timeout=busy_timeout_s)) as db, db:
         if apply:
             db.execute("BEGIN IMMEDIATE")
         else:
@@ -48,7 +64,13 @@ def clean_sqlite(path: Path, *, apply: bool = False, now: float | None = None) -
         for table, condition in conditions.items():
             if table not in tables:
                 continue
-            if apply:
+            if table == "sessions" and skip:
+                ids = [r[0] for r in db.execute(f"SELECT session_id FROM sessions WHERE {condition}", params)
+                       if r[0] not in skip]
+                if apply:
+                    db.executemany("DELETE FROM sessions WHERE session_id = ?", [(i,) for i in ids])
+                counts[table] = len(ids)
+            elif apply:
                 counts[table] = db.execute(f"DELETE FROM {table} WHERE {condition}", params).rowcount
             else:
                 counts[table] = db.execute(f"SELECT COUNT(*) FROM {table} WHERE {condition}", params).fetchone()[0]
@@ -56,6 +78,8 @@ def clean_sqlite(path: Path, *, apply: bool = False, now: float | None = None) -
         counts["sessions_trimmed"] = 0
         rows = db.execute("SELECT session_id, state FROM sessions WHERE updated_at > ?", (cutoff,)).fetchall()
         for session_id, raw in rows:
+            if session_id in skip:
+                continue
             state = json.loads(raw)
             history = state.get("history", [])
             kept = [turn for turn in history if turn.get("ts", 0.0) > cutoff]
@@ -79,6 +103,28 @@ def clean_sqlite(path: Path, *, apply: bool = False, now: float | None = None) -
                 db.execute("UPDATE sessions SET state = ? WHERE session_id = ?",
                            (json.dumps(state, ensure_ascii=False), session_id))
     return counts
+
+
+async def retention_loop(path: Path, busy_sessions: Callable[[], Collection[str]], *,
+                         interval_s: float = 86400, retention_s: float = RETENTION_SECONDS) -> None:
+    """Задача в процессе бота: очистка при запуске и затем раз в `interval_s`.
+
+    `clean_sqlite` вызывается прямо в цикле событий, без потока: пока она идёт, другие корутины
+    не выполняются, и список занятых чатов (`busy_sessions`) не меняется до конца очистки."""
+    while True:
+        delay = interval_s
+        try:
+            counts = clean_sqlite(path, apply=True, retention_s=retention_s,
+                                  skip_sessions=busy_sessions(), busy_timeout_s=2.0)
+            logger.info("очистка базы", extra={"event": "retention", "days": round(retention_s / 86400),
+                                               **counts})
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:                     # noqa: BLE001 — сбой очистки не роняет бот
+            delay = min(interval_s, RETRY_S)
+            logger.warning("очистка базы не выполнена", extra={"event": "retention_failed",
+                                                              "error": type(exc).__name__})
+        await asyncio.sleep(delay)
 
 
 def main() -> None:

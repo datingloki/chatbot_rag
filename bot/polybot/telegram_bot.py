@@ -27,6 +27,7 @@ from polybot import texts
 from polybot.bot import Bot, SessionStore
 from polybot.schemas import Response
 from polybot.logs import setup_logging
+from polybot.retention import retention_loop
 from polybot.watchdog import heartbeat_loop
 from polybot.settings import BOT_DIR, Settings
 from polybot.tracing import check_pilot_config, hash_id
@@ -339,6 +340,16 @@ def build_dispatcher(core: Bot, allowed: set[int]):
     return dp
 
 
+def start_retention(settings: Settings, core: Bot) -> asyncio.Task | None:
+    """Автоочистка SQLite старше срока (C08, design doc 12.2): при запуске и раз в сутки."""
+    cfg = settings.storage
+    if cfg.backend != "sqlite" or cfg.retention_days <= 0 or cfg.retention_interval_s <= 0:
+        return None
+    return asyncio.create_task(retention_loop(
+        cfg.sqlite_path, core.busy_sessions, interval_s=cfg.retention_interval_s,
+        retention_s=cfg.retention_days * 86400))
+
+
 async def main() -> None:
     from aiogram import Bot as TgBot
     from aiogram.types import BotCommand
@@ -363,10 +374,13 @@ async def main() -> None:
                                       "tracing": core.services.tracer.enabled})
     # сердцебиение для сторожа (polybot.watchdog): бот жив и Bot API доступен
     beat = asyncio.create_task(heartbeat_loop(tg, interval_s=settings.alerts.heartbeat_interval_s))
+    cleanup = start_retention(settings, core)
     try:
         await build_dispatcher(core, allowed).start_polling(tg)
     finally:
         beat.cancel()
+        if cleanup:
+            cleanup.cancel()
         await tg.session.close()
         core.services.tracer.flush()
         close = getattr(core.services.retriever, "close", None)

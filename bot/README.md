@@ -245,12 +245,19 @@ docker compose --profile observability up -d          # Langfuse → http://loca
 - **Реплей:** `python -m harness.replay --run <папка прогона> [--trace id] [--set key=value]` или
   `--langfuse <trace_id>` — ход по записанным ответам инструментов, без сети.
 
-**Срок хранения 90 дней (C08)** — `ops/retention.sh` раз в сутки: SQLite (`polybot.retention`),
-трейсы Langfuse (`polybot.langfuse_retention`), сырые события в MinIO (`mc rm --older-than 90d`:
-удаление трейса через API не трогает пачки OTel в `events/otel/…`). Cron на сервере пилота:
+**Срок хранения 90 дней (C08).** SQLite бот чистит сам: при запуске и затем раз в сутки удаляет
+записи старше 90 дней из `sessions`, `turns`, `feedback`, `solved_events`, `repeat_events`,
+`handoff_requests` и обрезает старые реплики в истории чатов (`polybot.retention`, событие `retention`
+в логе). Чат, в котором в этот момент идёт ход, пропускается до следующего запуска. Настройки —
+`STORAGE__RETENTION_DAYS` (90) и `STORAGE__RETENTION_INTERVAL_S` (86400; 0 — выключить). Вручную:
+`python -m polybot.retention data/polybot.sqlite3 [--apply]`.
+
+Трейсы Langfuse (`polybot.langfuse_retention`) и сырые события в MinIO (`mc rm --older-than 90d`:
+удаление трейса через API не трогает пачки OTel в `events/otel/…`) — `ops/retention.sh` раз в сутки.
+Cron на сервере пилота:
 
 ```cron
-30 3 * * * POLYBOT_SERVICE=polybot /opt/chatbot_rag/bot/ops/retention.sh >> /var/log/polybot-retention.log 2>&1
+30 3 * * * /opt/chatbot_rag/bot/ops/retention.sh >> /var/log/polybot-retention.log 2>&1
 ```
 
 **Перед пилотом:** `TRACING__ENVIRONMENT=pilot` и свои ключи `TRACING__PUBLIC_KEY/SECRET_KEY` — с

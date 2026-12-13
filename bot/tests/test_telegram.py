@@ -214,3 +214,32 @@ def test_thumbs_up_closes_the_problem_thumbs_down_does_not(tmp_path):
     rows = bot.store._db.execute("SELECT trace_id, session_id FROM solved_events").fetchall()
     assert rows == [(up.trace_id, "u")]
     assert bot.store.feedback_summary()["up"] == 1 and bot.store.feedback_summary()["down"] == 1
+
+
+def test_bot_reports_busy_sessions():
+    import asyncio
+
+    from polybot.bot import Bot
+
+    bot = Bot.__new__(Bot)
+    from collections import defaultdict
+    bot._locks = defaultdict(asyncio.Lock)
+
+    async def run():
+        await bot._locks["tg:1"].acquire()
+        bot._locks["tg:2"]
+        return bot.busy_sessions()
+
+    assert asyncio.run(run()) == {"tg:1"}
+
+
+def test_retention_task_is_off_for_memory_store_or_zero_interval(monkeypatch):
+    from polybot.settings import Settings
+    from polybot.telegram_bot import start_retention
+
+    s = Settings(_env_file=None)
+    s.storage.backend = "memory"
+    assert start_retention(s, object()) is None
+    s.storage.backend = "sqlite"
+    s.storage.retention_interval_s = 0
+    assert start_retention(s, object()) is None
