@@ -1,0 +1,73 @@
+{
+  "run_id": "run_rag_canary_20261213_125130",
+  "system": "rag",
+  "set": "canary",
+  "set_file": "dev set/dev_300_balanced.jsonl",
+  "set_sha256": "0e2d19952d74a9ca",
+  "n_cases": 60,
+  "repeat": 3,
+  "concurrency": 4,
+  "filters": {
+    "limit": null,
+    "classes": null
+  },
+  "note": "шаг4: yandexgpt-lite",
+  "git": {
+    "sha": "5989a1a",
+    "branch": "kt4",
+    "dirty": true
+  },
+  "system_info": {
+    "system": "rag",
+    "llm": {
+      "base_url": "https://ai.api.cloud.yandex.net/v1",
+      "model": "gpt://b1gbpt62k4bpv318rohv/yandexgpt-lite/latest",
+      "temperature": 0.1,
+      "seed": null,
+      "max_tokens": 700,
+      "reasoning_effort": "",
+      "response_format": "json_schema",
+      "price_rub_per_1k": [
+        0.2,
+        0.2
+      ]
+    },
+    "prompt_version": "generate_v1@720d29118c45",
+    "langfuse_prompt": {
+      "name": "generate",
+      "version": 2
+    },
+    "classifier_version": "domain_clf@af2270fb475f",
+    "index_version": "polygraphy_kb@bac559605ae1",
+    "retrieval": {
+      "dense_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "top_k": 5,
+      "prefetch_k": 30,
+      "mode": "hybrid",
+      "bm25_weight": 2.0,
+      "title_weight": 1.0,
+      "omnidesk_k": 2,
+      "min_score": 0.5,
+      "min_chunk_score": 0.3
+    },
+    "limits": {
+      "max_input_chars": 2000,
+      "max_clarifications": 5,
+      "problem_ttl_s": 86400.0,
+      "max_steps": 10,
+      "turn_deadline_s": 25.0,
+      "history_turns": 4,
+      "history_chars_per_turn": 500,
+      "prompt_max_tokens": 6000
+    },
+    "graph_sha256": "4daf800c5474",
+    "tracing": {
+      "langfuse": "http://localhost:3000",
+      "environment": "harness"
+    }
+  },
+  "started_at": "2026-12-13T12:51:30+0300",
+  "finished_at": "2026-12-13T12:52:43+0300",
+  "duration_s": 72.8,
+  "cost_rub": 60.819
+}

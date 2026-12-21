@@ -1,0 +1,46 @@
+{
+  "version": "a0be7c38974c",
+  "collection": "exp_minilm_tokens_128",
+  "schema": 2,
+  "dense_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "chunk_chars": 900,
+  "chunk_overlap": 150,
+  "sources": [
+    "faq",
+    "manual",
+    "omnidesk"
+  ],
+  "files": {
+    "faq_articles.jsonl": "6309ee878c37a9e7",
+    "faq_license_install_articles.jsonl": "a2c5f90c6941bbb5",
+    "manual_unf8_poly2_3.0.docx": "ad6bd6331402920c",
+    "omnidesk_cases.jsonl": "1433a6ca01b3a10f"
+  },
+  "avgdl": 48.16906557002513,
+  "title_avgdl": 11.211217729038154,
+  "vectors": [
+    "dense",
+    "bm25",
+    "title_bm25"
+  ],
+  "dim": 384,
+  "documents": {
+    "faq": 100,
+    "manual": 314,
+    "omnidesk": 1292
+  },
+  "chunks": {
+    "faq": 831,
+    "manual": 1624,
+    "omnidesk": 6299
+  },
+  "total_chunks": 8754,
+  "built_at": "2026-12-10T16:35:41+0300",
+  "build_seconds": 243.0,
+  "token_chunking": {
+    "budget": 128,
+    "overlap": 20,
+    "tokenizer_sha256": "fa685fc160bbdbab64058d4fc91b60e62d207e8dc60b9af5c002c5ab946ded00",
+    "algorithm": "full embedding text, offset windows v1"
+  }
+}

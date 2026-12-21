@@ -1,0 +1,24 @@
+id: S3b
+title: Лимит уточнений исчерпан — шестого уточнения нет, консультант
+requirement: сценарий упирается в бюджет — поведение на исчерпании
+contract: [C04, C06]
+# Бюджет — уточняющие сообщения на проблему (C04, 5 в боте), общий для уточнения домена и
+# «в базе нет ответа». Чтобы дойти до исчерпания без LLM и без правила `no_evidence_after_clarify`
+# (S3), лимит на время сценария — 1: первое уточнение (домен) тратит весь бюджет, на следующем
+# ходе опоры нет, и вместо второго уточнения бот предлагает консультанта.
+limits: {max_clarifications: 1}
+turns:
+  - user: "Помогите, у нас проблема"
+    expect: {kind: clarify, reason: domain_unclear, pending: domain, clarifications: 1}
+  - user: "ну это"
+    expect:
+      kind: handoff
+      reason: no_evidence_clarify_limit
+      must_contain: ["консультант"]
+      must_not_contain: ["заявка создана", "Уточните"]
+      clarifications: 0
+      pending: null
+      llm_called: false
+  - user: "Как учесть замену материала после расчета заказа?"
+    llm: '{"type": "answer", "text": "Замените материал на закладке «Материалы» расчета заказа.", "cited_chunk_ids": ["faq:poly2-261#0"]}'
+    expect: {kind: answer, sources_any: ["faq:poly2-261"], clarifications: 0}

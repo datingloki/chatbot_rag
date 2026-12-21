@@ -1,0 +1,81 @@
+{
+  "id": "S1",
+  "title": "Уточнение редакции, затем ответ",
+  "requirement": "второй шаг зависит от результата первого",
+  "contract": [
+    "C04",
+    "C02",
+    "C03"
+  ],
+  "faults": [],
+  "passed": true,
+  "turns": [
+    {
+      "turn": 1,
+      "user": "Как обновить Полиграфию до нового релиза?",
+      "expect": {
+        "kind": "clarify",
+        "pending": "question",
+        "clarifications": 1
+      },
+      "kind": "clarify",
+      "reason": "question_unclear",
+      "text": "Уточните, пожалуйста, о какой именно конфигурации идет речь: \"1С:Полиграфия 2\" (на базе 1С:УНФ) или \"1С Полиграфия 2 Модуль для 1С:ERP\"? Процесс обновления для этих продуктов различается.",
+      "sources": [],
+      "path": [
+        "input_check",
+        "domain",
+        "retrieve",
+        "evidence_gate",
+        "generate",
+        "validate",
+        "final"
+      ],
+      "clarifications": 1,
+      "pending": "question",
+      "llm_calls": 1,
+      "handoff_calls": 0,
+      "latency_ms": 1666.8,
+      "cost_rub": 0.54,
+      "failures": []
+    },
+    {
+      "turn": 2,
+      "user": "У нас модуль Полиграфия для 1С:ERP",
+      "expect": {
+        "kind": "answer",
+        "sources_any": [
+          "faq:poly2-181"
+        ],
+        "prompt_must_contain": [
+          "Как обновить Полиграфию до нового релиза"
+        ],
+        "pending": null,
+        "clarifications": 1
+      },
+      "kind": "answer",
+      "reason": "grounded_answer",
+      "text": "Обновление модуля «1С:Полиграфия 2» для 1С:ERP выполняется в два этапа. Сначала обновляется базовая конфигурация 1С:ERP, а затем — сам модуль Полиграфии.\n\n1. Обновите конфигурацию «1С:ERP Управление предприятием 2» до актуальной версии, совместимой с новой версией модуля Полиграфии. Для этого используйте режим «Обновление конфигураций» и файл обновлений 1Cv8.cfu, который находится в каталоге шаблонов 1centerprise202_4_4_124.\n2. Обновите сам модуль «1С Полиграфия 2 Модуль для 1С ERP». Для этого также используйте режим «Обновление конфигураций» и файл 1Cv8.cfu из каталога шаблонов ArmexPoligrafiyaERP2_4_4_124.\n\nПеред началом обновлений обязательно сделайте резервную копию информационной базы.",
+      "sources": [
+        "faq:poly2-181"
+      ],
+      "path": [
+        "input_check",
+        "domain",
+        "retrieve",
+        "evidence_gate",
+        "generate",
+        "validate",
+        "final"
+      ],
+      "clarifications": 1,
+      "pending": null,
+      "llm_calls": 1,
+      "handoff_calls": 0,
+      "latency_ms": 7140.27,
+      "cost_rub": 0.6306,
+      "failures": []
+    }
+  ],
+  "file": "harness/scenarios/s1_clarify_then_answer.yaml"
+}

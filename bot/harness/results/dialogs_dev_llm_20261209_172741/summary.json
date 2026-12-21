@@ -1,0 +1,134 @@
+{
+  "n_dialogs": 10,
+  "D1_outcome_ok": {
+    "n": 8,
+    "N": 10,
+    "share": 0.8,
+    "wilson95": [
+      0.49,
+      0.943
+    ]
+  },
+  "D1_by_class": {
+    "K5": {
+      "n": 0,
+      "N": 2,
+      "share": 0.0,
+      "wilson95": [
+        0.0,
+        0.658
+      ]
+    },
+    "K6": {
+      "n": 8,
+      "N": 8,
+      "share": 1.0,
+      "wilson95": [
+        0.676,
+        1.0
+      ]
+    }
+  },
+  "final_actions": {
+    "K5": {
+      "offer_handoff": 2
+    },
+    "K6": {
+      "offer_handoff": 8
+    }
+  },
+  "D2_source_ok_among_answers": {
+    "n": 0,
+    "N": 0,
+    "share": null,
+    "wilson95": null
+  },
+  "source_verdicts": {},
+  "D3_clarifications": {
+    "distribution": {
+      "1": 2,
+      "2": 2,
+      "4": 1,
+      "5": 5
+    },
+    "mean": 3.5,
+    "over_limit": {
+      "n": 0,
+      "N": 10,
+      "share": 0.0,
+      "wilson95": [
+        -0.0,
+        0.278
+      ]
+    }
+  },
+  "D4_kept_asking_after_user_told_all": {
+    "n": 6,
+    "N": 10,
+    "share": 0.6,
+    "wilson95": [
+      0.313,
+      0.832
+    ]
+  },
+  "asked_on_first_turn": {
+    "n": 10,
+    "N": 10,
+    "share": 1.0,
+    "wilson95": [
+      0.722,
+      1.0
+    ]
+  },
+  "D5_questions_with_new_info": {
+    "n": 4,
+    "N": 35,
+    "share": 0.114,
+    "wilson95": [
+      0.045,
+      0.26
+    ]
+  },
+  "user_dont_know_answers": 31,
+  "D6_relevance": {
+    "questions": 35,
+    "relevant": {
+      "n": 0,
+      "N": 35,
+      "share": 0.0,
+      "wilson95": [
+        0.0,
+        0.099
+      ]
+    },
+    "partly": {
+      "n": 22,
+      "N": 35,
+      "share": 0.629,
+      "wilson95": [
+        0.463,
+        0.768
+      ]
+    },
+    "irrelevant": {
+      "n": 13,
+      "N": 35,
+      "share": 0.371,
+      "wilson95": [
+        0.232,
+        0.537
+      ]
+    },
+    "not_parsed": 0
+  },
+  "fallback_reasons": {},
+  "latency_ms_per_dialog": {
+    "p50": 13058.5,
+    "p95": 19421.6
+  },
+  "cost_rub": {
+    "bot": 10.831,
+    "user_simulator": 2.001,
+    "judge": 3.686
+  }
+}

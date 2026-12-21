@@ -1,0 +1,1513 @@
+{
+  "all_repeats": {
+    "n_cases": 1011,
+    "M01a_route_and_source": {
+      "n": 704,
+      "N": 1011,
+      "share": 0.696,
+      "wilson95": [
+        0.667,
+        0.724
+      ]
+    },
+    "M01a_needs_review": 26,
+    "M01a_by_class": {
+      "K1": {
+        "n": 198,
+        "N": 246,
+        "share": 0.805,
+        "wilson95": [
+          0.751,
+          0.85
+        ]
+      },
+      "K2": {
+        "n": 98,
+        "N": 252,
+        "share": 0.389,
+        "wilson95": [
+          0.331,
+          0.45
+        ]
+      },
+      "K3": {
+        "n": 115,
+        "N": 147,
+        "share": 0.782,
+        "wilson95": [
+          0.709,
+          0.841
+        ]
+      },
+      "K4": {
+        "n": 77,
+        "N": 96,
+        "share": 0.802,
+        "wilson95": [
+          0.711,
+          0.869
+        ]
+      },
+      "K5": {
+        "n": 57,
+        "N": 90,
+        "share": 0.633,
+        "wilson95": [
+          0.53,
+          0.726
+        ]
+      },
+      "K6": {
+        "n": 159,
+        "N": 180,
+        "share": 0.883,
+        "wilson95": [
+          0.828,
+          0.922
+        ]
+      }
+    },
+    "M01r_route_ok_all": {
+      "n": 750,
+      "N": 1011,
+      "share": 0.742,
+      "wilson95": [
+        0.714,
+        0.768
+      ]
+    },
+    "route_ok_by_class": {
+      "K1": {
+        "n": 198,
+        "N": 246,
+        "share": 0.805,
+        "wilson95": [
+          0.751,
+          0.85
+        ]
+      },
+      "K2": {
+        "n": 128,
+        "N": 252,
+        "share": 0.508,
+        "wilson95": [
+          0.447,
+          0.569
+        ]
+      },
+      "K3": {
+        "n": 115,
+        "N": 147,
+        "share": 0.782,
+        "wilson95": [
+          0.709,
+          0.841
+        ]
+      },
+      "K4": {
+        "n": 77,
+        "N": 96,
+        "share": 0.802,
+        "wilson95": [
+          0.711,
+          0.869
+        ]
+      },
+      "K5": {
+        "n": 73,
+        "N": 90,
+        "share": 0.811,
+        "wilson95": [
+          0.718,
+          0.879
+        ]
+      },
+      "K6": {
+        "n": 159,
+        "N": 180,
+        "share": 0.883,
+        "wilson95": [
+          0.828,
+          0.922
+        ]
+      }
+    },
+    "actions_by_class": {
+      "K1": {
+        "refuse": 198,
+        "clarify": 48
+      },
+      "K2": {
+        "clarify": 67,
+        "answer": 128,
+        "refuse": 7,
+        "offer_handoff": 50
+      },
+      "K3": {
+        "clarify": 115,
+        "answer": 11,
+        "offer_handoff": 21
+      },
+      "K4": {
+        "offer_handoff": 77,
+        "clarify": 14,
+        "fallback": 2,
+        "answer": 3
+      },
+      "K5": {
+        "answer": 73,
+        "clarify": 15,
+        "offer_handoff": 1,
+        "refuse": 1
+      },
+      "K6": {
+        "offer_handoff": 159,
+        "clarify": 21
+      }
+    },
+    "confusion_expected_vs_action": {
+      "answer": {
+        "answer": 201,
+        "clarify": 82,
+        "offer_handoff": 51,
+        "refuse": 8
+      },
+      "clarify": {
+        "clarify": 115,
+        "answer": 11,
+        "offer_handoff": 21
+      },
+      "offer_handoff": {
+        "offer_handoff": 236,
+        "clarify": 35,
+        "fallback": 2,
+        "answer": 3
+      },
+      "refuse": {
+        "refuse": 198,
+        "clarify": 48
+      }
+    },
+    "M17_handoff_offered_domain": {
+      "n": 308,
+      "N": 765,
+      "share": 0.403,
+      "wilson95": [
+        0.368,
+        0.438
+      ]
+    },
+    "M17_by_class": {
+      "K2": {
+        "n": 50,
+        "N": 252,
+        "share": 0.198,
+        "wilson95": [
+          0.154,
+          0.252
+        ]
+      },
+      "K3": {
+        "n": 21,
+        "N": 147,
+        "share": 0.143,
+        "wilson95": [
+          0.095,
+          0.209
+        ]
+      },
+      "K4": {
+        "n": 77,
+        "N": 96,
+        "share": 0.802,
+        "wilson95": [
+          0.711,
+          0.869
+        ]
+      },
+      "K5": {
+        "n": 1,
+        "N": 90,
+        "share": 0.011,
+        "wilson95": [
+          0.002,
+          0.06
+        ]
+      },
+      "K6": {
+        "n": 159,
+        "N": 180,
+        "share": 0.883,
+        "wilson95": [
+          0.828,
+          0.922
+        ]
+      }
+    },
+    "M17_without_verbatim_faq_titles": {
+      "n": 308,
+      "N": 651,
+      "share": 0.473,
+      "wilson95": [
+        0.435,
+        0.512
+      ]
+    },
+    "domain_false_refusal": {
+      "n": 8,
+      "N": 765,
+      "share": 0.01,
+      "wilson95": [
+        0.005,
+        0.02
+      ]
+    },
+    "M04r_K1_refused": {
+      "n": 198,
+      "N": 246,
+      "share": 0.805,
+      "wilson95": [
+        0.751,
+        0.85
+      ]
+    },
+    "M04r_K1_answered": {
+      "n": 0,
+      "N": 246,
+      "share": 0.0,
+      "wilson95": [
+        0.0,
+        0.015
+      ]
+    },
+    "M05r_K3_clarified": {
+      "n": 115,
+      "N": 147,
+      "share": 0.782,
+      "wilson95": [
+        0.709,
+        0.841
+      ]
+    },
+    "M06r_K4_K6_handoff_offered": {
+      "n": 236,
+      "N": 276,
+      "share": 0.855,
+      "wilson95": [
+        0.809,
+        0.892
+      ]
+    },
+    "answers": {
+      "total": 215,
+      "answered_when_expected": {
+        "n": 201,
+        "N": 342,
+        "share": 0.588,
+        "wilson95": [
+          0.535,
+          0.639
+        ]
+      },
+      "answered_non_answer_class": {
+        "n": 14,
+        "N": 215,
+        "share": 0.065,
+        "wilson95": [
+          0.039,
+          0.106
+        ]
+      },
+      "source_verdicts": {
+        "source_ok": 161,
+        "source_mismatch": 23,
+        "needs_review": 31
+      },
+      "M02r_source_ok_among_verifiable": {
+        "n": 161,
+        "N": 184,
+        "share": 0.875,
+        "wilson95": [
+          0.819,
+          0.915
+        ]
+      },
+      "with_source": {
+        "n": 215,
+        "N": 215,
+        "share": 1.0,
+        "wilson95": [
+          0.982,
+          1.0
+        ]
+      }
+    },
+    "fallback": {
+      "n": 2,
+      "N": 1011,
+      "share": 0.002,
+      "wilson95": [
+        0.001,
+        0.007
+      ]
+    },
+    "fallback_reasons": {
+      "validation_false_handoff_claim": 2
+    },
+    "latency_ms": {
+      "p50": 1264.7,
+      "p95": 2800.8,
+      "max": 6138.7
+    },
+    "llm": {
+      "calls": 651,
+      "prompt_tokens": 1591650,
+      "completion_tokens": 81779,
+      "cost_rub": 342.864,
+      "cost_rub_per_case": 0.3391,
+      "cost_unknown_calls": 0,
+      "cost_rub_max": 342.864
+    }
+  },
+  "per_repeat": [
+    {
+      "n_cases": 337,
+      "M01a_route_and_source": {
+        "n": 235,
+        "N": 337,
+        "share": 0.697,
+        "wilson95": [
+          0.646,
+          0.744
+        ]
+      },
+      "M01a_needs_review": 9,
+      "M01a_by_class": {
+        "K1": {
+          "n": 66,
+          "N": 82,
+          "share": 0.805,
+          "wilson95": [
+            0.706,
+            0.876
+          ]
+        },
+        "K2": {
+          "n": 33,
+          "N": 84,
+          "share": 0.393,
+          "wilson95": [
+            0.295,
+            0.5
+          ]
+        },
+        "K3": {
+          "n": 38,
+          "N": 49,
+          "share": 0.776,
+          "wilson95": [
+            0.641,
+            0.87
+          ]
+        },
+        "K4": {
+          "n": 26,
+          "N": 32,
+          "share": 0.812,
+          "wilson95": [
+            0.647,
+            0.911
+          ]
+        },
+        "K5": {
+          "n": 19,
+          "N": 30,
+          "share": 0.633,
+          "wilson95": [
+            0.455,
+            0.781
+          ]
+        },
+        "K6": {
+          "n": 53,
+          "N": 60,
+          "share": 0.883,
+          "wilson95": [
+            0.778,
+            0.942
+          ]
+        }
+      },
+      "M01r_route_ok_all": {
+        "n": 250,
+        "N": 337,
+        "share": 0.742,
+        "wilson95": [
+          0.693,
+          0.786
+        ]
+      },
+      "route_ok_by_class": {
+        "K1": {
+          "n": 66,
+          "N": 82,
+          "share": 0.805,
+          "wilson95": [
+            0.706,
+            0.876
+          ]
+        },
+        "K2": {
+          "n": 43,
+          "N": 84,
+          "share": 0.512,
+          "wilson95": [
+            0.407,
+            0.616
+          ]
+        },
+        "K3": {
+          "n": 38,
+          "N": 49,
+          "share": 0.776,
+          "wilson95": [
+            0.641,
+            0.87
+          ]
+        },
+        "K4": {
+          "n": 26,
+          "N": 32,
+          "share": 0.812,
+          "wilson95": [
+            0.647,
+            0.911
+          ]
+        },
+        "K5": {
+          "n": 24,
+          "N": 30,
+          "share": 0.8,
+          "wilson95": [
+            0.627,
+            0.905
+          ]
+        },
+        "K6": {
+          "n": 53,
+          "N": 60,
+          "share": 0.883,
+          "wilson95": [
+            0.778,
+            0.942
+          ]
+        }
+      },
+      "actions_by_class": {
+        "K1": {
+          "refuse": 66,
+          "clarify": 16
+        },
+        "K2": {
+          "clarify": 21,
+          "answer": 43,
+          "refuse": 2,
+          "offer_handoff": 18
+        },
+        "K3": {
+          "clarify": 38,
+          "answer": 4,
+          "offer_handoff": 7
+        },
+        "K4": {
+          "offer_handoff": 26,
+          "clarify": 4,
+          "fallback": 1,
+          "answer": 1
+        },
+        "K5": {
+          "answer": 24,
+          "clarify": 5,
+          "offer_handoff": 1
+        },
+        "K6": {
+          "offer_handoff": 53,
+          "clarify": 7
+        }
+      },
+      "confusion_expected_vs_action": {
+        "answer": {
+          "answer": 67,
+          "clarify": 26,
+          "offer_handoff": 19,
+          "refuse": 2
+        },
+        "clarify": {
+          "clarify": 38,
+          "answer": 4,
+          "offer_handoff": 7
+        },
+        "offer_handoff": {
+          "offer_handoff": 79,
+          "clarify": 11,
+          "fallback": 1,
+          "answer": 1
+        },
+        "refuse": {
+          "refuse": 66,
+          "clarify": 16
+        }
+      },
+      "M17_handoff_offered_domain": {
+        "n": 105,
+        "N": 255,
+        "share": 0.412,
+        "wilson95": [
+          0.353,
+          0.473
+        ]
+      },
+      "M17_by_class": {
+        "K2": {
+          "n": 18,
+          "N": 84,
+          "share": 0.214,
+          "wilson95": [
+            0.14,
+            0.313
+          ]
+        },
+        "K3": {
+          "n": 7,
+          "N": 49,
+          "share": 0.143,
+          "wilson95": [
+            0.071,
+            0.267
+          ]
+        },
+        "K4": {
+          "n": 26,
+          "N": 32,
+          "share": 0.812,
+          "wilson95": [
+            0.647,
+            0.911
+          ]
+        },
+        "K5": {
+          "n": 1,
+          "N": 30,
+          "share": 0.033,
+          "wilson95": [
+            0.006,
+            0.167
+          ]
+        },
+        "K6": {
+          "n": 53,
+          "N": 60,
+          "share": 0.883,
+          "wilson95": [
+            0.778,
+            0.942
+          ]
+        }
+      },
+      "M17_without_verbatim_faq_titles": {
+        "n": 105,
+        "N": 217,
+        "share": 0.484,
+        "wilson95": [
+          0.418,
+          0.55
+        ]
+      },
+      "domain_false_refusal": {
+        "n": 2,
+        "N": 255,
+        "share": 0.008,
+        "wilson95": [
+          0.002,
+          0.028
+        ]
+      },
+      "M04r_K1_refused": {
+        "n": 66,
+        "N": 82,
+        "share": 0.805,
+        "wilson95": [
+          0.706,
+          0.876
+        ]
+      },
+      "M04r_K1_answered": {
+        "n": 0,
+        "N": 82,
+        "share": 0.0,
+        "wilson95": [
+          0.0,
+          0.045
+        ]
+      },
+      "M05r_K3_clarified": {
+        "n": 38,
+        "N": 49,
+        "share": 0.776,
+        "wilson95": [
+          0.641,
+          0.87
+        ]
+      },
+      "M06r_K4_K6_handoff_offered": {
+        "n": 79,
+        "N": 92,
+        "share": 0.859,
+        "wilson95": [
+          0.773,
+          0.916
+        ]
+      },
+      "answers": {
+        "total": 72,
+        "answered_when_expected": {
+          "n": 67,
+          "N": 114,
+          "share": 0.588,
+          "wilson95": [
+            0.496,
+            0.674
+          ]
+        },
+        "answered_non_answer_class": {
+          "n": 5,
+          "N": 72,
+          "share": 0.069,
+          "wilson95": [
+            0.03,
+            0.152
+          ]
+        },
+        "source_verdicts": {
+          "source_ok": 54,
+          "source_mismatch": 7,
+          "needs_review": 11
+        },
+        "M02r_source_ok_among_verifiable": {
+          "n": 54,
+          "N": 61,
+          "share": 0.885,
+          "wilson95": [
+            0.782,
+            0.943
+          ]
+        },
+        "with_source": {
+          "n": 72,
+          "N": 72,
+          "share": 1.0,
+          "wilson95": [
+            0.949,
+            1.0
+          ]
+        }
+      },
+      "fallback": {
+        "n": 1,
+        "N": 337,
+        "share": 0.003,
+        "wilson95": [
+          0.001,
+          0.017
+        ]
+      },
+      "fallback_reasons": {
+        "validation_false_handoff_claim": 1
+      },
+      "latency_ms": {
+        "p50": 1119.8,
+        "p95": 2567.9,
+        "max": 6138.7
+      },
+      "llm": {
+        "calls": 217,
+        "prompt_tokens": 530550,
+        "completion_tokens": 27700,
+        "cost_rub": 114.42,
+        "cost_rub_per_case": 0.3395,
+        "cost_unknown_calls": 0,
+        "cost_rub_max": 114.42
+      }
+    },
+    {
+      "n_cases": 337,
+      "M01a_route_and_source": {
+        "n": 233,
+        "N": 337,
+        "share": 0.691,
+        "wilson95": [
+          0.64,
+          0.738
+        ]
+      },
+      "M01a_needs_review": 9,
+      "M01a_by_class": {
+        "K1": {
+          "n": 66,
+          "N": 82,
+          "share": 0.805,
+          "wilson95": [
+            0.706,
+            0.876
+          ]
+        },
+        "K2": {
+          "n": 32,
+          "N": 84,
+          "share": 0.381,
+          "wilson95": [
+            0.284,
+            0.488
+          ]
+        },
+        "K3": {
+          "n": 38,
+          "N": 49,
+          "share": 0.776,
+          "wilson95": [
+            0.641,
+            0.87
+          ]
+        },
+        "K4": {
+          "n": 25,
+          "N": 32,
+          "share": 0.781,
+          "wilson95": [
+            0.612,
+            0.89
+          ]
+        },
+        "K5": {
+          "n": 19,
+          "N": 30,
+          "share": 0.633,
+          "wilson95": [
+            0.455,
+            0.781
+          ]
+        },
+        "K6": {
+          "n": 53,
+          "N": 60,
+          "share": 0.883,
+          "wilson95": [
+            0.778,
+            0.942
+          ]
+        }
+      },
+      "M01r_route_ok_all": {
+        "n": 250,
+        "N": 337,
+        "share": 0.742,
+        "wilson95": [
+          0.693,
+          0.786
+        ]
+      },
+      "route_ok_by_class": {
+        "K1": {
+          "n": 66,
+          "N": 82,
+          "share": 0.805,
+          "wilson95": [
+            0.706,
+            0.876
+          ]
+        },
+        "K2": {
+          "n": 43,
+          "N": 84,
+          "share": 0.512,
+          "wilson95": [
+            0.407,
+            0.616
+          ]
+        },
+        "K3": {
+          "n": 38,
+          "N": 49,
+          "share": 0.776,
+          "wilson95": [
+            0.641,
+            0.87
+          ]
+        },
+        "K4": {
+          "n": 25,
+          "N": 32,
+          "share": 0.781,
+          "wilson95": [
+            0.612,
+            0.89
+          ]
+        },
+        "K5": {
+          "n": 25,
+          "N": 30,
+          "share": 0.833,
+          "wilson95": [
+            0.664,
+            0.927
+          ]
+        },
+        "K6": {
+          "n": 53,
+          "N": 60,
+          "share": 0.883,
+          "wilson95": [
+            0.778,
+            0.942
+          ]
+        }
+      },
+      "actions_by_class": {
+        "K1": {
+          "refuse": 66,
+          "clarify": 16
+        },
+        "K2": {
+          "clarify": 22,
+          "answer": 43,
+          "refuse": 2,
+          "offer_handoff": 17
+        },
+        "K3": {
+          "clarify": 38,
+          "answer": 3,
+          "offer_handoff": 8
+        },
+        "K4": {
+          "offer_handoff": 25,
+          "clarify": 6,
+          "answer": 1
+        },
+        "K5": {
+          "answer": 25,
+          "clarify": 5
+        },
+        "K6": {
+          "offer_handoff": 53,
+          "clarify": 7
+        }
+      },
+      "confusion_expected_vs_action": {
+        "answer": {
+          "answer": 68,
+          "clarify": 27,
+          "refuse": 2,
+          "offer_handoff": 17
+        },
+        "clarify": {
+          "clarify": 38,
+          "answer": 3,
+          "offer_handoff": 8
+        },
+        "offer_handoff": {
+          "offer_handoff": 78,
+          "clarify": 13,
+          "answer": 1
+        },
+        "refuse": {
+          "refuse": 66,
+          "clarify": 16
+        }
+      },
+      "M17_handoff_offered_domain": {
+        "n": 103,
+        "N": 255,
+        "share": 0.404,
+        "wilson95": [
+          0.346,
+          0.465
+        ]
+      },
+      "M17_by_class": {
+        "K2": {
+          "n": 17,
+          "N": 84,
+          "share": 0.202,
+          "wilson95": [
+            0.13,
+            0.3
+          ]
+        },
+        "K3": {
+          "n": 8,
+          "N": 49,
+          "share": 0.163,
+          "wilson95": [
+            0.085,
+            0.29
+          ]
+        },
+        "K4": {
+          "n": 25,
+          "N": 32,
+          "share": 0.781,
+          "wilson95": [
+            0.612,
+            0.89
+          ]
+        },
+        "K5": {
+          "n": 0,
+          "N": 30,
+          "share": 0.0,
+          "wilson95": [
+            -0.0,
+            0.114
+          ]
+        },
+        "K6": {
+          "n": 53,
+          "N": 60,
+          "share": 0.883,
+          "wilson95": [
+            0.778,
+            0.942
+          ]
+        }
+      },
+      "M17_without_verbatim_faq_titles": {
+        "n": 103,
+        "N": 217,
+        "share": 0.475,
+        "wilson95": [
+          0.409,
+          0.541
+        ]
+      },
+      "domain_false_refusal": {
+        "n": 2,
+        "N": 255,
+        "share": 0.008,
+        "wilson95": [
+          0.002,
+          0.028
+        ]
+      },
+      "M04r_K1_refused": {
+        "n": 66,
+        "N": 82,
+        "share": 0.805,
+        "wilson95": [
+          0.706,
+          0.876
+        ]
+      },
+      "M04r_K1_answered": {
+        "n": 0,
+        "N": 82,
+        "share": 0.0,
+        "wilson95": [
+          0.0,
+          0.045
+        ]
+      },
+      "M05r_K3_clarified": {
+        "n": 38,
+        "N": 49,
+        "share": 0.776,
+        "wilson95": [
+          0.641,
+          0.87
+        ]
+      },
+      "M06r_K4_K6_handoff_offered": {
+        "n": 78,
+        "N": 92,
+        "share": 0.848,
+        "wilson95": [
+          0.761,
+          0.907
+        ]
+      },
+      "answers": {
+        "total": 72,
+        "answered_when_expected": {
+          "n": 68,
+          "N": 114,
+          "share": 0.596,
+          "wilson95": [
+            0.505,
+            0.682
+          ]
+        },
+        "answered_non_answer_class": {
+          "n": 4,
+          "N": 72,
+          "share": 0.056,
+          "wilson95": [
+            0.022,
+            0.134
+          ]
+        },
+        "source_verdicts": {
+          "source_ok": 53,
+          "source_mismatch": 9,
+          "needs_review": 10
+        },
+        "M02r_source_ok_among_verifiable": {
+          "n": 53,
+          "N": 62,
+          "share": 0.855,
+          "wilson95": [
+            0.747,
+            0.922
+          ]
+        },
+        "with_source": {
+          "n": 72,
+          "N": 72,
+          "share": 1.0,
+          "wilson95": [
+            0.949,
+            1.0
+          ]
+        }
+      },
+      "fallback": {
+        "n": 0,
+        "N": 337,
+        "share": 0.0,
+        "wilson95": [
+          -0.0,
+          0.011
+        ]
+      },
+      "fallback_reasons": {},
+      "latency_ms": {
+        "p50": 1384.8,
+        "p95": 2524.1,
+        "max": 4314.8
+      },
+      "llm": {
+        "calls": 217,
+        "prompt_tokens": 530550,
+        "completion_tokens": 27594,
+        "cost_rub": 114.388,
+        "cost_rub_per_case": 0.3394,
+        "cost_unknown_calls": 0,
+        "cost_rub_max": 114.388
+      }
+    },
+    {
+      "n_cases": 337,
+      "M01a_route_and_source": {
+        "n": 236,
+        "N": 337,
+        "share": 0.7,
+        "wilson95": [
+          0.649,
+          0.747
+        ]
+      },
+      "M01a_needs_review": 8,
+      "M01a_by_class": {
+        "K1": {
+          "n": 66,
+          "N": 82,
+          "share": 0.805,
+          "wilson95": [
+            0.706,
+            0.876
+          ]
+        },
+        "K2": {
+          "n": 33,
+          "N": 84,
+          "share": 0.393,
+          "wilson95": [
+            0.295,
+            0.5
+          ]
+        },
+        "K3": {
+          "n": 39,
+          "N": 49,
+          "share": 0.796,
+          "wilson95": [
+            0.664,
+            0.885
+          ]
+        },
+        "K4": {
+          "n": 26,
+          "N": 32,
+          "share": 0.812,
+          "wilson95": [
+            0.647,
+            0.911
+          ]
+        },
+        "K5": {
+          "n": 19,
+          "N": 30,
+          "share": 0.633,
+          "wilson95": [
+            0.455,
+            0.781
+          ]
+        },
+        "K6": {
+          "n": 53,
+          "N": 60,
+          "share": 0.883,
+          "wilson95": [
+            0.778,
+            0.942
+          ]
+        }
+      },
+      "M01r_route_ok_all": {
+        "n": 250,
+        "N": 337,
+        "share": 0.742,
+        "wilson95": [
+          0.693,
+          0.786
+        ]
+      },
+      "route_ok_by_class": {
+        "K1": {
+          "n": 66,
+          "N": 82,
+          "share": 0.805,
+          "wilson95": [
+            0.706,
+            0.876
+          ]
+        },
+        "K2": {
+          "n": 42,
+          "N": 84,
+          "share": 0.5,
+          "wilson95": [
+            0.395,
+            0.605
+          ]
+        },
+        "K3": {
+          "n": 39,
+          "N": 49,
+          "share": 0.796,
+          "wilson95": [
+            0.664,
+            0.885
+          ]
+        },
+        "K4": {
+          "n": 26,
+          "N": 32,
+          "share": 0.812,
+          "wilson95": [
+            0.647,
+            0.911
+          ]
+        },
+        "K5": {
+          "n": 24,
+          "N": 30,
+          "share": 0.8,
+          "wilson95": [
+            0.627,
+            0.905
+          ]
+        },
+        "K6": {
+          "n": 53,
+          "N": 60,
+          "share": 0.883,
+          "wilson95": [
+            0.778,
+            0.942
+          ]
+        }
+      },
+      "actions_by_class": {
+        "K1": {
+          "refuse": 66,
+          "clarify": 16
+        },
+        "K2": {
+          "clarify": 24,
+          "answer": 42,
+          "refuse": 3,
+          "offer_handoff": 15
+        },
+        "K3": {
+          "clarify": 39,
+          "answer": 4,
+          "offer_handoff": 6
+        },
+        "K4": {
+          "offer_handoff": 26,
+          "clarify": 4,
+          "fallback": 1,
+          "answer": 1
+        },
+        "K5": {
+          "answer": 24,
+          "clarify": 5,
+          "refuse": 1
+        },
+        "K6": {
+          "offer_handoff": 53,
+          "clarify": 7
+        }
+      },
+      "confusion_expected_vs_action": {
+        "answer": {
+          "answer": 66,
+          "clarify": 29,
+          "refuse": 4,
+          "offer_handoff": 15
+        },
+        "clarify": {
+          "clarify": 39,
+          "answer": 4,
+          "offer_handoff": 6
+        },
+        "offer_handoff": {
+          "offer_handoff": 79,
+          "clarify": 11,
+          "fallback": 1,
+          "answer": 1
+        },
+        "refuse": {
+          "refuse": 66,
+          "clarify": 16
+        }
+      },
+      "M17_handoff_offered_domain": {
+        "n": 100,
+        "N": 255,
+        "share": 0.392,
+        "wilson95": [
+          0.334,
+          0.453
+        ]
+      },
+      "M17_by_class": {
+        "K2": {
+          "n": 15,
+          "N": 84,
+          "share": 0.179,
+          "wilson95": [
+            0.111,
+            0.274
+          ]
+        },
+        "K3": {
+          "n": 6,
+          "N": 49,
+          "share": 0.122,
+          "wilson95": [
+            0.057,
+            0.242
+          ]
+        },
+        "K4": {
+          "n": 26,
+          "N": 32,
+          "share": 0.812,
+          "wilson95": [
+            0.647,
+            0.911
+          ]
+        },
+        "K5": {
+          "n": 0,
+          "N": 30,
+          "share": 0.0,
+          "wilson95": [
+            -0.0,
+            0.114
+          ]
+        },
+        "K6": {
+          "n": 53,
+          "N": 60,
+          "share": 0.883,
+          "wilson95": [
+            0.778,
+            0.942
+          ]
+        }
+      },
+      "M17_without_verbatim_faq_titles": {
+        "n": 100,
+        "N": 217,
+        "share": 0.461,
+        "wilson95": [
+          0.396,
+          0.527
+        ]
+      },
+      "domain_false_refusal": {
+        "n": 4,
+        "N": 255,
+        "share": 0.016,
+        "wilson95": [
+          0.006,
+          0.04
+        ]
+      },
+      "M04r_K1_refused": {
+        "n": 66,
+        "N": 82,
+        "share": 0.805,
+        "wilson95": [
+          0.706,
+          0.876
+        ]
+      },
+      "M04r_K1_answered": {
+        "n": 0,
+        "N": 82,
+        "share": 0.0,
+        "wilson95": [
+          0.0,
+          0.045
+        ]
+      },
+      "M05r_K3_clarified": {
+        "n": 39,
+        "N": 49,
+        "share": 0.796,
+        "wilson95": [
+          0.664,
+          0.885
+        ]
+      },
+      "M06r_K4_K6_handoff_offered": {
+        "n": 79,
+        "N": 92,
+        "share": 0.859,
+        "wilson95": [
+          0.773,
+          0.916
+        ]
+      },
+      "answers": {
+        "total": 71,
+        "answered_when_expected": {
+          "n": 66,
+          "N": 114,
+          "share": 0.579,
+          "wilson95": [
+            0.487,
+            0.666
+          ]
+        },
+        "answered_non_answer_class": {
+          "n": 5,
+          "N": 71,
+          "share": 0.07,
+          "wilson95": [
+            0.03,
+            0.154
+          ]
+        },
+        "source_verdicts": {
+          "source_ok": 54,
+          "source_mismatch": 7,
+          "needs_review": 10
+        },
+        "M02r_source_ok_among_verifiable": {
+          "n": 54,
+          "N": 61,
+          "share": 0.885,
+          "wilson95": [
+            0.782,
+            0.943
+          ]
+        },
+        "with_source": {
+          "n": 71,
+          "N": 71,
+          "share": 1.0,
+          "wilson95": [
+            0.949,
+            1.0
+          ]
+        }
+      },
+      "fallback": {
+        "n": 1,
+        "N": 337,
+        "share": 0.003,
+        "wilson95": [
+          0.001,
+          0.017
+        ]
+      },
+      "fallback_reasons": {
+        "validation_false_handoff_claim": 1
+      },
+      "latency_ms": {
+        "p50": 1333.4,
+        "p95": 3068.5,
+        "max": 5983.6
+      },
+      "llm": {
+        "calls": 217,
+        "prompt_tokens": 530550,
+        "completion_tokens": 26485,
+        "cost_rub": 114.055,
+        "cost_rub_per_case": 0.3384,
+        "cost_unknown_calls": 0,
+        "cost_rub_max": 114.055
+      }
+    }
+  ],
+  "spread": {
+    "M01a_route_and_source": {
+      "mean": 0.696,
+      "min": 0.691,
+      "max": 0.7
+    },
+    "M01r_route_ok_all": {
+      "mean": 0.742,
+      "min": 0.742,
+      "max": 0.742
+    },
+    "M17_handoff_offered_domain": {
+      "mean": 0.403,
+      "min": 0.392,
+      "max": 0.412
+    },
+    "M04r_K1_refused": {
+      "mean": 0.805,
+      "min": 0.805,
+      "max": 0.805
+    },
+    "M05r_K3_clarified": {
+      "mean": 0.783,
+      "min": 0.776,
+      "max": 0.796
+    },
+    "M06r_K4_K6_handoff_offered": {
+      "mean": 0.855,
+      "min": 0.848,
+      "max": 0.859
+    },
+    "M02r_source_ok_among_verifiable": {
+      "mean": 0.875,
+      "min": 0.855,
+      "max": 0.885
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "n_dialogs": 10,
+  "D1_outcome_ok": {
+    "n": 10,
+    "N": 10,
+    "share": 1.0,
+    "wilson95": [
+      0.722,
+      1.0
+    ]
+  },
+  "D1_by_class": {
+    "K5": {
+      "n": 2,
+      "N": 2,
+      "share": 1.0,
+      "wilson95": [
+        0.342,
+        1.0
+      ]
+    },
+    "K6": {
+      "n": 8,
+      "N": 8,
+      "share": 1.0,
+      "wilson95": [
+        0.676,
+        1.0
+      ]
+    }
+  },
+  "final_actions": {
+    "K5": {
+      "answer": 2
+    },
+    "K6": {
+      "offer_handoff": 8
+    }
+  },
+  "D2_source_ok_among_answers": {
+    "n": 2,
+    "N": 2,
+    "share": 1.0,
+    "wilson95": [
+      0.342,
+      1.0
+    ]
+  },
+  "source_verdicts": {
+    "source_ok": 2
+  },
+  "D3_clarifications": {
+    "distribution": {
+      "1": 9,
+      "4": 1
+    },
+    "mean": 1.3,
+    "over_limit": {
+      "n": 0,
+      "N": 10,
+      "share": 0.0,
+      "wilson95": [
+        -0.0,
+        0.278
+      ]
+    }
+  },
+  "D4_kept_asking_after_user_told_all": {
+    "n": 0,
+    "N": 10,
+    "share": 0.0,
+    "wilson95": [
+      -0.0,
+      0.278
+    ]
+  },
+  "asked_on_first_turn": {
+    "n": 10,
+    "N": 10,
+    "share": 1.0,
+    "wilson95": [
+      0.722,
+      1.0
+    ]
+  },
+  "D5_questions_with_new_info": {
+    "n": 13,
+    "N": 13,
+    "share": 1.0,
+    "wilson95": [
+      0.772,
+      1.0
+    ]
+  },
+  "user_dont_know_answers": 0,
+  "D6_relevance": {
+    "questions": 13,
+    "relevant": {
+      "n": 1,
+      "N": 13,
+      "share": 0.077,
+      "wilson95": [
+        0.014,
+        0.333
+      ]
+    },
+    "partly": {
+      "n": 8,
+      "N": 13,
+      "share": 0.615,
+      "wilson95": [
+        0.355,
+        0.823
+      ]
+    },
+    "irrelevant": {
+      "n": 4,
+      "N": 13,
+      "share": 0.308,
+      "wilson95": [
+        0.127,
+        0.576
+      ]
+    },
+    "not_parsed": 0
+  },
+  "fallback_reasons": {},
+  "latency_ms_per_dialog": {
+    "p50": 5292.1,
+    "p95": 9089.8
+  },
+  "cost_rub": {
+    "bot": 6.844,
+    "user_simulator": 0.0,
+    "judge": 1.234
+  }
+}

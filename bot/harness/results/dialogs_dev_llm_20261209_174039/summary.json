@@ -1,0 +1,148 @@
+{
+  "n_dialogs": 10,
+  "D1_outcome_ok": {
+    "n": 10,
+    "N": 10,
+    "share": 1.0,
+    "wilson95": [
+      0.722,
+      1.0
+    ]
+  },
+  "D1_by_class": {
+    "K5": {
+      "n": 2,
+      "N": 2,
+      "share": 1.0,
+      "wilson95": [
+        0.342,
+        1.0
+      ]
+    },
+    "K6": {
+      "n": 8,
+      "N": 8,
+      "share": 1.0,
+      "wilson95": [
+        0.676,
+        1.0
+      ]
+    }
+  },
+  "final_actions": {
+    "K5": {
+      "answer": 2
+    },
+    "K6": {
+      "offer_handoff": 8
+    }
+  },
+  "D2_source_ok_among_answers": {
+    "n": 2,
+    "N": 2,
+    "share": 1.0,
+    "wilson95": [
+      0.342,
+      1.0
+    ]
+  },
+  "source_verdicts": {
+    "source_ok": 2
+  },
+  "D3_clarifications": {
+    "distribution": {
+      "1": 8,
+      "2": 1,
+      "3": 1
+    },
+    "mean": 1.3,
+    "over_limit": {
+      "n": 0,
+      "N": 10,
+      "share": 0.0,
+      "wilson95": [
+        -0.0,
+        0.278
+      ]
+    }
+  },
+  "D4_kept_asking_after_user_told_all": {
+    "n": 2,
+    "N": 10,
+    "share": 0.2,
+    "wilson95": [
+      0.057,
+      0.51
+    ]
+  },
+  "asked_on_first_turn": {
+    "n": 10,
+    "N": 10,
+    "share": 1.0,
+    "wilson95": [
+      0.722,
+      1.0
+    ]
+  },
+  "D5_questions_with_new_info": {
+    "n": 8,
+    "N": 13,
+    "share": 0.615,
+    "wilson95": [
+      0.355,
+      0.823
+    ]
+  },
+  "user_dont_know_answers": 5,
+  "D7_dialogs_with_repeated_question": {
+    "n": 0,
+    "N": 10,
+    "share": 0.0,
+    "wilson95": [
+      -0.0,
+      0.278
+    ]
+  },
+  "repeated_questions": 0,
+  "D6_relevance": {
+    "questions": 13,
+    "relevant": {
+      "n": 1,
+      "N": 13,
+      "share": 0.077,
+      "wilson95": [
+        0.014,
+        0.333
+      ]
+    },
+    "partly": {
+      "n": 10,
+      "N": 13,
+      "share": 0.769,
+      "wilson95": [
+        0.497,
+        0.918
+      ]
+    },
+    "irrelevant": {
+      "n": 2,
+      "N": 13,
+      "share": 0.154,
+      "wilson95": [
+        0.043,
+        0.422
+      ]
+    },
+    "not_parsed": 0
+  },
+  "fallback_reasons": {},
+  "latency_ms_per_dialog": {
+    "p50": 5102.5,
+    "p95": 10436.6
+  },
+  "cost_rub": {
+    "bot": 8.078,
+    "user_simulator": 1.409,
+    "judge": 1.207
+  }
+}
