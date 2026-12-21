@@ -271,3 +271,26 @@ def test_site_is_official_source():
     from polybot.clients.qdrant_retriever import OFFICIAL_SOURCES
 
     assert "site" in OFFICIAL_SOURCES and "omnidesk" not in OFFICIAL_SOURCES
+
+
+def test_manual_tab_titles_only_for_multi_tab_sections():
+    """Закладки главы 2 — абзацы «На закладке "…"», а не заголовки (опыт 18.12.2026):
+    с tab_titles чанк получает в путь свою закладку, без флага путь прежний."""
+    from ingest.chunking import chunk_document, tab_labels
+    from ingest.documents import Document
+
+    text = "\n".join(["Вводный абзац о панели."] + [
+        f'На закладке "{name}" задаются параметры.\n' + "\n".join(f"{name}: параметр {i}." * 3 for i in range(8))
+        for name in ("Макеты", "Планирование")])
+    doc = Document(doc_id="manual:2", source="manual", title="Настройка панели", text=text,
+                   url="", section_path=["Глава 2. Настройка панели"])
+    plain = chunk_document(doc, 300, 50)
+    tabbed = chunk_document(doc, 300, 50, tab_titles=True)
+    assert all("Закладка" not in c.title_text for c in plain)
+    assert [c.chunk_id for c in plain] == [c.chunk_id for c in tabbed]       # id не меняются
+    macro = [c for c in tabbed if "Макеты: параметр 7" in c.text]
+    assert macro and all("Закладка «Макеты»" in c.title_text for c in macro)
+    assert "Закладка «Планирование»" in tabbed[-1].title_text
+    # раздел, который сам закладка, с одной вложенной закладкой — без изменений
+    assert tab_labels(['На закладке "Пресс" расчёт.', 'На закладке "Материал" поля.', "текст"],
+                      'Закладка "Пресс"') == [[], [], []]

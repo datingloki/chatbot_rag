@@ -78,21 +78,63 @@ def split_text(text: str, max_chars: int = 900, overlap_chars: int = 150) -> lis
     return chunks
 
 
-def chunk_document(doc: Document, max_chars: int = 900, overlap_chars: int = 150) -> list[ChunkRecord]:
+# Закладка формы внутри раздела руководства: стиля заголовка у неё нет, название стоит в начале
+# абзаца («На закладке "Макеты" определяются…»). Так описана вся глава 2 (≈ 32 тыс. символов).
+TAB_RE = re.compile(r'^\s*На\s+(?:закладке|вкладке)\s+["«“]([^"»”\n]{2,60})["»”]', re.I | re.M)
+
+
+def _norm(s: str) -> str:
+    return re.sub(r'[\s"«»“”]+', " ", s).strip().lower()
+
+
+def tab_labels(chunks: list[str], title: str) -> list[list[str]]:
+    """Для каждого чанка — закладки, к которым относится его текст: действующая на начало чанка
+    (последняя упомянутая раньше) и новые внутри него. Закладка, совпадающая с заголовком раздела
+    («Закладка "Пресс"» → «На закладке "Пресс"…»), не добавляется: она уже в пути."""
+    own = _norm(title)
+    # Только разделы-«сборники» закладок без своих подзаголовков (глава 2): ≥ 2 разных закладок, и сам
+    # раздел — не закладка. Иначе одно упоминание вложенной закладки растянулось бы на весь раздел
+    # («Закладка "Пресс"» → 15 чанков с «Параметры печати»).
+    names = {_norm(t) for text in chunks for t in TAB_RE.findall(text)} - {own}
+    if len(names) < 2 or own.startswith(("закладка", "вкладка")):
+        return [[] for _ in chunks]
+    labels, active = [], None
+    for text in chunks:
+        found = TAB_RE.findall(text)
+        cur = ([active] if active and (not found or not text.lstrip().startswith(("На закладке", "На вкладке")))
+               else []) + found
+        cur = list(dict.fromkeys(t for t in cur if _norm(t) not in own))
+        labels.append(cur)
+        if found:
+            active = found[-1]
+    return labels
+
+
+def chunk_document(doc: Document, max_chars: int = 900, overlap_chars: int = 150,
+                   tab_titles: bool = False) -> list[ChunkRecord]:
+    """`tab_titles` — добавить в путь раздела руководства закладку («→ Закладка «Макеты»»),
+    к которой относится чанк (опыт 18.12.2026, провал 2 в design doc 9.5)."""
     section = " → ".join(p for p in doc.section_path if p)
     header = doc.title if not section else f"{section}\n{doc.title}" if doc.source != "manual" else section
+    texts = split_text(doc.text, max_chars, overlap_chars)
+    tabs = tab_labels(texts, doc.title) if tab_titles and doc.source == "manual" else [[]] * len(texts)
     records = []
-    for i, text in enumerate(split_text(doc.text, max_chars, overlap_chars)):
+    for i, text in enumerate(texts):
+        if tabs[i]:
+            sec_i = section + " → " + "; ".join(f"Закладка «{t}»" for t in tabs[i])
+            head_i = sec_i
+        else:
+            sec_i, head_i = section, header
         records.append(ChunkRecord(
             chunk_id=f"{doc.doc_id}#{i}",
             doc_id=doc.doc_id,
             source=doc.source,
             title=doc.title,
             url=doc.url,
-            section=section,
+            section=sec_i,
             text=text,
-            embed_text=f"{header}\n{text}",
-            title_text=header,
+            embed_text=f"{head_i}\n{text}",
+            title_text=head_i,
             index=i,
             meta={k: v for k, v in doc.meta.items() if v is not None},
         ))

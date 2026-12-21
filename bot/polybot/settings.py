@@ -86,6 +86,9 @@ class RetrievalSettings(BaseModel):
     # Индексация
     chunk_chars: int = 900
     chunk_overlap: int = 150
+    # Закладка в пути фрагмента руководства («… → Закладка «Макеты»») для разделов, где закладки
+    # описаны абзацами, а не заголовками (глава 2). Опыт 18.12.2026; меняет версию индекса.
+    manual_tab_titles: bool = False
 
     @field_validator("qdrant_path", "models_dir", mode="before")
     @classmethod

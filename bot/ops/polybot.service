@@ -1,0 +1,23 @@
+# Бот поддержки 1С:Полиграфии. Ставит ops/server_setup.sh.
+[Unit]
+Description=Polybot: Telegram-бот поддержки 1С:Полиграфии
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=polybot
+WorkingDirectory=/opt/chatbot_rag/bot
+# Langfuse на этом сервере нет: трейсинг выключен, SLI считаются по data/polybot.log.jsonl.
+# Переменные окружения важнее bot/.env; пустые ключи нужны, чтобы pilot не упёрся в dev-ключи.
+Environment=TRACING__ENABLED=false TRACING__PUBLIC_KEY= TRACING__SECRET_KEY= TRACING__ENVIRONMENT=pilot
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/chatbot_rag/bot/.venv/bin/python -m polybot.telegram_bot
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

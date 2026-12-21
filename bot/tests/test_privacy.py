@@ -41,3 +41,17 @@ def test_raw_values_never_reach_llm_state_or_log(tmp_path):
             assert raw not in where
     assert "[PHONE]" in log
     assert r.steps[0].input["pii_masked"] == {"person": 1, "phone": 1, "email": 1, "inn": 1}
+
+
+def test_phone_and_ip_at_sentence_end_and_word_dashes():
+    """19.12.2026: «тел. +7 999 123-45-67. Как…» уходил незамаскированным из-за точки после номера."""
+    from polybot.privacy import mask_pii
+
+    for tail in (". Как учесть замену?", ".", ", спасибо", "!", "", ".\nСпасибо", ".Спасибо"):
+        for phone in ("+7 999 123-45-67", "8(999)123-45-67", "89991234567", "+7 999 123\u201145\u201167",
+                      "+7\u00a0999\u00a0123\u201345\u201367"):
+            text, counts = mask_pii(f"Мой тел. {phone}{tail}")
+            assert text == f"Мой тел. [PHONE]{tail}" and counts["phone"] == 1, (phone, tail)
+    assert mask_pii("IP сервера 192.168.1.10. Не открывается")[0] == "IP сервера [IP_ADDRESS]. Не открывается"
+    for keep in ("Релиз 3.0.14.140. Что нового?", "Платформа 8.3.25.1257.", "Обновили с 3.0.12.34 до 3.0.14.140."):
+        assert mask_pii(keep)[0] == keep

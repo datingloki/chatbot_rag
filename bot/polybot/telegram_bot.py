@@ -5,7 +5,7 @@
 Нужен TELEGRAM__TOKEN в .env (от @BotFather). Пока бот в разработке, доступ можно
 ограничить: TELEGRAM__ALLOWED_USER_IDS=123,456 (свой id бот пришлёт на /id).
 
-Команды: /start — о боте, /new — новая проблема (сброс уточнений), /id — ваш id.
+Команды: /start — о боте, /help — примеры вопросов, /new — новая проблема (сброс уточнений), /id — ваш id.
 Под содержательным ответом — оценка «👍 Полезно» / «👎 Не помогло» (M09, таблица feedback);
 «👍 Полезно» заодно закрывает проблему (solved_events, M15), как раньше «Проблема решена». Под уточнением — «Новый вопрос» (то же, что /new, без отметки о решении).
 Незакрытая проблема без сообщений дольше суток сбрасывается сама (LIMITS__PROBLEM_TTL_S). Под предложением
@@ -66,7 +66,7 @@ BUTTONS = {"handoff_confirm": ("handoff_confirm", "Сохранить черно
 # Оценка ответа (M09): callback_data «fb:up:<trace_id>» — оценка привязана к конкретному ходу.
 FEEDBACK = {"feedback_up": ("up", "👍 Полезно"), "feedback_down": ("down", "👎 Не помогло")}
 FEEDBACK_THANKS = "Спасибо за оценку"
-SOLVED_BY_FEEDBACK = "Спасибо! Отметила, что вопрос решён. Если появится новый, просто напишите его."
+SOLVED_BY_FEEDBACK = "Спасибо! Отметил, что вопрос решён. Если появится новый, просто напишите его."
 
 
 def keyboard_rows(actions: list[str], trace_id: str,
@@ -94,7 +94,7 @@ START = (
     "ответы. Телефоны, email, ИНН, номера договоров и ФИО я стараюсь заменять метками до сохранения, "
     "но не пишите в чат пароли и сведения о клиентах, которые не нужны для вопроса. Для подготовки "
     "ответа вопрос в обезличенном виде передаётся языковой модели Yandex AI Studio.\n\n"
-    "/new — начать новый вопрос."
+    "/help — примеры вопросов, /new — начать новый вопрос."
 )
 NEW_PROBLEM = "Хорошо, начнём новый вопрос. Опишите, что нужно сделать."
 
@@ -238,6 +238,13 @@ def build_dispatcher(core: Bot, allowed: set[int]):
             await m.answer(NOT_ALLOWED)
             return
         await m.answer(START)
+
+    @router.message(Command("help"))
+    async def cmd_help(m: Message) -> None:
+        if not permitted(m.from_user):
+            await m.answer(NOT_ALLOWED)
+            return
+        await m.answer(texts.HELP)
 
     @router.message(Command("new"))
     async def cmd_new(m: Message) -> None:
@@ -399,7 +406,13 @@ async def main() -> None:
     await core.warm_up()
     tg = TgBot(token)
     await tg.set_my_commands([BotCommand(command="new", description="Новый вопрос"),
+                              BotCommand(command="help", description="Примеры вопросов"),
                               BotCommand(command="start", description="О боте")])
+    try:                                                  # профиль бота: текст до «Start»
+        await tg.set_my_description(texts.DESCRIPTION)
+        await tg.set_my_short_description(texts.SHORT_DESCRIPTION)
+    except Exception:  # noqa: BLE001 — описание не должно мешать запуску
+        logger.exception("не удалось задать описание бота", extra={"event": "description_error"})
     allowed = settings.telegram.allowed
     logger.info("бот запущен", extra={"event": "start", "allowed_users": len(allowed) or "все",
                                       "tracing": core.services.tracer.enabled})

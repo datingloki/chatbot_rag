@@ -1,0 +1,9 @@
+[Unit]
+Description=Polybot: сторож раз в 5 минут
+
+[Timer]
+OnBootSec=3min
+OnCalendar=*:0/5
+
+[Install]
+WantedBy=timers.target
