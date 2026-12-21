@@ -272,3 +272,13 @@ def test_record_delivery_logs_and_scores_the_turn(caplog):
                                     "send_ms": 500.0, "parts": 2.0})
     assert ("abc", "delivery_tg_e2e_ms", 2900.0) in scores and len(scores) == 4
     assert any(getattr(r, "event", None) == "delivery" for r in caplog.records)
+
+
+def test_help_and_description_fit_telegram_limits():
+    """/help и профиль бота (design doc 4.5): лимиты Telegram — 512 и 120 символов."""
+    from polybot import texts
+    from polybot.telegram_bot import START
+
+    assert "/help" in START and "/new" in texts.HELP
+    assert len(texts.DESCRIPTION) <= 512 and len(texts.SHORT_DESCRIPTION) <= 120
+    assert "опишите его" in texts.REFUSE                   # отказ со следующим шагом (M07)

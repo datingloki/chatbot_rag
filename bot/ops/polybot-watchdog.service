@@ -1,0 +1,13 @@
+# Одна проверка сторожа; запускает polybot-watchdog.timer.
+[Unit]
+Description=Polybot: сторож, алерты в служебный чат
+
+[Service]
+Type=oneshot
+User=polybot
+WorkingDirectory=/opt/chatbot_rag/bot
+Environment=TRACING__ENABLED=false TRACING__PUBLIC_KEY= TRACING__SECRET_KEY= TRACING__ENVIRONMENT=pilot
+ExecStart=/opt/chatbot_rag/bot/.venv/bin/python -m polybot.watchdog
+# 1 — есть активные алерты: сам сторож при этом отработал нормально
+SuccessExitStatus=1
+NoNewPrivileges=true

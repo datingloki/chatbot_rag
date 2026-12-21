@@ -42,7 +42,7 @@ def main() -> None:
     cfg = Settings().retrieval
     t0 = time.time()
     docs = load_all(KB_DIR, sources)
-    chunks = [c for d in docs for c in chunk_document(d, cfg.chunk_chars, cfg.chunk_overlap)]
+    chunks = [c for d in docs for c in chunk_document(d, cfg.chunk_chars, cfg.chunk_overlap, cfg.manual_tab_titles)]
     print(f"документов {len(docs)}, чанков {len(chunks)} ({dict(Counter(c.source for c in chunks))}) "
           f"за {time.time() - t0:.1f} с")
 
@@ -51,6 +51,8 @@ def main() -> None:
               "chunk_overlap": cfg.chunk_overlap, "sources": list(sources), "files": files}
     if cfg.dense_max_tokens != 128:                  # по умолчанию — прежняя версия индекса
         params["dense_max_tokens"] = cfg.dense_max_tokens
+    if cfg.manual_tab_titles:                        # тоже только при включении — версия прежняя
+        params["manual_tab_titles"] = True
     version = hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()[:12]
 
     t1 = time.time()
